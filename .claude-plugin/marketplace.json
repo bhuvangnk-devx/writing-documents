@@ -1,0 +1,16 @@
+{
+  "name": "writing-documents",
+  "owner": {
+    "name": "bhuvangnk-devx"
+  },
+  "metadata": {
+    "description": "Write and review documents for the people who read them."
+  },
+  "plugins": [
+    {
+      "name": "writing-documents",
+      "source": "./",
+      "description": "Write and review documents for the people who read them: write-document and review-document."
+    }
+  ]
+}

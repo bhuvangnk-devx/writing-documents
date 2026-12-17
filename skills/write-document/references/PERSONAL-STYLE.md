@@ -58,7 +58,7 @@ Read every sample. For each item below, write the rule and **quote a short examp
 4. **How they ask for a decision.** Direct ("Approve X by Friday") or soft ("We suggest…").
 5. **Numbers.** Tables or sentences; ranges or single numbers; currency and unit format.
 6. **Words.** Words and phrases they use often. Words they never use. Terms they define, and how they define them.
-7. **Tone.** Formal or casual; confident or careful; "we" or the company name or "the team".
+7. **Tone.** Formal or casual; confident or careful; "we" or "devx" or "the team".
 8. **Visuals.** Diagrams, callout boxes, fact boxes, colours, fonts.
 9. **Ending.** Next steps, a sign-off, a summary or a question.
 10. **What they avoid.** From the "do not like" sample, if they gave one.
@@ -118,7 +118,7 @@ Samples:
 | Sentence length | <n> words average; <n>% over 25 words |
 | Headings | <numbered or not>; <claims or labels>; about <n> words |
 | Lists and tables | <n> bullet lines and <n> table rows per 1,000 words |
-| Person | <we / I / company name / the team>; <uses or avoids "you"> |
+| Person | <we / I / devx / the team>; <uses or avoids "you"> |
 | Formality | <contractions yes/no>; <passive rare/common> |
 | Spelling and dates | <UK/US>; <date format>; <currency format> |
 

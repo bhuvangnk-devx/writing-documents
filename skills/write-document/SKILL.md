@@ -1,6 +1,6 @@
 ---
-name: writing-documents
-description: Write a document that each reader can use without help and without giving it to an AI for a summary. Use BEFORE drafting or rewriting any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, guide, explainer — in any format (.docx, Google Doc, PDF, Markdown, HTML, slides). Use when the user asks to "write", "draft", "make a doc/report/proposal", or says a document is too long, too verbose, too vague, unclear, or that people do not read it. Maps every reader and what each one needs, lets the user choose the depth, writes the short version first, gives each reader the detail for their job, keeps every fact true to the sources, and writes the cover message.
+name: write-document
+description: Write or rewrite a document so that each reader can use it without help and without giving it to an AI for a summary. Use BEFORE drafting or rewriting any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, guide, explainer — in any format (.docx, Google Doc, PDF, Markdown, HTML, slides). Use when the user asks to "write", "draft", "rewrite", "shorten", "make a doc/report/proposal", or says a document is too long, too verbose, too vague or that people do not read it. Maps every reader (their job, what they do not know, and their mindset), lets the user choose the depth, writes the short version first, gives each reader the detail for their job, keeps every fact true to the sources, and writes the cover message. To review a document without rewriting it, use review-document.
 ---
 
 # Writing documents people read
@@ -12,7 +12,20 @@ description: Write a document that each reader can use without help and without 
 
 **Method:** start from the readers, not from a template and not from a word limit. Give every reader a short first page. Then give each reader the detail for their job, in a section they can find. The length is a result of what the readers need. The user chooses the depth.
 
-Type defaults: `references/TYPES.md`. Personal style: `references/PERSONAL-STYLE.md` (only when the user asks for "my style" or a profile exists).
+## First principles
+
+Every rule in this skill comes from these six. When no rule fits a case, decide from them.
+
+1. **A document exists to change what a reader does or knows.** Name the reader and the change before you write. If you cannot, ask.
+2. **The reader's attention is the cost.** Every line must give a reader something they need. Remove before you add.
+3. **Readers differ in three ways:** their job with the document, what they do not know, and their mindset. Build the document from these three, not from a template.
+4. **The writer cannot read their own document as the reader.** So test it: read it as each reader, cold, one reader at a time.
+5. **A problem needs proof:** the reader, the exact text or the missing answer, and what that reader does as a result. An opinion about style is not a problem.
+6. **Truth wins over brevity and over persuasion.** Fit the order and the emphasis to the reader. Never fit the facts.
+
+In your reply, say first in one line who the document is for and what they must do after they read it.
+
+To review a document without rewriting it, use the review-document skill. Type defaults: `references/TYPES.md`. Personal style: `references/PERSONAL-STYLE.md` (only when the user asks for "my style" or a profile exists).
 
 ## Steps
 
@@ -46,9 +59,36 @@ Name every reader group, including people who get the document forwarded. Mark t
 | Both sides (a new team member, a forwarded reader) | Both lists above. Start with what the thing is and who uses it. |
 | Neither side | Do not explain. Give the facts and the numbers. |
 
+**The mindset sets the order, the proof and the tone.** Two readers with the same job read differently. Write down for each reader, in your notes:
+
+| Question | Why it matters |
+|---|---|
+| What do they care about most? (cost, revenue, risk, the date, their team's workload, compliance, their own reputation) | The first proof on page 1 is in that unit. |
+| What makes them say no, or stop reading? | Answer their strongest objection early, in one line, before they raise it. |
+| Where do they stand on the message? (agrees, neutral, doubts, against) | See the table below. |
+| Do they know and trust the author? | A new reader needs the method and the source of each number. A reader who trusts the author needs less. |
+| How do they read? (skims on a phone, reads closely, gets it forwarded, searches it later) | It sets how much page 1 and the headings must carry. |
+
+| Mindset | What you change |
+|---|---|
+| Doubts or is against | Put the evidence and the limit before the request. State their objection and answer it with a fact. No sales words. |
+| Agrees already | Keep it short. Give them what they need to defend the decision to other people. |
+| Fears blame (risk, audit, a manager who reports upward) | Show what was tested, who approved what, and what is not covered. |
+| Skims, or reads on a phone | Page 1 works alone. Each heading states its point. |
+| Gets it forwarded, with no context | Say what the thing is and who uses it, in the first lines. |
+| Busy and senior | The request and the date are in the first paragraph. |
+
+Rules for mindset:
+
+- Take it from evidence: the request, the emails and notes in the files, what the user says about the person. Mark each item "stated" or "assumed" in your notes.
+- A role is not a mindset. `references/READERS.md` gives a usual mindset for each role as a start. Replace it when the evidence says something else.
+- If the mindset of the reader who decides can change the document and you cannot tell it, it can be the one question in step 2.
+- The mindset changes order, emphasis, proof and tone. It never changes a fact (truth rules, step 6). Do not flatter the reader and do not hide a limit because the reader will not like it.
+- Never write the mindset into the document. Tell the user in your reply which parts you assumed.
+
 A reader can have a large job and a large gap at once. An engineer who builds from a user requirements document is the common case: the document is full of business terms, and a rule that the engineer reads wrongly becomes a bug. Give that reader the most care.
 
-`references/READERS.md` lists seven common readers (founder, manager, manager with technical depth, CTO, tech lead, engineer, engineer who builds from a business document) with a starting row for each. Read it when the request names one of them.
+`references/READERS.md` lists seven common readers (founder, manager, manager with technical depth, CTO, tech lead, engineer, engineer who builds from a business document) with a starting row and a usual mindset for each. Read it when the request names one of them.
 
 Do not drop a reader: a named reader with no answers to their questions is the "too thin" failure. A source file that does not bear on any reader's questions can be ignored. Say so in your reply.
 
@@ -113,6 +153,7 @@ Go through the reader map. For each reader, turn their job and their gap into se
 - Every such question gets an answer, or one line that says the answer is not known. Do not skip one silently.
 - Close each reader's gap (step 1): explain the side they do not know, in the place where they meet it.
 - Put the sections for the reader who decides first. Then the sections for the other readers.
+- Fit each section to its reader's mindset (step 1): lead with what they care about, and answer their strongest objection where they will meet it.
 - Label a detail section so its reader finds it and the others can skip it: "How it works (technical detail)", "Integration and data (for IT)".
 - A technical section must be specific. Give the method, the setup, the data, the numbers and what failed. A summary of a summary is no use to an engineer.
 - Take the usual parts for the type from `references/TYPES.md`. They are a menu, not a required list.
@@ -194,11 +235,18 @@ Most readers see the message before the file, and some read only the message. Wr
 Do two checks:
 
 1. **Page 1 check.** Read only the title, the first paragraph and the headings. In 30 seconds, can you say the point and what the reader must do? If not, fix the first paragraph.
-2. **Reader check.** Take each reader in the map in turn. Read the document as that reader. Are their questions answered, with specific detail? Can they find their section from the headings? Fix what is missing.
+2. **Reader check.** Take each reader in the map in turn. Read the draft as that reader, cold: forget what the sources say and what you meant. Check:
+   - **30-second look:** from the title, the first paragraph and the headings, can this reader say the point and their action?
+   - **Stop point:** where does this reader stop or skim, and do they have what they need by then?
+   - **Job questions:** is each question of their job answered, specifically enough to use?
+   - **Objection:** is their strongest objection answered before the request?
+   - **Words and trust:** is each term they do not know explained? Does each claim they will doubt have a number, a source or a method?
+   Fix each problem that has proof. When subagents are available, give each reader to a separate agent with only the draft and that reader's row.
 
 Then tell the user, in a few short lines. Leave out a line that has nothing to say:
 
 - Who the document is for and how detailed you made it, in one line. Offer the other depth in one line.
+- What you assumed about a reader's mindset, in one line, so the user can correct it.
 - Any reader question that the document does not answer, and why.
 - The word count, and the reading time for page 1 and for the whole document (about 200 words a minute).
 - What you assumed, what you cut, any source conflict, and the values the user must add before they send.
