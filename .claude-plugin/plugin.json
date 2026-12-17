@@ -1,7 +1,7 @@
 {
   "name": "writing-documents",
   "version": "1.0.0",
-  "description": "Write and review documents for the people who read them. Two skills share one reader model (job, knowledge gap, mindset): write-document drafts a document each reader can use without help; review-document reads a document as each reader and reports only findings with proof.",
+  "description": "Write and review documents for the people who read them. Two skills share one reader model (job and knowledge gap): write-document drafts a document each reader can use without help; review-document reads a document as each reader and reports only findings with proof.",
   "author": { "name": "bhuvangnk-devx" },
   "license": "MIT",
   "keywords": ["writing", "documents", "review", "proposal", "report", "plain-language"]
