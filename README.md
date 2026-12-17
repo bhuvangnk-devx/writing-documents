@@ -14,7 +14,7 @@ This skill makes the agent write the document for its readers the first time:
 
 Everybody also wants to check a document before they send it. A general review gives style opinions. This review starts from the readers:
 
-- **It models each reader.** Their job with the document, what they do not know, and their mindset: what they care about, what makes them say no, and how they read.
+- **It models each reader.** Their job with the document, what they do not know, and (when writing) their mindset: what they care about and what makes them say no.
 - **It reads the document as each reader, cold.** It does not use what the author meant.
 - **It reports only findings with proof.** Each finding names the reader, the exact text, and what that reader does as a result. Findings are ranked: blocks the reader, loses the reader, or slows the reader.
 
@@ -74,7 +74,7 @@ The agent loads review-document. You get a verdict for each reader, at most seve
 
 | Step | What the agent does |
 |---|---|
-| 1. Build the reader model | For each reader: their job, the side they do not know, and their mindset |
+| 1. Build the reader model | For each reader: their job, the side they do not know, and any concern you state about them |
 | 2. Reader pass | Reads the document as each reader, cold, one at a time (a separate subagent for each reader when possible) |
 | 3. Truth pass | Checks numbers, conditions and sums against the sources, and finds contradictions |
 | 4. Keep findings with proof | Drops style opinions, merges findings with one cause, and ranks the rest |
@@ -90,8 +90,9 @@ The agent loads review-document. You get a verdict for each reader, at most seve
 | `skills/write-document/references/TYPES.md` | Defaults for each document type |
 | `skills/write-document/references/PERSONAL-STYLE.md` | How to make a style profile from your own documents |
 | `skills/write-document/scripts/style_profile.py` | Measures the style of sample documents |
+| `skills/*/scripts/doc_check.py` | Page-1 and total word counts, table totals, list counts, undefined terms (one copy in each skill) |
 | `skills/review-document/SKILL.md` | The reader model and the 5 review steps |
-| `skills/*/references/READERS.md` | Starting points and usual mindsets for 7 common readers (one copy in each skill, so each skill works alone) |
+| `skills/*/references/READERS.md` | Starting points for 7 common readers (write-document's copy also has usual mindsets) (one copy in each skill, so each skill works alone) |
 
 ## Status
 

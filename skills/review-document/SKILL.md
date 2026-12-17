@@ -1,6 +1,6 @@
 ---
 name: review-document
-description: Review a document as the people who will read it, and predict what each reader does with it. Use when the user asks to "review", "check", "give feedback on", "proofread for clarity" or "is this ready to send" for any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, guide, email, deck — in any format, or asks "will they understand this", "will the client read this", or says a document is too long, too vague or that people do not read it. Builds a model of each reader (their job with the document, what they do not know, and their mindset: what they care about, what makes them say no, how they read), reads the document as each reader cold, and reports only findings with proof, ranked by what the reader does. Does not rewrite unless asked; to write or rewrite, use write-document.
+description: Review a document as the people who will read it, and predict what each reader does with it. Use when the user asks to "review", "check", "give feedback on", "proofread for clarity" or "is this ready to send" for any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, guide, email, deck — in any format, or asks "will they understand this" or "will the client read this", and does not ask for a rewrite. Builds a model of each reader (their job with the document, what they do not know, and any concern the user states about them), reads the document as each reader cold, and reports only findings with proof, ranked by what the reader does. Does not rewrite unless asked; to write or rewrite, use write-document.
 ---
 
 # Review a document as its readers
@@ -13,7 +13,7 @@ Every rule here comes from these five. When no rule fits a case, decide from the
 
 1. **A document exists to change what a reader does or knows.** Name the reader and the change before you review.
 2. **The reader's attention is the cost.** A finding that adds text must change a reader's next action.
-3. **Readers differ in three ways:** their job with the document, what they do not know, and their mindset.
+3. **Readers differ in two main ways:** their job with the document and what they do not know.
 4. **The author cannot read their own document as the reader.** So read it as each reader, cold, one reader at a time.
 5. **A finding needs proof:** the reader, the exact text or the missing answer, and what that reader does as a result. A point without all three is not a finding. "No findings" is a valid result.
 
@@ -29,7 +29,7 @@ Take it from the document, the request, the conversation and any files. For each
 |---|---|---|
 | **Job with the document** | Decide. Judge whether it is sound. Build from it. Check it against a rule (risk, legal, IT, audit). Look things up. | Which questions the document must answer |
 | **Side they do not know** | Business. Technical. Both. Neither. | Which terms and reasons the document must explain |
-| **Mindset** | What they care about most. What makes them say no or stop. Their stance (agrees, neutral, doubts, against). Whether they know and trust the author. How they read (skims on a phone, reads closely, gets it forwarded, searches later). | Where the document must put its proof, and which objection it must answer early |
+| **Concern** | What the user says this reader worries about or will say no to. If the user says nothing, skip this row. | Which objection the document must answer early |
 
 Questions for each job:
 
@@ -44,8 +44,7 @@ Questions for each job:
 Rules:
 
 - Name every reader group, including people who get it forwarded. Mark the reader who decides.
-- `references/READERS.md` gives starting rows and a usual mindset for seven common readers (founder, manager, manager with technical depth, CTO, tech lead, engineer, engineer who builds from a business document). A role is not a mindset: use what the user says about the person first.
-- Mark each mindset item "stated" or "assumed".
+- `references/READERS.md` gives starting rows for seven common readers (founder, manager, manager with technical depth, CTO, tech lead, engineer, engineer who builds from a business document).
 - If you cannot tell who reads the document, ask one question: "Who reads this, and what must they do after?" Do not ask more. Assume the rest and report what you assumed.
 - Do not ask the author what they meant. The reader cannot ask either.
 
@@ -62,15 +61,17 @@ In each pass, act as the reader and record:
 | **30-second look.** Read only the title, the first paragraph and the headings. | In your own words: the point, and what you are asked to do. A difference from the frame is a finding. |
 | **Stop point.** Read on as this reader reads. | Where this reader stops or starts to skim, and why. |
 | **Job questions.** | For each question of this reader's job: answered or not, where, and whether the answer is specific enough to use. |
-| **Strongest objection.** | Whether the document answers what makes this reader say no, and where. An answer after the request is late. |
+| **Stated concern.** | Only when the user gave one: whether the document answers it, and where. An answer after the request is late. |
 | **Unknown words.** | Each term this reader does not know and the document does not explain. |
 | **Trust.** | Each claim this reader will not believe as written: no number, no source, no method, or a claim larger than its evidence. |
 | **Next action.** | What this reader does after reading: acts, asks a question (which one), forwards it, ignores it, or gives it to an AI for a summary. |
 
 ## 3. Truth pass
 
+First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It gives page-1 and total word counts, table totals that do not add up, counts that do not match their list, and terms with no definition nearby. Treat its output as candidates: a flagged term is a finding only if a reader in the model does not know it.
+
 - With the sources: check each number, date, name and condition against them. A condition must keep the same number, comparison and object ("below 2%" must not become "acceptable"). A claim must not be larger than its evidence (a test result is not a production result).
-- Without the sources: check that counts match their lists and sums are correct (use a script). List each important claim with no evidence in the document. Say that you could not check facts against sources.
+- Without the sources: check that counts match their lists and sums are correct (doc_check.py does the first check). List each important claim with no evidence in the document. Say that you could not check facts against sources.
 - Look for two statements in the document that contradict each other.
 
 ## 4. Keep only the findings with proof
@@ -112,4 +113,4 @@ Rules for the report:
 - Do not rewrite the document unless the user asked. Offer the rewrite in one line. When the user asks to "review and fix", apply the fixes with the write-document skill if it is installed, and list what you changed.
 - Do not soften a rank 1 finding. Do not add praise to balance the list.
 - When two readers need opposite things, do not choose for the user. Name the readers that conflict and give the layered fix: one page 1 for all, then one labelled section for each reader.
-- Never put the reader model or your guesses about a person's mindset into the document.
+- Never put the reader model or your guesses about a person into the document.
