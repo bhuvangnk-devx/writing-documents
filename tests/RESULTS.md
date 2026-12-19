@@ -86,7 +86,7 @@ One run each of the design doc and the system design, with the fixes for request
 | Word budget in the outline | About 900 | About 3,500 |
 | Words in the draft | 808 (source 660) | 3,597 (source 2,173) |
 | Within budget | Yes | No: 97 words over (3%). The agent reported 3,500 and did not flag it |
-| Values marked "proposed" | 0 | 1 (before: 16) |
+| Values marked "proposed" | 0 | 1 (before: 17) |
 | RPO and RTO stated in full | Not in this doc | 3 times: page 1 table, section 2.5, section 11.4 (before: 4) |
 | `doc_check.py` | No issues; 2 terms to define (p95, SHA) | No issues; 13 terms to define (KYC, OTP, BRD, FRD, SMS, POJK, MFA, PDP, UU, UAT, CI, CD, QR) |
 
