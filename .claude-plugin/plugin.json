@@ -1,7 +1,7 @@
 {
   "name": "writing-documents",
   "version": "1.1.0",
-  "description": "One document skill for the whole team. write-document writes documents a reader gets in 30 seconds: the point first, key facts explicit so an AI summary cannot drop them, length limits for each type, and a summary test. review-document reads a document as each reader, runs the same summary test, and reports only findings with proof.",
+  "description": "One document skill for the whole team. write-document starts each outline from a heading template for the type (30 consulting and IT services types, built from published standards such as arc42, ISO/IEC/IEEE 29148, PRINCE2 and PMI), keeps key facts explicit so an AI summary cannot drop them, sets length limits for each type, and runs a summary test. review-document reads a document as each reader, runs the same summary test, and reports only findings with proof.",
   "author": {
     "name": "bhuvangnk-devx"
   },
@@ -15,6 +15,9 @@
     "status-update",
     "plain-language",
     "summary",
-    "tldr"
+    "tldr",
+    "templates",
+    "system-design",
+    "sow"
   ]
 }
