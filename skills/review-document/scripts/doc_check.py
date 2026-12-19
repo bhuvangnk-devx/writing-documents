@@ -8,8 +8,9 @@ Reports:
     the second "## " heading), with reading time at 200 words a minute
   - the opening (first two prose lines), and filler openings
   - em dashes ("—")
-  - long paragraphs (over 70 words) and long sentences or bullets (over 30 words)
-  - label headings ("Challenges and risks", "About us") that state no point
+  - long paragraphs (over 70 words) and long sentences or bullets (over 25 words)
+  - label headings ("Challenges and risks", "About us") that state no point,
+    and long headings (over 8 words) that cram a sentence
   - vague words that an AI summary drops or blurs ("soon", "significant")
   - table "Total" rows whose number does not match the rows above
   - "N items:" style counts that do not match the list that follows
@@ -268,17 +269,18 @@ def check_scan(text, lines):
     sents = []
     for n, p in paras:
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", p):
-            if words(s) > 30:
+            if words(s) > 25:
                 sents.append(f"line {n}: {words(s)} words: {s[:70]}...")
     for n, l in enumerate(lines):
         m = re.match(r"^\s*[-*]\s+(.*)", l)
-        if m and words(m.group(1)) > 30:
+        if m and words(m.group(1)) > 25:
             sents.append(f"line {n + 1}: {words(m.group(1))} words (bullet): {m.group(1)[:70]}...")
     out["long_sents"] = sents
     heads = [(n + 1, re.sub(r"^#+\s*(\d+[.)]?\s*)?", "", l).strip().rstrip(":"))
              for n, l in enumerate(lines) if re.match(r"^#{2,4}\s", l)]
     out["labels"] = [f"line {n}: {h}" for n, h in heads if h.lower() in LABELS]
     out["n_heads"] = len(heads)
+    out["long_heads"] = [f"line {n}: {words(h)} words: {h}" for n, h in heads if words(h) > 8]
     vague = {}
     for n, l in enumerate(lines):
         for m in VAGUE.finditer(l):
@@ -317,8 +319,9 @@ def main():
     for title, items in (("Filler openings", sc["filler"]),
                          ("Em dashes (use colons, commas, parentheses or periods)", sc["em_dashes"]),
                          ("Paragraphs over 70 words (wall of text)", sc["long_paras"]),
-                         ("Sentences or bullets over 30 words", sc["long_sents"]),
+                         ("Sentences or bullets over 25 words", sc["long_sents"]),
                          (f"Label headings that state no point ({len(sc['labels'])} of {sc['n_heads']})", sc["labels"]),
+                         ("Headings over 8 words (state the point in a few words)", sc["long_heads"]),
                          ("Vague words a summary will drop or blur", sc["vague"]),
                          ("AI-writing patterns (see references/AI-PATTERNS.md)", sc["ai"]),
                          ("Table totals that do not add up", check_tables(lines)),

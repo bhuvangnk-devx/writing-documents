@@ -58,9 +58,9 @@ No adjectives in place of evidence. "Transformative", "seamless", "cutting-edge"
 
 | Rule | Limit | Why |
 |---|---|---|
-| Headings state the point in a decision or record document | "Service account blocks go-live", not "Challenges and risks" | A reader who reads only headings gets the story |
+| Headings state the point in a few words | "Service account blocks go-live", not "Challenges and risks"; at most 8 words, no full sentence | A reader who reads only headings gets the story |
 | Paragraph length | At most 4 sentences or about 70 words | A longer block reads as a wall and is skipped |
-| Sentence length | Most under 20 words; none over 30 | Long sentences hide the fact in the middle |
+| Sentence length | About 20 words; none over 25 (sentence style: AI-PATTERNS.md) | Long sentences hide the fact in the middle |
 | One fact per bullet | A bullet that holds two facts loses one in a summary | |
 | Numbers to compare | 3 or more go in a table | A table is faster than prose for numbers |
 | Bold | Only the key fact or the request, at most one bold phrase per paragraph | Bold everywhere is bold nowhere |

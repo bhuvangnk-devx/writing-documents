@@ -1,6 +1,6 @@
 # Heading templates: Closure and any phase
 
-Read only the template for your type. Start from the (core) headings as a flexible guide. Add another heading only when the source has distinct facts for it and a reader needs it; merge sections that would repeat each other. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
+Read only the template for your type. Cover the content of the (core) headings in their order. The heading names are examples: write plain headings that fit this document. Add another heading only when the source has distinct facts for it and a reader needs it; merge sections that would repeat each other. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
 
 ## Closure
 
@@ -53,7 +53,7 @@ Note: blameless. Name systems and decisions, not people at fault.
 
 Sources: common challenge, solution, results case study structure.
 
-Note: the title may state the main result with its number. For a technical reader, add "How it works (technical detail)". The text has no request; the reader action goes in the cover message.
+Note: the title may state the main result with its number. For a technical reader, add "How it works". The text has no request; the reader action goes in the cover message.
 
 1. **Client and context** (core): one line on who and the situation.
 2. **Challenge** (core): the problem, with its number.
