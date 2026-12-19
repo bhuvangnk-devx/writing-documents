@@ -5,7 +5,7 @@ Use this file in SKILL.md step 2 as a flexible starting point for the outline, n
 ## How to use a template
 
 1. Find the type in the table below. Read only that phase file, and only the template for your type.
-2. Start from the headings marked **(core)**, in the template's order. Merge or drop a heading when the source has no facts for it or two headings would repeat the same list.
+2. Cover the content of the headings marked **(core)**, in the template's order. Their names are examples, not required labels: use plain, natural headings. Merge or drop a heading when the source has no facts for it or two headings would repeat the same list.
 3. Add a non-core heading only when the source has distinct facts for it that do not fit inside a core heading, and a named reader needs them. Do not list the headings you leave out.
 4. A template from the user, the client or the company wins over these files. So does an RFP's own order.
 

@@ -46,6 +46,7 @@ Where a pattern here conflicts with a rule in SKILL.md, the template or the user
 | Fake-strong verb | "serves as a centralized hub" | Use "is" or "has", or say what it does. |
 | Synonym cycling | "The agent... The assistant... The tool..." for one thing | Use one term every time. |
 | Dramatic fragments | "X. And Y. And Z." / "That's it. That's the whole thing." | Write complete sentences. |
+| Empty lead-in | "Delivery runs across four phases from kickoff to production:" before a table | Cut it when the heading already says what follows. |
 | Fake-profound kicker | A short mic-drop last line or aphorism: "That's your job. Lock it in." | Delete it. End on the last concrete point or the next action. |
 
 ## What `doc_check.py` flags

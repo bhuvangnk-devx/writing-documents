@@ -63,7 +63,7 @@ Rules:
 Think from first principles: ask who reads this, what each reader must do, and which facts serve that.
 
 - IF the user, client or company gives a template, THEN use its headings and order.
-- IF no template is given, THEN start from the type's `(core)` headings in `references/TEMPLATES.md` in that type's standard order. You may merge, rename, move or omit optional headings when useful, as long as each reader can find their content. Never force extra headings onto a short status update or email. Do not move the request to the top unless the type leads with the point or the user asks.
+- IF no template is given, THEN cover the content of the type's `(core)` headings in `references/TEMPLATES.md`, in its usual order. Their names are examples: write plain headings that fit this document. Merge, move or omit optional headings when useful, as long as each reader finds their content. Never force extra headings onto a short status update or email. Do not move the request to the top unless the type leads with the point or the user asks.
 
 Set a word budget within the ceiling in `references/TYPES.md` (a ceiling is a maximum, never a target):
 
@@ -186,5 +186,5 @@ Reply in a few short lines (use no em dashes; skip a line with nothing to say):
 
 1. Truth rules win.
 2. The user's explicit instructions win over all defaults.
-3. A client or company template wins on structure; page 1 still works alone.
+3. A client or company template wins on structure; page 1 still works alone. Our own templates are examples: plain, human prose wins over their labels.
 4. Each named reader's needs win over a short document. Shorten by removing repetition and what no reader needs.
