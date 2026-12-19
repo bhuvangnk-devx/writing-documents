@@ -87,7 +87,7 @@ First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It reports p
 
 ## 3b. AI-pattern pass (last)
 
-Read the document once against `references/AI-PATTERNS.md`, and check the AI-writing patterns that `doc_check.py` lists. Each hit is a finding when it makes a reader skim or trust the text less. Proof: the quoted line and the pattern name. Merge hits of one pattern into one finding. These are usually rank 3 (Slows); rank 2 when they fill page 1. Do not flag template headings, required tables or required lists: the type's structure rules win.
+Read the document once against `references/AI-PATTERNS.md`, and check the AI-writing patterns that `doc_check.py` lists. This pass checks sentence wording only. Each hit is a finding when it makes a reader skim or trust the text less. Proof: the quoted line and the pattern name. Merge hits of one pattern into one finding. These are usually rank 3 (Slows); rank 2 when they fill page 1.
 
 ## 4. Keep only the findings with proof
 

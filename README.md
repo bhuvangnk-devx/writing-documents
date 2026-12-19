@@ -111,13 +111,13 @@ To write in your own style, say "build my writing style profile". The agent meas
 | `skills/write-document/references/templates/` | Phase template files: pre-sales, requirements, design, build-and-test, governance, closure-and-guides |
 | `skills/write-document/references/TYPES.md` | Request placement, length ceilings, and document kinds |
 | `skills/write-document/references/READERS.md` | Starting rows and mindsets for 7 common readers |
-| `skills/write-document/references/AI-PATTERNS.md` | AI-writing patterns for the last check (banned words, filler phrases, binary contrasts, puffery, formatting slop), adapted from the no-ai-slop skill |
+| `skills/write-document/references/AI-PATTERNS.md` | AI-writing patterns for the last check, sentence wording only (banned words, filler phrases, binary contrasts, puffery), adapted from the no-ai-slop skill |
 | `skills/write-document/references/PERSONAL-STYLE.md` | Optional workflow to build a personal or project writing style profile |
 | `skills/write-document/scripts/style_profile.py` | Measures style metrics across sample documents |
 | `skills/review-document/SKILL.md` | The 3-part reader model and 5 review steps |
 | `skills/review-document/references/READERS.md` | Starting rows and mindsets for 7 common readers (synced) |
 | `skills/review-document/references/AI-PATTERNS.md` | AI-writing patterns (synced) |
-| `skills/*/scripts/doc_check.py` | Word counts and `--budget` gate, prose opening, em dashes, long paragraphs/sentences, label headings, vague words, table totals, list counts, undefined terms, AI-writing patterns (banned words, filler phrases, "not just", all-caps and zero-padded headings) |
+| `skills/*/scripts/doc_check.py` | Word counts and `--budget` gate, prose opening, em dashes, long paragraphs/sentences, label headings, vague words, table totals, list counts, undefined terms, AI-writing patterns in sentences (banned words, filler phrases, "not just" contrasts) |
 | `skills/*/scripts/summary_test.py` | Extracts candidate must-keep facts, prints the summary prompt, and compares summaries |
 | `tests/` | Four sample documents, must-keep facts, evaluation scripts, before/after comparison, and test results |
 
