@@ -5,6 +5,10 @@ One document skill for the whole team. It has two parts:
 - **write-document** writes or rewrites a document so each reader gets the point in 30 seconds and finds the detail for their job.
 - **review-document** reads a document cold as each of its readers, predicts what they do next, and reports ranked findings with proof.
 
+**Watch: why this exists (70 s)**
+
+[![Watch: why this exists (70 s)](assets/docs-loop-poster.png)](assets/docs-loop-explainer.mp4)
+
 ## The problem
 
 Teams write more documents now, and the documents get longer. Clients do not read walls of text. They skim, or they paste the file into an AI and ask "what was this doc about?". The summary keeps the general topic and blurs the details: the number, the owner, the date, the condition, the request.
