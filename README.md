@@ -11,11 +11,11 @@ Teams write more documents now, and the documents get longer. Clients do not rea
 
 These skills solve that problem from first principles:
 
-- **Outline and word budget confirmed first.** Before drafting, the agent measures the source with `doc_check.py`, proposes a lean outline and a word budget, and asks "Is this good enough for you?". It drafts only after you confirm.
-- **Flexible industry templates, never rigid checklists.** `TEMPLATES.md` indexes 30 consulting and IT delivery document types across pre-sales, requirements, design, build and test, governance, and closure. Each template marks 3 to 6 core headings as a starting point. Your own, your client's, or your company's template always wins. Each type keeps its standard order: a status update or email leads with the point and the request, while a design doc or proposal explains first and puts decisions at the end. A 2 to 3 line summary on top is optional: you decide.
-- **Short, scannable, and stated once.** Every fact, target and caveat lives in one section instead of repeating across chapters. `doc_check.py` checks total and page-1 word counts against the confirmed budget, and flags filler openings, em dashes, paragraphs over 70 words, sentences or bullets over 30 words, label headings, vague words, wrong table sums, mismatched list counts, and undefined terms.
-- **Zero invented facts.** Every number, date, owner and condition comes from your sources. Missing values stay open for you to fill.
-- **What our tests show.** Across 4 verbose sample documents (status update, proposal, design doc, and 2,173-word system design workshop notes), every final rewrite was 21% to 63% shorter than its source, stayed at or under its confirmed word budget, kept page 1 under 170 words, and passed `doc_check.py` with zero issues. In open AI summaries of the three shorter documents, zero of 42 must-keep facts were dropped, while 3-bullet summaries and the 1,700-word system design still lost or blurred facts within 2-run smoke-test noise. Full numbers: `tests/RESULTS.md`.
+- **Confirm the outline first.** The agent measures the source with `doc_check.py`, proposes an outline and word budget, and waits for your yes.
+- **Flexible industry templates.** `TEMPLATES.md` covers 30 delivery types. Your template wins; updates lead with the ask, and design docs put decisions last.
+- **Short, scannable, and complete.** Verbose drafts shrink, dense notes keep every substantive detail, and critical caveats stay right beside their claims.
+- **Zero invented or silently deleted facts.** Every fact comes from your sources. Missing values stay open, and hard limits list any cuts.
+- **Verified on models.** Verbose drafts shrank 9% to 62%, HLD notes dropped from 3,328 to 2,272 words, and Haiku and Codex passed (`tests/RESULTS.md`). No human test yet.
 
 ## Install
 
@@ -30,7 +30,7 @@ Pick one method. Each takes about a minute.
 
 Restart Claude Code. Type `/` and check that `write-document` and `review-document` appear in the list.
 
-**Other agents (Codex, Cursor, Gemini CLI and more)** with the `skills` CLI from [skills.sh](https://skills.sh). We verified Codex (`codex-cli 0.177.4`): it discovered `write-document`, measured the source, showed a clean outline with no em dashes, and wrote a 160-word status email within its 180-word budget (`tests/RESULTS.md`). Cursor was not tested end-to-end in CLI mode.
+**Other agents (Codex, Cursor, Gemini CLI and more)** with the `skills` CLI from [skills.sh](https://skills.sh). We verified Codex (`codex-cli 0.177.4`): it found `write-document`, showed an outline with no em dashes, and wrote a 160-word email (`tests/RESULTS.md`). Cursor was not tested in CLI mode.
 
 ```bash
 npx skills add bhuvangnk-devx/writing-documents
@@ -128,7 +128,7 @@ Each skill carries its own copy of `doc_check.py`, `summary_test.py` and `READER
 
 ## Status
 
-Verified with AI writers, summarizers and judges on 4 sample documents in Claude Code (`claude -p`) and a two-turn sanity check in Codex (`codex exec`); see `tests/RESULTS.md`. Human reader testing is not yet complete. Open an issue when a case fails.
+Verified with AI models and script checks only (`claude -p` with Sonnet and Haiku, and `codex exec`); see `tests/RESULTS.md`. No test with human readers has been run. Open an issue when a case fails.
 
 ## License
 

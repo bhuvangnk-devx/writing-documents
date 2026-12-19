@@ -56,16 +56,19 @@ Rules:
 - Take mindset from evidence. A role is not a mindset; `READERS.md` is only a start. Tell the user in one line what you assumed.
 - Mindset never changes a fact. Do not flatter, and do not hide a limit.
 - An engineer who builds from a business document has the largest job and the largest gap. Give that reader the most care.
-- Ignore a source that answers no reader's question, and say so.
+- Ignore an unrelated source file that answers no reader's question, and say so.
 
 ## 2. Show the outline and get it confirmed before you draft
 
-Think from first principles about the source and the readers: ask who reads this, what each reader must do, and which facts serve that. Find the type in `references/TEMPLATES.md` and read only that type's template. Treat the template as a flexible starting point, not a rule: start from its `(core)` headings in the template's order, merge or drop headings that have no source facts or would repeat another section, and add a non-core heading only when the source has distinct facts for it that a named reader needs. Do not move the request up unless the type leads with the point or the user asks. A template from the user, client or company wins.
+Think from first principles: ask who reads this, what each reader must do, and which facts serve that.
+
+- IF the user, client or company gives a template, THEN use its headings and order.
+- IF no template is given, THEN start from the type's `(core)` headings in `references/TEMPLATES.md` in that type's standard order. You may merge, rename, move or omit optional headings when useful, as long as each reader can find their content. Never force extra headings onto a short status update or email. Do not move the request to the top unless the type leads with the point or the user asks.
 
 Set a word budget within the ceiling in `references/TYPES.md` (a ceiling is a maximum, never a target):
 
-- **Rewriting or tightening an existing draft:** set the budget **shorter than the measured source** (usually 20% to 60% shorter) by cutting filler, repetition and unneeded sections.
-- **Turning rough notes into a structured document (such as workshop notes into an HLD):** set the tightest budget that holds the source facts without repetition, boilerplate or anchoring on the `TYPES.md` ceiling.
+- IF you rewrite a verbose draft, THEN set the budget below the measured source by cutting filler and repetition.
+- IF you turn dense notes into a structured document (such as an HLD), THEN set a budget large enough to hold every distinct substantive source detail without padding or repetition.
 
 Show the user the outline as a sample of the output: each heading and sub-heading in order, with one line under it on what goes there. In the header line, state who it is for, the depth, the measured source word count (when from a source), and the word budget. Use no em dashes (`—`). Do not show the reader map table, and do not draft any section yet. End with "Is this good enough for you?". Draft only after the user confirms.
 
@@ -93,7 +96,7 @@ When the user said "do not ask" or has no time: show the outline in your reply, 
 3. **No filler openings in any type.** No greeting, no "this document describes", no history of the project. Before the opening, put only a title and a short header (To, From, Date) when the type uses one.
 4. **A separate summary block on top (TL;DR) is optional.** Add it only when the user asks for one. Otherwise offer it in one line in your reply.
 5. **The user's order wins.** When the user asks for the ask on top, or names a template, use it.
-6. **State each fact, target, list and caveat in full once**, in the section that owns it. An executive summary states only the headline numbers and decision; other sections point to the owning section ("see section 2.2") instead of repeating numbers, phases, caveats or definitions.
+6. **State each detailed table or list once**, in the section that owns it, and point there ("see section 2.2") instead of repeating it. **Keep critical qualifications beside every claim:** IF an executive summary or opening states a headline result, date or target, and a condition, test limit or expiring dependency can change the decision, THEN state that caveat in a few words right beside the claim too, and point to the detailed section.
 7. **Do not fill or narrate what the source does not have.** Leave out any template section, sub-section or table column whose facts are missing from the source. Do not invent consequences, do not repeat "to confirm" down a column, and never write "the source does not state" inside the document. Put real client decisions once under Open questions, and tell the author what you left out in your reply.
 
 `references/READ-FAST.md` gives the openings, the rules for the optional summary block, and the story order (context, problem, turn, ask) for a document that must persuade.
@@ -127,7 +130,7 @@ When the user said "do not ask" or has no time: show the outline in your reply, 
 | T2 | Do not invent amounts, dates, names or deadlines. Leave a missing value out and tell the user to add it. Write "to agree" only when the reader sets the value. Mark your own numbers "proposed". |
 | T3 | Keep conditions exact: same number, comparison and object. "Below 2%" must not become "acceptable". |
 | T4 | Claim no more than the evidence, in headings too. A test result is not a production result. If the recommendation depends on something not measured, say so in one line. |
-| T5 | Keep a caveat that can change the decision, beside the claim, once. |
+| T5 | Keep a caveat that can change the decision right beside every statement of that claim. |
 | T6 | When sources disagree or people have not decided, do not choose silently (step 8). |
 | T7 | Counts match their lists. Sums are correct. Check with `doc_check.py`. |
 | T8 | You may raise a point the sources miss (for example consent) when it can change the decision. Write it as a question. |
@@ -136,9 +139,10 @@ Brevity never overrides a truth rule.
 
 ## 7. Cut pass
 
-Cut what no reader in the map needs: sections that answer no question, background every reader knows, any fact or caveat stated twice, prose that repeats a table, process stories, generic risk lists, hedges, filler words. Do not cut one reader's detail because another reader does not need it.
+Cut repetition and filler first: sections that answer no question, prose that repeats a table, generic introductions or praise without evidence, hedges, filler words. Never silently delete a distinct substantive source detail (a fact, number, date, named party or owner, scope or exclusion, condition, exception, uncertainty, rejected-option trade-off, or schedule conflict) to meet a word budget.
 
-Stay at or under the confirmed word budget from step 2 (within the ceilings in `references/TYPES.md`). A rewrite of an existing draft must be shorter than its measured source; a structured document built from rough notes must fit its confirmed budget with zero padding or invented detail. If the user gave a limit, meet it and say which reader questions it left out.
+- IF your outline budget is too tight to keep all substantive source details, THEN keep the details in the body or an appendix and tell the user why the draft is over the initial estimate (while staying within `references/TYPES.md` ceilings where possible).
+- IF the user set a hard word limit that cannot fit every detail, THEN meet the hard limit, keep the decision-critical facts and caveats, and list every omitted source detail in your reply.
 
 ## 8. Put the honesty text in the right place
 
@@ -161,10 +165,10 @@ Write 2 to 4 lines: the point, the action and the date, in the user's tone. Say 
 ## 10. Final check and report
 
 1. **Mechanical check:** run `python3 scripts/doc_check.py <file> --budget <budget>`. Fix any wrong sum or count, em dash, filler opening, paragraph over 70 words, sentence or bullet over 30 words, label heading, or vague word. Define in a few words (or replace with plain words) every term it lists, so `doc_check.py` reports none.
-2. **Scan check:** from the title, the first paragraph and the headings only, check that a reader sees the topic and finds the request in 30 seconds (in the first paragraph for a status update or email; in its own named section for other types).
-3. **Summary test:** give the draft to a fresh model with the prompt from `python3 scripts/summary_test.py prompt <file>`, then run `summary_test.py compare` with your must-keep list. Tighten any lost or blurred fact in place without repeating facts or breaking the type's order (`references/READ-FAST.md`).
-4. **Reader check:** read the draft cold as each reader (use separate subagents when available). Check that each reader's job questions and objections are answered before the request. Fix only problems with proof.
-5. **Final budget gate:** if steps 2 to 4 changed the file, run `python3 scripts/doc_check.py <file> --budget <budget>` again after your last edit. If total words exceed the budget, cut repetition and wordy phrasing until the draft is at or under budget; only if cutting further would drop required source facts for a named reader, tell the user the exact overrun and why.
+2. **Opening and skim check:** read the opening (or Executive summary) alone: check that the reader can name the purpose, impact, action, owner, deadline, and any caveat that could change the decision. Read the headings and first sentences only: check that the reader can find the rationale, trade-offs, dependencies (including date conflicts such as a contract expiring before launch) and next steps; if not, sharpen the heading or add a short pointer.
+3. **Source coverage check:** privately match every distinct substantive detail from the source (numbers, dates, scope and exclusions, conditions, exceptions, uncertainties, named parties and owners, rationale and trade-offs) to its place in the body or appendix. Restore any missing detail and remove any unsupported claim.
+4. **Summary and reader check:** give the draft to a fresh model with `python3 scripts/summary_test.py prompt <file>`, then run `summary_test.py compare` with your must-keep list (`references/READ-FAST.md`). Read the draft cold as each reader (use subagents when available) to verify their job questions and objections are answered before the request. Separate draft omissions (fix in step 3) from AI summary losses (tighten wording in place).
+5. **Final gate:** if steps 2 to 4 changed the file, run `python3 scripts/doc_check.py <file> --budget <budget>` and verify source coverage again after your last edit. Cut repetition first; IF a hard limit still conflicts with complete source coverage, THEN flag the conflict and list every omitted detail in your reply.
 
 Reply in a few short lines (use no em dashes; skip a line with nothing to say):
 

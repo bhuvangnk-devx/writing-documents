@@ -58,7 +58,8 @@ In each pass, act as the reader and record:
 
 | Check | What you record |
 |---|---|
-| **30-second look.** Read only the title, the first paragraph and the headings. | In your own words: the point, and what you are asked to do. A difference from the frame is a finding. |
+| **30-second opening check.** Read only the title and the opening (or Executive summary). | Can this reader name the purpose, impact, action, owner and deadline? IF a condition or caveat could change the decision (such as an untested live case or an expiring contract), is it right beside the claim? Missing caveats beside claims are rank 1 or 2 findings. |
+| **Skim check.** Read only the headings and first sentences of each section. | Can this reader find the rationale, trade-offs, dependencies and next steps? Flag headings or missing pointers that hide them. |
 | **Stop point.** Read on as this reader reads. | Where this reader stops or starts to skim, and why. |
 | **Job questions.** | For each question of this reader's job: answered or not, where, and whether the answer is specific enough to use. |
 | **Mindset and objections.** | Whether the document answers this reader's main objection or stated concern, and where. An answer after the request is late. |
@@ -74,15 +75,15 @@ Many readers paste a long document into an AI and ask "what was this doc about?"
 2. Give the document to a fresh model that has seen nothing else (a subagent, a CLI call, or a new chat) with the prompt from `python3 scripts/summary_test.py prompt <file>`.
 3. Run `python3 scripts/summary_test.py compare <facts.txt> <summary.txt>`, then read each BLURRED or DROPPED fact yourself.
 
-Each lost fact is a finding. The proof is the summary text. The usual cause is in the document: the fact is late, inside a long paragraph, vague ("soon", "higher than estimated"), split from its condition, or written as a hope and not a request. When no fresh model is available, skip this pass and say so in the report.
+Each lost fact is an AI-summary finding (proof: the summary text). Separate AI summary losses from draft omissions: a fact missing from the document itself belongs in the Truth pass (step 3), whereas a fact present in the document that the summary dropped or blurred belongs here. When no fresh model is available, skip this pass and say so in the report.
 
 ## 3. Truth pass
 
 First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It reports page-1 and total word counts, the opening, filler openings, em dashes, paragraphs over 70 words, sentences or bullets over 30 words, label headings, vague words, table totals that do not add up, counts that do not match their list, and terms with no definition nearby. Treat its output as candidates: a flagged item is a finding only when it changes what a reader in the model does (for example, a status update hides the request in its last paragraph, so the busy decider never sees it). Do not flag a design doc, proposal or other structured type because its request is at the end, and do not ask to reorder a standard structure: that is its usual order. Flag it only when the request is missing, vague or hidden in a paragraph.
 
-- With the sources: check each number, date, name and condition against them. A condition must keep the same number, comparison and object ("below 2%" must not become "acceptable"). A claim must not be larger than its evidence (a test result is not a production result).
-- Without the sources: check that counts match their lists and sums are correct (`doc_check.py` checks both). List each important claim with no evidence in the document. Say that you could not check facts against sources.
-- Look for two statements in the document that contradict each other, or facts repeated in full across multiple sections.
+- With the sources: privately check every distinct substantive source detail (numbers, dates, names, owners, scope and exclusions, conditions, exceptions, uncertainties, and rejected-option trade-offs) against the document. Flag any silent omission, weakened condition ("below 2%" turned into "acceptable"), or claim separated from a qualification that can change the decision.
+- Without the sources: check that counts match their lists and sums are correct (`doc_check.py` checks both). Flag any headline claim whose qualification sits only in a later section or is missing, and list important claims with no evidence. Say that you could not check facts against sources.
+- Check for internal contradictions or schedule collisions across sections (for example, a vendor contract expiring before the pilot or launch date).
 
 ## 4. Keep only the findings with proof
 

@@ -22,7 +22,7 @@ Sources: PMI project charter contents (Process Groups Practice Guide, 2023); PRI
 
 Sources: PRINCE2 highlight report; common RAG (red, amber, green) project status reports.
 
-Note: this type leads with the point (TYPES.md, placement), under 250 words in all. Put overall status, the date at stake, the blocker and the immediate ask in the opening lines; add a separate "Decisions needed" list only when more than one person must act. Do not repeat the opening blocker in Risks or Next steps.
+Note: this type leads with the point (TYPES.md, placement), under 250 words in all. Put overall status, the date at stake, the blocker and the immediate ask in the opening lines. For a short email update, one compact bullet list (or 1 to 2 light headings) is enough: do not force all headings below when they would repeat actions. Do not repeat the opening blocker in Risks or Next period.
 
 1. **Status and immediate ask** (core, opening lines): green, amber or red, the date at stake, why, and who must do what by when.
 2. **Decisions and help needed**: include as its own list only when two or more people have separate actions.

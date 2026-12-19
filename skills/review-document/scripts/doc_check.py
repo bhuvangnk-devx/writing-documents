@@ -71,14 +71,15 @@ NUM = r"-?\d+(?:\.\d+)?"
 def to_range(cell):
     """'120,000' -> (120000, 120000); '10-12', '120,000 - 140,000', '3 to 5' -> (lo, hi).
     Returns None for an empty cell or a dash, and False for text that is not a number."""
-    c = re.sub(r"(?<=\d),(?=\d{3})", "", cell)
+    c = re.sub(r"\([^)]*\)", "", cell)
+    c = re.sub(r"(?<=\d),(?=\d{3})", "", c)
     c = re.sub(r"[^\d.\s\-–—to]", "", c).strip().replace("–", "-").replace("—", "-")
     if c in ("", "-", "."):
         return None
     m = re.fullmatch(rf"({NUM})\s*(?:-|to)\s*({NUM})", c)
     if m:
         return float(m.group(1)), float(m.group(2))
-    m = re.fullmatch(NUM, c.replace(" ", ""))
+    m = re.fullmatch(NUM, c)
     return (float(m.group(0)),) * 2 if m else False
 
 

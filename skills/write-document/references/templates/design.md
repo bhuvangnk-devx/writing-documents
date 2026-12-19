@@ -10,7 +10,7 @@ Sources: arc42 (12 sections); ISO/IEC/IEEE 42010 (stakeholders, concerns, views,
 
 - **Document control**: include only fields the source gives (such as status and review date).
 
-1. **Executive summary** (core): what the system does, for whom, the chosen option, the headline cost and timeline, and the decision needed. Keep quality targets in 2.2 instead of repeating them here.
+1. **Executive summary** (core): what the system does, for whom, the chosen option, the headline cost and timeline, any blocker or expiring dependency that puts those dates or targets at risk, and the decision needed. Keep the full quality-targets table in 2.2.
 2. **Introduction and goals** (core)
    - 2.1 Scope and business drivers: what phase 1 covers, what is out of scope, the current problem and business targets with numbers
    - 2.2 Quality goals and non-functional targets: one table for availability, latency, throughput, RPO, RTO, retention and audit. State these numbers once here; other sections point here and never repeat them.

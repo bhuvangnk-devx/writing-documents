@@ -6,9 +6,9 @@ Read only the template for your type. Start from the (core) headings as a flexib
 
 Sources: Shipley proposal guidance; common RFP response templates. When there is an RFP, its order and numbering win over this list.
 
-Note: the executive summary is 3 to 5 sentences: the need, the solution, the price and the timeline. It is part of the type, not the optional summary block. Sections 2 and 3 follow the story order (READ-FAST.md). When scope, timeline and pricing share the same phases, combine them into one phase-and-price table instead of listing the phases three times. State the main proof caveat once beside the proof result, not across every section. Next steps holds the request and client dependencies: who, what, by when.
+Note: the executive summary is 3 to 5 sentences: the need, who proposes what, the price and running cost, the timeline, and the proof result with its main caveat right beside it. It is part of the type, not the optional summary block. Sections 2 and 3 follow the story order (READ-FAST.md). When scope, timeline and pricing share the same phases, combine them into one phase-and-price table instead of listing the phases three times. Put the sign-off ask and client dependencies together in Next steps instead of duplicating them.
 
-1. **Executive summary** (core): the client's goal, what we propose, the price and timeline, and why us, in their terms.
+1. **Executive summary** (core): the client's problem, what we propose, the price and timeline, the proof with its main limit, and the decision date.
 2. **Understanding of your need** (core): their situation and problem, with their numbers, in their words.
 3. **Proposed solution** (core): what we build or do, and how it solves the problem.
    - 3.1 Approach and method
