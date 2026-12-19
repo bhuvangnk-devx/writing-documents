@@ -85,6 +85,10 @@ First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It reports p
 - Without the sources: check that counts match their lists and sums are correct (`doc_check.py` checks both). Flag any headline claim whose qualification sits only in a later section or is missing, and list important claims with no evidence. Say that you could not check facts against sources.
 - Check for internal contradictions or schedule collisions across sections (for example, a vendor contract expiring before the pilot or launch date).
 
+## 3b. AI-pattern pass (last)
+
+Read the document once against `references/AI-PATTERNS.md`, and check the AI-writing patterns that `doc_check.py` lists. Each hit is a finding when it makes a reader skim or trust the text less. Proof: the quoted line and the pattern name. Merge hits of one pattern into one finding. These are usually rank 3 (Slows); rank 2 when they fill page 1. Do not flag template headings, required tables or required lists: the type's structure rules win.
+
 ## 4. Keep only the findings with proof
 
 For each candidate, write the reader, the text and the result. Drop it when one of the three is missing. Drop it also when:
@@ -110,6 +114,7 @@ Give the user this, and nothing more:
 1. **Frame:** who the document is for and what it must achieve. One line.
 2. **Verdict for each reader:** one line. What this reader does next, and why. Example: "CTO: holds approval. The failover claim has no test result."
 3. **Findings:** a table, rank 1 first, at most seven rows. Columns: rank, reader, the text or the missing answer, what the reader does, the fix. Give the count of findings that did not fit, in one line.
+   For an AI-pattern finding, put the quoted line and the pattern name in the text column, and a short plain rewrite as the fix.
 4. **Keep:** at most three things that work for a reader and must stay in a rewrite.
 5. **Assumed:** what you assumed about the readers and about unclear words in the request.
 6. **Facts:** what you checked (counts, sums, sources) and what you could not check.
