@@ -11,7 +11,7 @@ Everybody writes more documents now, and the documents get longer. Clients do no
 
 These skills make the agent write for that reader:
 
-- **The point comes first.** The first paragraph states the request, the result or the status. A 2-3 line summary on top is optional: the agent offers it, and you decide.
+- **Each type keeps its standard structure.** A design doc follows the common design doc structure and lists open questions and decisions at the end. Proposals, SOWs, PRDs and status reports follow their usual templates. Your own template wins. A status update or an email leads with the status or the request. A 2-3 line summary on top is optional: the agent offers it, and you decide.
 - **Key facts survive a summary.** Each number, owner, date and request is explicit, so an AI summary cannot drop or blur it. The agent tests this: a fresh model summarizes the draft, and a script checks which must-keep facts survived.
 - **Short and scannable.** Each document type has a length limit. Headings state the point. Paragraphs are short. A script flags walls of text, filler openings and vague words.
 - **Each reader gets their detail.** A manager reads page 1. An engineer gets a labelled technical section after it.
@@ -83,7 +83,7 @@ If you want documents in your own style, say "build my writing style profile". T
 |---|---|
 | 1. Map the readers | For each reader: the job they do with the document, and the side they do not know (business or technical) |
 | 2. Choose the depth | Asks you one question at most, and only when the depth is a real choice |
-| 3. Lead with the point | Lists the must-keep facts. Writes the first paragraph with the request or result. Offers an optional summary block. |
+| 3. Follow the type's structure | Lists the must-keep facts. Keeps the type's section order. Leads with the point only in updates and emails. Offers an optional summary block. |
 | 4. Give each reader their detail | Adds only the sections that answer a reader's question |
 | 5. Draft for fast reading | Short paragraphs, headings that state the point, every key fact explicit |
 | 6. Apply the truth rules | Takes facts from sources, keeps exact conditions, and checks counts and sums |
@@ -107,8 +107,8 @@ If you want documents in your own style, say "build my writing style profile". T
 | File | Content |
 |---|---|
 | `skills/write-document/SKILL.md` | The 10 write steps and the truth rules |
-| `skills/write-document/references/READ-FAST.md` | The opening, the optional summary block, scannable layout, summary survival, story order |
-| `skills/write-document/references/TYPES.md` | Defaults and length limits for each document type |
+| `skills/write-document/references/READ-FAST.md` | Openings, the optional summary block, scannable layout, summary survival, story order |
+| `skills/write-document/references/TYPES.md` | Section order, placement of the request, and length limits for each document type |
 | `skills/write-document/references/READERS.md` | Starting points for 7 common readers, with usual mindsets |
 | `skills/write-document/references/PERSONAL-STYLE.md` | Optional: build a style profile from your own documents |
 | `skills/write-document/scripts/style_profile.py` | Measures the style of sample documents |

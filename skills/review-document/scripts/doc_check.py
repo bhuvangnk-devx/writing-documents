@@ -195,7 +195,7 @@ def main():
     print(f"Words: {total} (about {max(1, round(total / WPM))} min)")
     print(f"Page 1 words: {p1} (about {max(1, round(p1 / WPM))} min)" + ("  <- over 500, check page 1" if p1 > 500 else ""))
     sc = check_scan(text, lines)
-    print(f"\nOpening (must state the point or the request): {sc['first']}")
+    print(f"\nOpening (status update or email: must state the point or the request; other types: no filler): {sc['first']}")
     for title, items in (("Filler openings", sc["filler"]),
                          ("Paragraphs over 70 words (wall of text)", sc["long_paras"]),
                          ("Sentences or bullets over 30 words", sc["long_sents"]),

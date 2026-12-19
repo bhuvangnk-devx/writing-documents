@@ -1,22 +1,22 @@
-# RM Assistant, Phase 2: Week 14 update
+# Northwind Bank RM Assistant, Week 14: Phase 2 go-live on 15 January is at risk
 
-**To:** Pak Hendra and the project team. **From:** Arjun.
+**To:** Pak Hendra and the Northwind Bank project team
+**From:** Arjun
 
-**At risk:** the Phase 2 go-live on 15 January is at risk. The production service account is not created. It waits on a design review by Reza (infrastructure team). **Ask: Pak Hendra, please escalate the service account request to Reza's manager so the account exists by 23 December.** The team needs three weeks of testing on production data before go-live.
+**Status: at risk.** The production service account is not created. It waits on Reza's infrastructure design review. The team needs three weeks of testing on production data before go-live. If the account does not exist by 23 December, the 15 January go-live date is at risk.
 
-## Done
+**Ask:** Pak Hendra, please escalate the service account request to Reza's manager. We need the account by 23 December.
 
-- **Data:** the warehouse connection pulls holdings for all 4,200 pilot customers.
-- **Pilot:** 18 more relationship managers (RMs) joined from Jakarta Selatan. The pilot has 43 RMs.
-- **Time saved:** average meeting preparation fell from 35 to 12 minutes. Only 21 of 43 RMs answered the survey.
-- **Compliance:** recommendations need a disclaimer. Ibu Ratna's team must review them before RMs see them in production.
+## Progress: pilot grows to 43 RMs, time saved
+- **Data:** We pull portfolio holdings for all 4,200 pilot customers.
+- **Pilot:** 18 new relationship managers (RMs, who use the assistant) from Jakarta Selatan joined. The pilot now has 43 RMs.
+- **Time saved:** In the survey, average meeting preparation fell from 35 to 12 minutes. Only 21 of 43 RMs have answered.
+- **Compliance:** Ibu Ratna's team will review product recommendations before RMs see them in production. We add a disclaimer, because the regulator OJK may treat recommendations as financial advice.
 
-## Open
-
-- **Foreign currency transactions:** the feed shows some of them wrongly. The team is fixing this.
-- **Language model (LLM) cost:** November cost USD 1,850 against a USD 1,200 budget, because briefings are longer. Caching and shorter prompts should fix this by January. Not yet tested.
+## Risks: foreign currency data and LLM cost
+- **Foreign currency transactions:** The transactions feed shows some of them wrongly. The team is fixing it.
+- **Cost of the large language model (LLM):** November cost USD 1,850 against a budget of USD 1,200. We will use caching and shorter prompts to return to budget by January.
 
 ## Next
-
-- The team writes the disclaimer text and fixes the foreign currency feed.
-- Arjun shares updated cost projections next week.
+- **Arjun's team:** Fix the foreign currency issue and write the disclaimer text.
+- **Arjun:** Send updated cost projections next week.

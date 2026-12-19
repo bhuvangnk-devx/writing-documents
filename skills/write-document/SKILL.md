@@ -1,6 +1,6 @@
 ---
 name: write-document
-description: Write or rewrite a document so that each reader gets the point in 30 seconds, can use it without help, and does not need an AI to summarize it. Use BEFORE drafting or rewriting any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, client update email, guide, explainer — in any format (.docx, Google Doc, PDF, Markdown, HTML, slides). Use when the user asks to "write", "draft", "rewrite", "shorten", "simplify", "add a TL;DR", "make it skimmable" or "make a doc/report/proposal", or says a document is too long, too vague, or that the client will not read it. Leads with the decision or request, maps every reader, keeps the key numbers, owners, dates and requests explicit so an AI summary cannot drop them, keeps every fact true to the sources, and tests the draft with a summary test. To review a document without rewriting it, use review-document.
+description: Write or rewrite a document so that each reader gets the point in 30 seconds, can use it without help, and does not need an AI to summarize it. Use BEFORE drafting or rewriting any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, client update email, guide, explainer — in any format (.docx, Google Doc, PDF, Markdown, HTML, slides). Use when the user asks to "write", "draft", "rewrite", "shorten", "simplify", "add a TL;DR", "make it skimmable" or "make a doc/report/proposal", or says a document is too long, too vague, or that the client will not read it. Keeps the standard structure of each type, leads with the point only in status updates and emails, maps every reader, keeps the key numbers, owners, dates and requests explicit so an AI summary cannot drop them, keeps every fact true to the sources, and tests the draft with a summary test. To review a document without rewriting it, use review-document.
 ---
 
 # Writing documents people read
@@ -20,11 +20,11 @@ When no rule fits a case, decide from these.
 4. **The writer cannot read their own document as the reader.** Test it as each reader, cold.
 5. **A problem needs proof:** the reader, the exact text or missing answer, and what that reader does as a result. Style opinions are not problems.
 6. **Truth wins over brevity and persuasion.** Fit the order and emphasis to the reader. Never fit the facts.
-7. **Assume the reader skims it or pastes it into an AI.** The point, the request and the must-keep facts must be early, explicit and short, so that both a 30-second reader and an AI summary keep them.
+7. **Assume the reader skims it or pastes it into an AI.** The request and the must-keep facts must be explicit, short and easy to find, so that both a skimming reader and an AI summary keep them. Where they go depends on the type (step 3).
 
 In your reply, say first in one line who the document is for and what they must do after they read it.
 
-References: `references/READ-FAST.md` (the opening, the optional summary block, scannable layout, summary survival, story order), `references/TYPES.md` (defaults and length limits for each document type), `references/READERS.md` (seven common readers with a usual mindset), `references/PERSONAL-STYLE.md` (optional; only when the user asks for "my style" or `~/.claude/writing-style/PROFILE.md` exists). To review without rewriting, use review-document.
+References: `references/READ-FAST.md` (openings, the optional summary block, scannable layout, summary survival, story order), `references/TYPES.md` (section order, placement and length limits for each document type), `references/READERS.md` (seven common readers with a usual mindset), `references/PERSONAL-STYLE.md` (optional; only when the user asks for "my style" or `~/.claude/writing-style/PROFILE.md` exists). To review without rewriting, use review-document.
 
 ## 1. Map the readers
 
@@ -79,24 +79,26 @@ Depths for your notes: **Brief** (about one page), **Layered** (page 1 for all, 
 
 After the draft, offer the other depth in one line. When the user picks a short document for a mixed audience, say once which reader will find it thin. Then do what they chose.
 
-## 3. Lead with the point
+## 3. Follow the type's structure, and make the key facts explicit
 
-1. **Must-keep list (your notes).** At most 10 lines: the request (who, what, by when), the key numbers, the owners, the dates, and the limit that can change the decision. Every line must appear explicitly on page 1. `python3 scripts/summary_test.py extract <source>` lists candidates.
-2. **The first paragraph states the point:** the request for a decision document, the main result for a record, the coverage and what is open for a reference, the status for an update. No greeting, no context, no "this document describes" before it. Write it first, in at most 120 words.
-3. **A separate summary block on top (TL;DR) is optional.** Add it only when the user asks for one. Otherwise offer it in one line in your reply.
+1. **Must-keep list (your notes).** At most 10 lines: the request (who, what, by when), the key numbers, the owners, the dates, and the limit that can change the decision. Each line must appear explicitly in the document, in the section where the type puts it. `python3 scripts/summary_test.py extract <source>` lists candidates.
+2. **Keep the type's standard structure** from `references/TYPES.md` (for example the Google design doc structure, common SOW and PRD templates, a RAG status report). A template from the user, client or company wins over it. The structure wins over "lead with the point". The skill makes the text clear inside the structure; it does not reorder, rename or drop standard sections that a reader needs.
+   - **Lead with the point** only in a status update, a client update email, any short email and the cover message: the first paragraph states the status or the request.
+   - **In every other type** (proposal, design doc, PRD, SOW, estimate, report and others), the opening is the type's first standard section (for example "Context and scope" in a design doc), in concrete terms and numbers. The decisions and requests go in the type's own section ("Open questions", "Next steps", "Approvals"), usually the last. Each request is explicit: who, what, by when.
+3. **No filler openings in any type.** No greeting, no "this document describes", no history of the project. Before the opening, only a title and a short header (To, From, Date) when the type uses one.
+4. **A separate summary block on top (TL;DR) is optional.** Add it only when the user asks for one. Otherwise offer it in one line in your reply.
+5. **The user's order wins.** When the user asks for the ask on top, or names a template, use it.
 
-`references/READ-FAST.md` gives the opening for each kind, a before and after example, the rules for the optional summary block, and the story order (context, problem, turn, ask) for a document that must persuade.
+`references/READ-FAST.md` gives the openings, a before and after example, the rules for the optional summary block, and the story order (context, problem, turn, ask) for a document that must persuade. Page-1 and whole-document length limits for each type are in `references/TYPES.md`.
 
-**Page 1** holds the opening, the one table or list that proves it, the main limit and the request. Its length limit for each type is in `references/TYPES.md`. A reader who stops there has the point and the proof. Nothing before the opening except a title and a short header (To, From, Date) when the type uses one.
-
-For a small decision or a status update, the opening can be the whole document.
+For a status update, the first paragraph can be the whole document.
 
 ## 4. Give each reader their detail
 
 - Each section answers a question that a reader in the map asks. No question, no section.
 - Every such question gets an answer, or one line that says it is not known.
 - Explain the side a reader does not know, where they meet it.
-- The decider's sections first. Lead each section with what its reader cares about. Answer their objection where they will meet it.
+- Keep the type's section order. Inside it, lead each section with what its reader cares about. Answer their objection where they will meet it.
 - Label detail sections so their reader finds them and others skip them: "How it works (technical detail)".
 - A technical section is specific: method, setup, data, numbers, what failed.
 - Long lookup material goes in an appendix.
@@ -108,10 +110,10 @@ For a small decision or a status update, the opening can be the whole document.
 - Short sentences, one idea each, active voice, common words.
 - **Be specific.** "We cut the search index from $1,096 to $68 a month", not "we improved cost". Make a sentence a reader cannot check or use specific, or delete it.
 - One term for one thing. Define each term, including metric names (F1, p95), where it first appears if any reader may not know it.
-- Headings state the point in a report, proposal, design doc, status update or case study ("Service account blocks go-live", not "Challenges and risks"). Plain labels in a reference document.
+- Headings state the point in a report, proposal, design doc, status update or case study where it helps the reader ("Service account blocks go-live", not "Challenges and risks"). Keep the standard section names when readers look for them ("Goals and non-goals", "Alternatives considered"); you may add the point after the name. Plain labels in a reference document.
 - Paragraphs of at most 4 sentences. One fact per bullet. Three or more numbers to compare go in a table. A diagram only when text is hard to follow.
 - **Write each must-keep fact so it survives alone:** the number with its unit, the owner by name, an exact date (not "soon"), the condition beside the claim, the result and not the activity. A request reads as a request ("We need X from Y by Z"), not as a hope. Rules and examples: `references/READ-FAST.md` part 3.
-- No filler openings, no section previews, no "about us" or "why us" section, no closing summary, no sales adjectives in place of evidence.
+- No filler openings, no section previews, no closing summary that the type does not have, no sales adjectives in place of evidence. A standard section such as "Team and relevant experience" holds facts with numbers, not praise.
 
 ## 6. Truth rules (always apply)
 
@@ -154,9 +156,9 @@ If the user asks for assumptions in the document, put them in one short table.
 
 ## 10. Final check and report
 
-1. Run `python3 scripts/doc_check.py <file>`. Fix any wrong sum or count. Define or remove each term it lists that a reader may not know. Fix the opening if it does not state the point. Split each paragraph it flags, and turn each label heading it flags into a point, unless the document is a reference document.
-2. **Page 1 check:** from the title, the first paragraph and the headings only, can you say the point and the action in 30 seconds?
-3. **Summary test:** give the draft to a fresh model with the prompt from `python3 scripts/summary_test.py prompt <file>`, then run `summary_test.py compare` with your must-keep list. Fix each lost or blurred fact by moving it up or stating it explicitly, not by adding text. Steps and the fallback when no fresh model is available: `references/READ-FAST.md`, "The summary test".
+1. Run `python3 scripts/doc_check.py <file>`. Fix any wrong sum or count. Define or remove each term it lists that a reader may not know. Fix the opening if it is filler, or if it does not follow the type's placement (TYPES.md). Split each paragraph it flags, and turn each label heading it flags into a point, unless the document is a reference document.
+2. **Scan check:** from the title, the first paragraph and the headings only, can you say what the document is about, and find the request in 30 seconds? For a status update or an email, the request must be in the first paragraph. For other types, it must be in its own clearly named section.
+3. **Summary test:** give the draft to a fresh model with the prompt from `python3 scripts/summary_test.py prompt <file>`, then run `summary_test.py compare` with your must-keep list. Fix each lost or blurred fact by stating it explicitly or giving it its own line, not by adding text or breaking the type's order. Steps and the fallback when no fresh model is available: `references/READ-FAST.md`, "The summary test".
 4. **Reader check:** read the draft as each reader, cold. Can they say the point and their action? Where do they stop, and do they have what they need by then? Is each job question answered? Is their objection answered before the request? Is each unknown term explained, and does each doubted claim have a number, a source or a method? Fix each problem that has proof. When subagents are available, give each reader to a separate agent with only the draft and that reader's row.
 
 Reply in a few short lines; skip a line with nothing to say:

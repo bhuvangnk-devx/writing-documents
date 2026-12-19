@@ -1,77 +1,95 @@
-# Design: Redis cache for the Briefing Service
+# Design Document: Caching Layer for the Briefing Service
 
-**Decision needed:** Engineering manager, please approve Option B (a shared Redis cache) so implementation starts on 6 January. Two confirmations must come first. The bank security team must confirm that the Redis cluster meets the bank's data-at-rest encryption standard. The notifications team must formally approve use of their cluster.
+## 1. Context and scope
 
-The cache should cut LLM cost by about 35%, from USD 1,850 to about USD 1,200 a month. It should cut latency to about 1.3 seconds for a cache hit, down from 14.2 seconds (p95, the time within which 95% of requests finish). Cache misses keep the current latency.
+The Briefing Service writes the pre-meeting briefings that relationship managers (RMs) read. It is a Python FastAPI service. For each request it reads customer data from the data warehouse and then calls an LLM (large language model) to write the briefing text.
 
-## Why we need it
+The service now costs too much and runs too slowly:
 
-The Briefing Service is a Python FastAPI service. It builds the pre-meeting briefing for a relationship manager (RM). It reads customer data from the data warehouse and then calls an LLM (large language model) to write the briefing.
-
-| Measure | Value |
-|---|---|
-| p95 latency of a briefing request | 14.2 seconds |
-| LLM spend, November | USD 1,850 (budget: USD 1,200) |
-| Requests for a customer briefed in the previous 24 hours | 38% |
-| Of those, requests where the customer data had not changed | 91% |
-
-About 35% of requests (38% × 91%) repeat a briefing that the service already made from the same data. The service pays for the LLM call again each time.
-
-## Limits and open items
-
-| # | Item | Owner | Needed by |
-|---|---|---|---|
-| 1 | Confirm that the shared Redis cluster meets the bank's data-at-rest encryption standard. Cached briefings contain customer financial data. Not yet confirmed. | Bank security team | Before 6 January |
-| 2 | Formally approve use of the notifications team's Redis cluster. Wei from that team said informally that it should be fine. | Notifications team | Before 6 January |
-
-- **Latency gain is partial.** Only about 35% of requests hit the cache. The overall p95 stays near 14.2 seconds, because the slowest 5% are misses. We have not measured it with a cache.
-- **Cost gain depends on the hit rate.** The 35% is an estimate from request logs. It is lower if RM usage patterns change.
-- **Fallback cost.** If the notifications team needs its capacity back, we need our own cluster. That costs about USD 180 a month.
-
-## Option B beats an in-memory cache and overnight precompute
-
-| Option | Result | Reason |
+| Measure | Now | Target |
 |---|---|---|
-| A. In-memory cache in each service instance | Rejected | The service runs on 4 instances. Each instance has its own cache, so the hit rate is lower and memory is duplicated. |
-| **B. Shared Redis cache keyed on customer ID plus a hash of the input data** | **Proposed** | One shared hit rate. Any change in the input data changes the hash, so a changed customer gets a new briefing. |
-| C. Precompute briefings overnight for customers with meetings the next day | Rejected | Meeting calendars are only 60% complete in the CRM (customer relationship management system). The job would miss many requests and would make briefings that nobody uses. |
+| p95 latency of a briefing request (95% of requests are faster) | 14.2 s | not set |
+| LLM spend, November | USD 1,850 | USD 1,200 a month (budget) |
 
-The solution must also not change the data warehouse. The warehouse team cannot take new work before March. Option B needs no warehouse change.
+The request logs show a way to save both. 38% of briefing requests are for a customer who already had a briefing in the previous 24 hours. In 91% of those cases the customer data had not changed.
 
-## How Option B works (technical detail)
+This document covers one change: a cache for finished briefings. It does not change the data warehouse.
+
+## 2. Goals and non-goals
+
+**Goals**
+
+1. Cut LLM spend to the USD 1,200 monthly budget.
+2. Never show an RM a briefing built from old data. When a customer's holdings or transactions change, the cache must not return the old briefing.
+3. Keep customer financial data in the cache at the bank's data-at-rest encryption standard.
+
+**Constraint:** make no change to the data warehouse. The warehouse team cannot take new work before March.
+
+**Non-goals:** lower the p95 latency of requests that miss the cache (see section 5); generate briefings before they are asked for.
+
+## 3. Proposed design: shared Redis cache keyed on the input data (Option B)
 
 On each request, the service does these steps:
 
-1. Fetch the customer data from the warehouse, as it does today. This takes about 1.1 seconds.
+1. Fetch the customer data from the warehouse, as it does today. This takes about 1.1 s.
 2. Normalize the data and compute its SHA-256 hash (a fixed-length fingerprint of the data).
 3. Look up the key `customer_id:hash` in Redis.
-4. On a hit, return the cached briefing. Expected p95: about 1.3 seconds.
+4. On a hit, return the cached briefing.
 5. On a miss, call the LLM, store the briefing with a TTL (time to live) of 24 hours, and return it.
 
-**Stale data.** The key contains the hash of the input data. If a customer's holdings or transactions change, the hash changes and the lookup misses. An RM never gets an old briefing for new data. This meets the requirement that a change in holdings or transactions invalidates the cached briefing.
+The key holds a hash of the input data. If a holding or transaction changes, the hash changes and the lookup misses. The service cannot return a briefing built from old data. The source notes say a prompt change would also invalidate the cache and that this is acceptable.
 
-**Open question for the tech lead.** The source design says a prompt change invalidates the cache. The key `customer_id:hash` as written does not contain a prompt or model version. Do we add a prompt version to the key? If we do not, the service serves briefings from the old prompt for up to 24 hours after a prompt change.
+The key above does not include a prompt version, so old entries would live until the 24-hour TTL ends. Open question 4 asks the team to settle this.
 
-**Shared cluster.** We reuse the Redis cluster that the notifications team runs. It has spare capacity. We have not measured how much memory the briefings need.
+We will use the existing Redis cluster that the notifications team runs. It has spare capacity.
 
-## Security view
+**Expected results**
 
-The security team needs to review these points. The first is open.
-
-| Point | Status |
-|---|---|
-| Cached briefings contain customer financial data | Fact |
-| Cluster must meet the bank's data-at-rest encryption standard | Not confirmed. Waiting for the security team. |
-| Cached briefings live in Redis for at most 24 hours (TTL) | Design |
-| The cluster is shared with the notifications team | Fact. Access controls on the cluster are not described in the source. The security team should state what it requires. |
-
-If the cluster does not meet the standard, we do not start on 6 January. We need either a fix on the shared cluster or our own cluster (about USD 180 a month).
-
-## Four actions before and on 6 January
-
-| Who | Action | Date |
+| Item | Estimate | Basis |
 |---|---|---|
-| Engineering manager and tech lead | Approve Option B | Before 6 January |
-| Bank security team | Confirm the encryption standard is met | Before 6 January |
-| Notifications team (Wei) | Give formal approval to use the cluster | Before 6 January |
-| Briefing Service team | Start implementation | 6 January |
+| Hit rate | about 35% | 38% repeat requests x 91% unchanged data = 34.6% |
+| LLM cost | about USD 1,200 a month, 35% less | USD 1,850 x 0.65 = USD 1,203 |
+| p95 latency of a hit | about 1.3 s | includes the warehouse fetch of about 1.1 s |
+| Latency of a miss | unchanged | same path as today |
+
+These are estimates from the log analysis. We have not tested them in production.
+
+## 4. Alternatives considered
+
+| Option | Why it lost |
+|---|---|
+| A. In-memory cache in each service instance | The service runs on 4 instances. Each instance has its own cache, so the hit rate is lower and the same briefings are stored 4 times. |
+| C. Precompute briefings overnight for customers with a meeting the next day | Meeting calendars are only 60% complete in the CRM (the customer records system). Option C would miss many requests and would write briefings that nobody uses. |
+| **B. Shared Redis cache (chosen)** | One hit rate for all 4 instances. The hash key handles invalidation without extra code. |
+
+## 5. Trade-offs and risks
+
+- **Overall p95 will stay near 14.2 s.** About 65% of requests still miss the cache and keep today's latency.
+  Only hits are fast. This is our reading of the numbers. A lower overall p95 needs a different change.
+- **The cost target has no margin.** The estimate and the budget are both about USD 1,200.
+  If the hit rate falls below 35%, spend stays over budget. The hit rate may fall if RM usage patterns change.
+- **The shared cluster may not stay available.** If the notifications team needs the capacity, we need our own cluster.
+  It costs about USD 180 a month. The USD 1,200 estimate does not include this cost.
+
+## 6. Security
+
+The cache holds customer financial data. This section is for the bank security team.
+
+| Item | Status |
+|---|---|
+| Data stored | Finished briefings, which contain customer financial data, for 24 hours (TTL) |
+| Encryption at rest | **Not confirmed.** The cluster must meet the bank's data-at-rest encryption standard. We have not asked the security team yet. |
+| Encryption in transit, access control and who else can read the cluster | Not covered in our sources. The shared cluster serves the notifications team too. We ask the security team to say what it requires. |
+
+If the shared cluster does not meet the standard, we use our own cluster (USD 180 a month, see section 5).
+
+## 7. Open questions and approvals
+
+We start implementation on **6 January**. We need these answers before that date.
+
+| # | What we need | From | By |
+|---|---|---|---|
+| 1 | Approve Option B | Engineering manager and tech lead | before 6 January (proposed) |
+| 2 | Confirm that the shared Redis cluster meets the data-at-rest encryption standard, and state any other requirement | Bank security team | before 6 January (proposed) |
+| 3 | Approve use of the notifications team's Redis cluster, in writing | Notifications team. Wei said informally that it should be fine. | before 6 January (proposed) |
+| 4 | Decide whether the cache key includes a prompt version, so that a prompt change invalidates old entries | Tech lead | before 6 January (proposed) |

@@ -39,4 +39,4 @@ This table is a start, not a fact about a person. Use the evidence in the reques
 | Agrees already | Keep it short. Give them what they need to defend it to others. |
 | Fears blame | Show what was tested, who approved what, and what is not covered. |
 | Skims or reads on a phone | Page 1 works alone. Each heading states its point. |
-| Busy and senior | The request and the date in the first paragraph. |
+| Busy and senior | The request and the date easy to find: in the first paragraph of an update or email, in the type's own "Next steps" or "Open questions" section in other types. |
