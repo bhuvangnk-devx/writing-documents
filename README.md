@@ -88,7 +88,7 @@ To write in your own style, say "build my writing style profile". The agent meas
 | 7. Cut to budget | Removes repetition and filler so the draft stays at or under the confirmed budget |
 | 8. Place honesty text | Puts caveats beside claims, open decisions in Open questions, and author notes in the reply |
 | 9. Write cover message | Gives 2 to 4 lines in the reply stating the action, date, and which section is for whom |
-| 10. Check and report | Runs `doc_check.py --budget`, scan check, summary test, cold reader check, and a final budget gate |
+| 10. Check and report | Runs `doc_check.py --budget`, scan check, summary test, cold reader check, AI-pattern check, and a final budget gate |
 
 ## How review-document works
 
@@ -97,6 +97,7 @@ To write in your own style, say "build my writing style profile". The agent meas
 | 1. Build the reader model | Records each reader's job, knowledge gap, and mindset |
 | 2. Reader pass | Reads cold as each reader, and runs the AI summary pass |
 | 3. Truth and scan pass | Runs `doc_check.py` and checks every number, date and condition against sources |
+| 3b. AI-pattern pass | Checks the document against `AI-PATTERNS.md` and reports each pattern with the quoted line and a fix |
 | 4. Keep findings with proof | Drops style opinions, merges shared causes, and ranks findings by reader impact |
 | 5. Report | Gives one verdict per reader, at most 7 findings with fixes, what to keep, and summary survival |
 
@@ -110,15 +111,17 @@ To write in your own style, say "build my writing style profile". The agent meas
 | `skills/write-document/references/templates/` | Phase template files: pre-sales, requirements, design, build-and-test, governance, closure-and-guides |
 | `skills/write-document/references/TYPES.md` | Request placement, length ceilings, and document kinds |
 | `skills/write-document/references/READERS.md` | Starting rows and mindsets for 7 common readers |
+| `skills/write-document/references/AI-PATTERNS.md` | AI-writing patterns for the last check (banned words, filler phrases, binary contrasts, puffery, formatting slop), adapted from the no-ai-slop skill |
 | `skills/write-document/references/PERSONAL-STYLE.md` | Optional workflow to build a personal or project writing style profile |
 | `skills/write-document/scripts/style_profile.py` | Measures style metrics across sample documents |
 | `skills/review-document/SKILL.md` | The 3-part reader model and 5 review steps |
 | `skills/review-document/references/READERS.md` | Starting rows and mindsets for 7 common readers (synced) |
-| `skills/*/scripts/doc_check.py` | Word counts and `--budget` gate, prose opening, em dashes, long paragraphs/sentences, label headings, vague words, table totals, list counts, undefined terms |
+| `skills/review-document/references/AI-PATTERNS.md` | AI-writing patterns (synced) |
+| `skills/*/scripts/doc_check.py` | Word counts and `--budget` gate, prose opening, em dashes, long paragraphs/sentences, label headings, vague words, table totals, list counts, undefined terms, AI-writing patterns (banned words, filler phrases, "not just", all-caps and zero-padded headings) |
 | `skills/*/scripts/summary_test.py` | Extracts candidate must-keep facts, prints the summary prompt, and compares summaries |
 | `tests/` | Four sample documents, must-keep facts, evaluation scripts, before/after comparison, and test results |
 
-Each skill carries its own copy of `doc_check.py`, `summary_test.py` and `READERS.md` so either skill works standalone. Keep the copies identical.
+Each skill carries its own copy of `doc_check.py`, `summary_test.py`, `READERS.md` and `AI-PATTERNS.md` so either skill works standalone. Keep the copies identical.
 
 ## Test it yourself
 

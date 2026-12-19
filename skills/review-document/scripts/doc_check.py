@@ -14,6 +14,9 @@ Reports:
   - table "Total" rows whose number does not match the rows above
   - "N items:" style counts that do not match the list that follows
   - acronyms and metric names used without a definition in the document
+  - AI-writing patterns (references/AI-PATTERNS.md): banned words and filler
+    phrases, "not just" / "not only" contrasts, all-caps headings, and
+    zero-padded heading numbers ("01", "02")
 The script finds candidates. A person or the model decides what to fix.
 """
 import argparse
@@ -50,6 +53,19 @@ VAGUE = re.compile(
     r"significant(ly)?|a number of|various|some (issues|options|concerns|challenges)|"
     r"as discussed|as mentioned|the above|leverage|transformative|seamless|cutting-edge|"
     r"world-class|best-in-class|robust|synerg\w*|journey|comprehensive|really|very)\b", re.I)
+
+# From references/AI-PATTERNS.md. Words already in VAGUE (leverage, robust,
+# cutting-edge, transformative, going forward) are not repeated here.
+AI_WORDS = re.compile(
+    r"\b(delv(e|es|ed|ing)|foster(s|ed|ing)?|utili[sz](e|es|ed|ing)|facilitat(e|es|ed|ing)|"
+    r"empower(s|ed|ing)?|streamlin(e|es|ed|ing)|paradigm shift|game[- ]changer|"
+    r"this is huge|this changes everything|tapestry|realm|beacon|multifaceted|meticulous(ly)?|"
+    r"intricate|paramount|elevat(e|es|ed|ing)|embark(s|ed|ing)?|supercharg(e|es|ed|ing)|"
+    r"harness(es|ed|ing)?|ever-evolving|it'?s worth noting|it'?s important to note|"
+    r"at the end of the day|when it comes to|at its core|in today'?s world|in the age of|"
+    r"in the world of|the reality is|the truth is|in terms of|with regard to|in order to|"
+    r"in this article|let'?s dive in|in conclusion)\b", re.I)
+AI_CONTRAST = re.compile(r"\bnot (just|only|merely|simply)\b", re.I)
 
 
 def words(text):
@@ -269,6 +285,21 @@ def check_scan(text, lines):
         for m in VAGUE.finditer(l):
             vague.setdefault(m.group(0).lower(), []).append(n + 1)
     out["vague"] = [f"{w} (line {', '.join(map(str, ns[:5]))})" for w, ns in vague.items()]
+    ai = {}
+    for n, l in enumerate(lines):
+        for m in list(AI_WORDS.finditer(l)) + list(AI_CONTRAST.finditer(l)):
+            ai.setdefault(m.group(0).lower(), []).append(n + 1)
+    for n, l in enumerate(lines):
+        m = re.match(r"^#{1,6}\s+(.*)", l)
+        if not m:
+            continue
+        h = m.group(1).strip()
+        letters = re.sub(r"[^A-Za-z]", "", h)
+        if len(letters) >= 4 and letters.isupper() and len(h.split()) >= 2:
+            ai.setdefault("all-caps heading", []).append(n + 1)
+        if re.match(r"0\d\b", h):
+            ai.setdefault("zero-padded heading number", []).append(n + 1)
+    out["ai"] = [f"{w} (line {', '.join(map(str, ns[:5]))})" for w, ns in ai.items()]
     return out
 
 
@@ -300,6 +331,7 @@ def main():
                          ("Sentences or bullets over 30 words", sc["long_sents"]),
                          (f"Label headings that state no point ({len(sc['labels'])} of {sc['n_heads']})", sc["labels"]),
                          ("Vague words a summary will drop or blur", sc["vague"]),
+                         ("AI-writing patterns (see references/AI-PATTERNS.md)", sc["ai"]),
                          ("Table totals that do not add up", check_tables(lines)),
                          ("Counts that do not match their list", check_counts(lines)),
                          ("Terms with no definition nearby (define or remove if a reader may not know them)", check_terms(text, lines))):
