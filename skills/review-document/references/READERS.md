@@ -1,6 +1,6 @@
 # Common readers: starting rows
 
-Use this file when the request names one of these readers. Each row is a start. Adjust it from the request and the files. The two questions in SKILL.md step 1 (the job, and the side the reader does not know) decide every case that this table does not cover.
+Use this file when the request names one of these readers. Each row is a start. Adjust it from the request and the files. The three questions in SKILL.md step 1 (the job, the side the reader does not know, and the mindset) decide every case that this table does not cover.
 
 | Reader | Their job | What they want | What they skip | Default depth |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ This table is a start, not a fact about a person. Use the evidence in the reques
 
 | Mindset | What you change |
 |---|---|
-| Doubts or is against | Evidence and the limit before the request. State their objection and answer it with a fact. No sales words. Use the story order in READ-FAST.md. |
+| Doubts or is against | Evidence and the limit before the request. State their objection and answer it with a fact. No sales words. Order persuasive sections as context, problem, turn, ask. |
 | Agrees already | Keep it short. Give them what they need to defend it to others. |
 | Fears blame | Show what was tested, who approved what, and what is not covered. |
 | Skims or reads on a phone | Page 1 works alone. Each heading states its point. |

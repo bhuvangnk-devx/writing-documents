@@ -1,30 +1,38 @@
 #!/usr/bin/env python3
 """Mechanical checks for a Markdown document.
 
-Usage: python3 doc_check.py <file.md>
+Usage: python3 doc_check.py <file.md> [--budget <words>] [--page1 <words>]
 
 Reports:
-  - total words and page-1 words (text before the second "## " heading),
-    with reading time at 200 words a minute
-  - table "Total" rows whose number does not match the sum of the rows above
-  - "N items" style counts that do not match the list that follows
-  - acronyms and metric names used without a definition nearby
+  - total words against an optional word budget, and page-1 words (text before
+    the second "## " heading), with reading time at 200 words a minute
   - the opening (first two prose lines), and filler openings
-  - long paragraphs (over 70 words) and long sentences (over 30 words)
-  - label headings ("Background", "Next steps") that state no point
+  - em dashes ("—")
+  - long paragraphs (over 70 words) and long sentences or bullets (over 30 words)
+  - label headings ("Challenges and risks", "About us") that state no point
   - vague words that an AI summary drops or blurs ("soon", "significant")
+  - table "Total" rows whose number does not match the rows above
+  - "N items:" style counts that do not match the list that follows
+  - acronyms and metric names used without a definition in the document
 The script finds candidates. A person or the model decides what to fix.
 """
+import argparse
 import re
 import sys
 
 WPM = 200
 NUM_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
              "eight": 8, "nine": 9, "ten": 10}
-COMMON = {"AI", "API", "PDF", "URL", "USD", "IDR", "INR", "OK", "FAQ", "CEO", "CTO",
-          "CFO", "HR", "IT", "UI", "UX", "TODO", "N/A", "Q1", "Q2", "Q3", "Q4", "US",
-          "UK", "EU", "ID", "IDS", "PM", "AM", "README"}
-
+COMMON = {
+    "AI", "API", "PDF", "URL", "HTTP", "HTTPS", "TLS", "SSL", "SQL", "JSON",
+    "XML", "CSV", "HTML", "CSS", "REST", "SDK", "CLI", "SSH", "DNS", "SHA",
+    "AES", "SMS", "QR", "USD", "IDR", "INR", "SGD", "EUR", "GBP", "AUD", "JPY",
+    "MYR", "OK", "FAQ", "CEO", "CTO", "CFO", "COO", "CIO", "CISO", "VP", "HR",
+    "IT", "UI", "UX", "OS", "VM", "DB", "QA", "UAT", "IAM", "SLA", "SME", "PR",
+    "ID", "IDS", "TODO", "N/A",
+    "Q1", "Q2", "Q3", "Q4", "US", "UK", "EU", "PM", "AM", "UTC", "GMT", "WIB",
+    "WITA", "WIT", "SGT", "IST", "README",
+}
 
 FILLER_OPEN = re.compile(
     r"\b(i hope|hope (you|everyone)|i wanted to|we wanted to|as you (may )?(recall|know)|"
@@ -140,23 +148,73 @@ def check_counts(lines):
     return issues
 
 
-def check_terms(text):
+def glossary_first_cells(lines):
+    """Return text from the term column of glossary or definition tables."""
+    cells = []
+    in_glossary_sec = False
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if re.match(r"^#+\s+", line):
+            in_glossary_sec = bool(re.search(r"\b(glossary|definitions?|terms|abbreviations?|acronyms?)\b", line, re.I))
+            i += 1
+        elif line.lstrip().startswith("|"):
+            block = []
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                block.append(lines[i])
+                i += 1
+            rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in block]
+            rows = [r for r in rows if not all(re.fullmatch(r":?-+:?", c or "-") for c in r)]
+            if not rows:
+                continue
+            head0 = rows[0][0] if rows[0] else ""
+            is_term_table = in_glossary_sec or (
+                len(rows[0]) == 2 and bool(re.fullmatch(r"\**(term|terms|acronym|abbreviation)s?\**", head0, re.I))
+            )
+            if is_term_table:
+                for r in rows[1:]:
+                    if r:
+                        cells.append(r[0])
+        else:
+            i += 1
+    return "\n".join(cells)
+
+
+def check_terms(text, lines):
     found = {}
+    body_found = {}
     for m in re.finditer(r"\b([A-Z][A-Z0-9]{1,}|p\d{2})s?\b", text):
         t = m.group(1)
         if t in COMMON or t.isdigit() or re.fullmatch(r"[A-Z]{1,2}-?\d+", t):
             continue  # skip IDs such as A1, D0, T4, R-12
-        found.setdefault(t, m.start())
+        pos = m.start()
+        found.setdefault(t, pos)
+        line_start = text.rfind("\n", 0, pos) + 1
+        line_end = text.find("\n", pos)
+        cur_line = text[line_start: len(text) if line_end == -1 else line_end]
+        if not cur_line.lstrip().startswith("#"):
+            body_found.setdefault(t, pos)
+    g_cells = glossary_first_cells(lines)
     issues = []
     for t, pos in sorted(found.items(), key=lambda x: x[1]):
         e = re.escape(t)
-        window = text[max(0, pos - 120): pos + len(t) + 160]
+        positions = {pos}
+        if t in body_found:
+            positions.add(body_found[t])
+        near = any(
+            re.search(r"\b" + e + r"s?\s*(\(|:|—|–| - | is | means | stands for )",
+                      text[max(0, p - 120): p + len(t) + 320])
+            for p in positions
+        )
         defined = (
-            re.search(e + r"s?\s*(\(|:|—|–| - | is | means )", window)
-            or re.search(r"\(\s*" + e + r"s?\s*\)", window)
-            # defined anywhere in a glossary row or a bold lead-in
-            or re.search(r"^\s*\|\s*\**" + e + r"\**\s*(\(|\|)", text, flags=re.M)
-            or re.search(r"\*\*" + e + r"\*\*\s*[(:—–-]", text)
+            near
+            or re.search(r"\(\s*" + e + r"s?\s*\)", text)
+            or re.search(r"\(\s*" + e + r"s?\s+(?:means|is|stands for)\b", text)
+            or re.search(r"\b" + e + r"s?(?:\s+[A-Za-z][a-z-]*){0,2}\s*\([^)\n]{4,100}\)", text)
+            or re.search(r"\b" + e + r"\s+\d+(?:[/.-]\d+)+", text)
+            or re.search(r"^\s*\|\s*\**" + e + r"s?\**\s*(\(|\|)", text, flags=re.M)
+            or re.search(r"\*\*" + e + r"s?\*\*\s*[(:—–-]", text)
+            or re.search(r"\b" + e + r"s?\b", g_cells)
         )
         if not defined:
             line = text.count("\n", 0, pos) + 1
@@ -168,7 +226,7 @@ def prose_lines(lines):
     """Paragraphs: runs of non-blank lines that are not headings, tables, lists or quotes."""
     paras, cur, start = [], [], 0
     for n, line in enumerate(lines + [""]):
-        plain = line.strip() and not re.match(r"^\s*(#|\||[-*]\s|\d+[.)]\s|>)", line)
+        plain = line.strip() and not re.match(r"^\s*(#|\||[-*]\s|\d+[.)]\s|>|---+\s*$)", line)
         if plain:
             if not cur:
                 start = n
@@ -181,12 +239,14 @@ def prose_lines(lines):
 
 def check_scan(text, lines):
     out = {}
-    body = [l for l in lines if l.strip() and not re.match(r"^\s*#", l)
-            and not re.match(r"^\s*\**(to|from|date|cc|subject)\**\s*:", l, re.I)]
+    body = [l for l in lines if l.strip()
+            and not re.match(r"^\s*(#|\||---+\s*$)", l)
+            and not re.match(r"^\s*\**(to|from|date|cc|subject|for)\**\s*:", l, re.I)]
     first = " ".join(body[:2])
     out["first"] = first[:300]
     out["filler"] = [f"line {n + 1}: {m.group(0)}" for n, l in enumerate(lines[:12])
                      for m in [FILLER_OPEN.search(l)] if m]
+    out["em_dashes"] = [f"line {n + 1}: {l.strip()[:80]}" for n, l in enumerate(lines) if "—" in l]
     paras = prose_lines(lines)
     out["long_paras"] = [f"line {n}: {words(p)} words" for n, p in paras if words(p) > 70]
     sents = []
@@ -212,24 +272,36 @@ def check_scan(text, lines):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    raw = open(sys.argv[1], encoding="utf-8").read()
+    ap = argparse.ArgumentParser(description="Mechanical checks for a Markdown document.")
+    ap.add_argument("file", help="Markdown file to check")
+    ap.add_argument("--budget", type=int, default=None, help="Confirmed total word budget")
+    ap.add_argument("--page1", type=int, default=400, help="Page-1 word ceiling (default: 400)")
+    args = ap.parse_args()
+
+    raw = open(args.file, encoding="utf-8").read()
     text = strip_code(raw)
     lines = text.splitlines()
     total, p1 = words(text), words(page_one(text))
-    print(f"Words: {total} (about {max(1, round(total / WPM))} min)")
-    print(f"Page 1 words: {p1} (about {max(1, round(p1 / WPM))} min)" + ("  <- over 500, check page 1" if p1 > 500 else ""))
+    budget_note = ""
+    if args.budget is not None:
+        if total > args.budget:
+            budget_note = f" | budget: {args.budget}  <- OVER BUDGET by {total - args.budget} words"
+        else:
+            budget_note = f" | budget: {args.budget} (within budget)"
+    print(f"Words: {total} (about {max(1, round(total / WPM))} min){budget_note}")
+    print(f"Page 1 words: {p1} (about {max(1, round(p1 / WPM))} min)"
+          + (f"  <- over {args.page1}, check page 1" if p1 > args.page1 else ""))
     sc = check_scan(text, lines)
     print(f"\nOpening (status update or email: must state the point or the request; other types: no filler): {sc['first']}")
     for title, items in (("Filler openings", sc["filler"]),
+                         ("Em dashes (use colons, commas, parentheses or periods)", sc["em_dashes"]),
                          ("Paragraphs over 70 words (wall of text)", sc["long_paras"]),
                          ("Sentences or bullets over 30 words", sc["long_sents"]),
                          (f"Label headings that state no point ({len(sc['labels'])} of {sc['n_heads']})", sc["labels"]),
                          ("Vague words a summary will drop or blur", sc["vague"]),
                          ("Table totals that do not add up", check_tables(lines)),
                          ("Counts that do not match their list", check_counts(lines)),
-                         ("Terms with no definition nearby (define or remove if a reader may not know them)", check_terms(text))):
+                         ("Terms with no definition nearby (define or remove if a reader may not know them)", check_terms(text, lines))):
         print(f"\n{title}: {len(items) or 'none'}")
         for it in items[:25]:
             print("  " + it)

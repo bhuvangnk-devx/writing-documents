@@ -17,13 +17,13 @@ The user's order wins, for example "put the ask on top". A 2-3 line summary on t
 
 ## Length limits
 
-A limit is a ceiling, not a target. Most documents need less. Go over a limit only when a named reader needs the text to do their job, and tell the user which reader. The user's own limit wins over this table. An appendix does not count.
+A limit is a ceiling, not a target. Most documents need far less. Measure the source first with `scripts/doc_check.py`: when you rewrite an existing draft, set your word budget below the source word count; when you turn rough notes into a structured document, set the tightest budget that holds the source facts without repetition or padding. Go over a ceiling only when a named reader needs the text to do their job, and tell the user which reader. The user's own limit wins over this table. An appendix does not count.
 
 "Page 1" is the first screen of the document: the title and the first sections in the type's order.
 
 | Type | Page 1 | Whole document |
 |---|---|---|
-| Status update, client update email | The whole update | 200 words |
+| Status update, client update email | The whole update | 250 words |
 | Decision memo, business case, ADR | 300 words | 600 words (business case: 1,500) |
 | Change request | 200 words | 600 words |
 | Steering committee update | 300 words | 800 words |
@@ -41,7 +41,7 @@ A limit is a ceiling, not a target. Most documents need less. Go over a limit on
 
 A type that is not in this table: find its kind below and use the nearest row of that kind. Decision: 300 words on page 1, 1,200 in all. Record: 400 and 1,500. Reference: 300 words on page 1, no limit after it. Tell the user which row you used.
 
-`scripts/doc_check.py` gives the page-1 and total word counts.
+`scripts/doc_check.py <file> --budget <words>` checks the page-1 and total word counts against your budget.
 
 ## Kinds
 

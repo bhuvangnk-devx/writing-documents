@@ -1,6 +1,6 @@
 # Heading templates: Governance
 
-Read only the template for your type. Headings marked (core) go in every outline of that type. Add any other heading only when a reader needs it. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
+Read only the template for your type. Start from the (core) headings as a flexible guide. Add another heading only when the source has distinct facts for it and a reader needs it; merge sections that would repeat each other. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
 
 ## Project charter or initiation document
 
@@ -18,18 +18,18 @@ Sources: PMI project charter contents (Process Groups Practice Guide, 2023); PRI
 10. **Overall project risks.**
 11. **Approval requirements and exit criteria**: what counts as success, who signs it off.
 12. **Sign-off.**
-## Status report
+## Status update or status report
 
 Sources: PRINCE2 highlight report; common RAG (red, amber, green) project status reports.
 
-Note: this type leads with the point (TYPES.md, placement). Each blocker has an owner and a clear-by date. Leave out greetings, thanks, background the reader knows and a list of everything done.
+Note: this type leads with the point (TYPES.md, placement), under 250 words in all. Put overall status, the date at stake, the blocker and the immediate ask in the opening lines; add a separate "Decisions needed" list only when more than one person must act. Do not repeat the opening blocker in Risks or Next steps.
 
-1. **Overall status** (core): green, amber or red, the date at stake, and the reason.
-2. **Decisions and help needed** (core): who, what, by when.
-3. **Progress this period** (core): completed, and planned but not done.
-4. **Next period** (core): planned work.
-5. **Schedule and budget**: actual against plan.
-6. **Risks and issues** (core): the top items, each with an owner.
+1. **Status and immediate ask** (core, opening lines): green, amber or red, the date at stake, why, and who must do what by when.
+2. **Decisions and help needed**: include as its own list only when two or more people have separate actions.
+3. **Progress this period** (core): completed outcomes with numbers, and any caveat on them.
+4. **Risks and issues** (core): other active risks and blockers not already stated in the opening, each with owner and plan.
+5. **Next period** (core): only upcoming actions not already stated above.
+6. **Schedule and budget**: actual against plan, when tracked separately.
 7. **Change requests**.
 ## Steering committee update
 

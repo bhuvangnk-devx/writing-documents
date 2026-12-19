@@ -9,7 +9,7 @@ Usage:
       line in a facts file.
 
   python3 summary_test.py prompt <doc.md>
-      Print the exact prompt to give a fresh model (a subagent, `claude -p`,
+      Print the exact prompt to give a fresh model (a subagent, a CLI call,
       or any chat window) that has seen nothing else.
 
   python3 summary_test.py compare <facts.txt> <summary.txt>

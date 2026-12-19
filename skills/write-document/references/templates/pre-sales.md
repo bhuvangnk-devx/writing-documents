@@ -1,12 +1,12 @@
 # Heading templates: Pre-sales
 
-Read only the template for your type. Headings marked (core) go in every outline of that type. Add any other heading only when a reader needs it. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
+Read only the template for your type. Start from the (core) headings as a flexible guide. Add another heading only when the source has distinct facts for it and a reader needs it; merge sections that would repeat each other. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
 
 ## Proposal or RFP response
 
 Sources: Shipley proposal guidance; common RFP response templates. When there is an RFP, its order and numbering win over this list.
 
-Note: the executive summary is 3 to 5 sentences: the need, the solution, the price and the timeline. It is part of the type, not the optional summary block. Sections 2 and 3 follow the story order (READ-FAST.md). Next steps holds the request: who, what, by when.
+Note: the executive summary is 3 to 5 sentences: the need, the solution, the price and the timeline. It is part of the type, not the optional summary block. Sections 2 and 3 follow the story order (READ-FAST.md). When scope, timeline and pricing share the same phases, combine them into one phase-and-price table instead of listing the phases three times. State the main proof caveat once beside the proof result, not across every section. Next steps holds the request and client dependencies: who, what, by when.
 
 1. **Executive summary** (core): the client's goal, what we propose, the price and timeline, and why us, in their terms.
 2. **Understanding of your need** (core): their situation and problem, with their numbers, in their words.

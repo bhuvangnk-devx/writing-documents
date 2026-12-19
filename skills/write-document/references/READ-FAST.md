@@ -66,7 +66,7 @@ No adjectives in place of evidence. "Transformative", "seamless", "cutting-edge"
 | Bold | Only the key fact or the request, at most one bold phrase per paragraph | Bold everywhere is bold nowhere |
 | Generic sections | No "About us", "Thank you" or "Conclusion" section unless the type's standard has it | They answer no reader question |
 
-`scripts/doc_check.py` reports long paragraphs, long sentences, label headings, filler openings and vague words. Treat its output as candidates.
+`scripts/doc_check.py` reports word counts against your `--budget`, em dashes, long paragraphs, long sentences, label headings, filler openings and vague words. Treat its scan items as candidates, and fix every em dash and budget overrun.
 
 ## 3. Summary survival
 
@@ -87,7 +87,7 @@ An AI summary keeps what is explicit and drops what the reader must infer. Write
 ### The summary test (SKILL.md step 10)
 
 1. Write the must-keep list: at most 10 lines. Each line is one fact a reader must not lose: the request (who, what, by when), the key numbers, the owners, the dates, the main limit. `python3 scripts/summary_test.py extract <file>` lists candidates.
-2. Give the document to a fresh model that has seen nothing else: a subagent, `claude -p`, or a new chat. Use the exact prompt from `python3 scripts/summary_test.py prompt <file>`. Save its answer.
+2. Give the document to a fresh model that has seen nothing else: a subagent, a CLI call, or a new chat. Use the exact prompt from `python3 scripts/summary_test.py prompt <file>`. Save its answer.
 3. Run `python3 scripts/summary_test.py compare <facts.txt> <summary.txt>`. Read each BLURRED or DROPPED line yourself; the script matches tokens, not meaning.
 4. For each lost fact, make it explicit with the rules above: its own line, a number, an owner, a date. In a status update or an email, also move it higher. In other types, keep the type's standard order; an explicit "Open questions" or "Next steps" section at the end survives a summary. Do not add new text to fix it. Run the test once more.
 

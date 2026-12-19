@@ -14,14 +14,14 @@ The skill stays the same for the whole team. Each person keeps their own profile
 
 | Where the profile lives | When to use it |
 |---|---|
-| `~/.claude/writing-style/PROFILE.md` | Default: one person, all projects |
-| `<project>/.claude/writing-style/PROFILE.md` | A team or client style for one project. It wins over the personal profile in that project. |
+| `~/.writing-style/PROFILE.md` (or `~/.claude/writing-style/PROFILE.md`) | Default: one person, all projects |
+| `<project>/.writing-style/PROFILE.md` (or `<project>/.claude/writing-style/PROFILE.md`) | A team or client style for one project. It wins over the personal profile in that project. |
 
 ## Build a profile: 6 steps
 
 ### Step 1. Ask for samples with their locations
 
-Use AskUserQuestion, or ask in one short message if the tool is not available. Ask for:
+Ask in one short message (or use your agent's question tool if available). Ask for:
 
 - **3 to 5 documents** that the person wrote and thinks are clear. One document is not enough: you cannot tell the person's habits from that one document's needs.
 - **The location of each one**: a file path (`.md`, `.docx`, `.pdf`, `.txt`) or a Google Doc link.
@@ -86,7 +86,7 @@ Show the person a short summary: the 5 to 8 strongest rules, each with its examp
 ## Use a profile
 
 1. Read PROFILE.md before SKILL.md step 1.
-2. Apply its style rules while you draft. For documents, the profile wins over the skill's style defaults and over the person's general writing instructions (for example a global CLAUDE.md).
+2. Apply its style rules while you draft. For documents, the profile wins over the skill's style defaults and over the person's general writing instructions (for example a global `AGENTS.md` or `CLAUDE.md`).
 3. Apply the overrides it lists to the reader defaults. Do not apply anything to the truth rules.
 4. In the final reply, write one line: "Style profile: applied (<path>). Overrides used: <list or none>."
 

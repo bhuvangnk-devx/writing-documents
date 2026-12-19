@@ -1,6 +1,6 @@
 # Heading templates: Design
 
-Read only the template for your type. Headings marked (core) go in every outline of that type. Add any other heading only when a reader needs it. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
+Read only the template for your type. Start from the (core) headings as a flexible guide. Add another heading only when the source has distinct facts for it and a reader needs it; merge sections that would repeat each other. How to use a template, the parts most documents share, and the sources: `../TEMPLATES.md`.
 
 ## System design or solution architecture (HLD)
 
@@ -8,46 +8,39 @@ Use this for the main architecture document of an enterprise delivery: a high-le
 
 Sources: arc42 (12 sections); ISO/IEC/IEEE 42010 (stakeholders, concerns, views, rationale); IEEE 1016-2009 (design description); TOGAF Architecture Definition Document; the C4 model (context, container, component diagrams); "Design Docs at Google" (goals and non-goals, alternatives considered, cross-cutting concerns).
 
-- **Document control**: version, status, authors, reviewers, approvers, change history.
+- **Document control**: include only fields the source gives (such as status and review date).
 
-1. **Executive summary** (core): what the system does, for whom, the main design choice, and its main numbers (cost, latency, availability).
+1. **Executive summary** (core): what the system does, for whom, the chosen option, the headline cost and timeline, and the decision needed. Keep quality targets in 2.2 instead of repeating them here.
 2. **Introduction and goals** (core)
-   - 2.1 Purpose and scope: what the document covers, what it does not
-   - 2.2 Business context and drivers: why the system is needed
-   - 2.3 Goals and non-goals
-   - 2.4 Stakeholders and their concerns: who reads this and what each needs from it
-   - 2.5 Quality goals and non-functional requirements: the top 3 to 5 qualities first, each with a measure (for example "p95 response under 2 s"), then the other targets (performance, availability, scalability, security, compliance). This is the one place for these numbers; other sections point here.
-3. **Functional requirements summary**: the main capabilities, with IDs from the BRD or FRD.
+   - 2.1 Scope and business drivers: what phase 1 covers, what is out of scope, the current problem and business targets with numbers
+   - 2.2 Quality goals and non-functional targets: one table for availability, latency, throughput, RPO, RTO, retention and audit. State these numbers once here; other sections point here and never repeat them.
+3. **Functional requirements summary**: the main capabilities (include BRD or FRD IDs only when the source gives them).
 4. **Constraints, assumptions and dependencies** (core)
-   - 4.1 Constraints: technical, organizational and regulatory (for example data residency, approved cloud, bank policies)
-   - 4.2 Assumptions: each with an owner and what changes if it is false
-   - 4.3 Dependencies: systems, teams and vendors, each with what we need and by when
-5. **Context and scope**
-   - 5.1 System context diagram (C4 level 1): users and external systems
-   - 5.2 External interfaces: a table: system, direction, data, protocol, owner
-6. **Solution strategy**: the main approach decisions (technology, patterns, build or buy) and the reason for each.
+   - 4.1 Constraints: technical, organizational and regulatory rules (data residency, approved cloud, stack, cost cap)
+   - 4.2 Assumptions: list what the source states; add owner or impact columns only when the source gives them
+   - 4.3 Dependencies: external systems, teams and vendors, with what we need, owner and date
+5. **Context and external interfaces**: include only when external interfaces are not already covered in 4.3 and 7.1, and use only columns present in the source.
+6. **Solution strategy and alternatives** (core): the chosen option and stack choices with reasons, and the rejected options with why each lost (use section 12 only when separate ADRs exist).
 7. **Architecture overview** (core)
-   - 7.1 Container view (C4 level 2): applications, services, data stores, and how they talk
-   - 7.2 Component view (C4 level 3): only for the containers that need it
-   - 7.3 Key flows: sequence of the main scenarios, including one failure case
-8. **Data architecture**: main entities, data stores, data flows, data classification, retention, residency.
-9. **Integration and APIs**: interfaces, protocols, contracts, error handling, versioning.
-10. **Infrastructure and deployment**
-    - 10.1 Deployment view: environments, regions, network zones
-    - 10.2 CI/CD and release approach
-11. **Cross-cutting concerns**
-    - 11.1 Security: identity and access, encryption in transit and at rest, secrets, threat model summary
-    - 11.2 Privacy and compliance: personal data, regulatory rules and how the design meets them
+   - 7.1 Container view (C4 level 2): channels, orchestrator, services, events and data stores
+   - 7.2 Component view (C4 level 3): only for containers that need it
+   - 7.3 Key flows: happy path and main failure case
+8. **Data architecture**: data classification, retention and residency rules not already stated in 7.1.
+9. **Integration and APIs**: gateway, contract, idempotency or retry rules not already stated in 4.1 and 7.3.
+10. **Infrastructure and deployment**: production and DR regions, environments and release reuse (omit CI/CD if unstated).
+11. **Cross-cutting concerns**: include only the sub-sections the source and readers need
+    - 11.1 Security: identity, encryption, access controls, threat model status and open security items
+    - 11.2 Privacy and compliance: personal data and regulatory rules (point to 4.1 and 11.1 instead of repeating them)
     - 11.3 Observability: logs, metrics, traces, alerts
-    - 11.4 Reliability and disaster recovery: backup and disaster recovery approach, and how it meets the availability, RPO and RTO (recovery point and time objectives) targets in 2.5
-    - 11.5 Performance and scalability: expected load, capacity, scaling approach
-    - 11.6 Cost: one-off and running cost, and what drives it
-12. **Alternatives considered and decisions**: the main other options and why not; a list of architecture decisions (ADRs) with links.
-13. **Risks and technical debt** (core): a table: ID, risk, likelihood, impact, mitigation, owner.
-14. **Implementation and migration**: phases, transition states, cutover approach.
-15. **Open questions and decisions needed** (core): each with an owner and a due date.
-16. **Glossary.**
-17. **References**: BRD, FRD, standards, related designs, with versions.
+    - 11.4 Reliability and disaster recovery: replication and failover approach, and any open dependency against the targets in 2.2 (do not restate the target numbers)
+    - 11.5 Performance and scalability: peak pattern, bottlenecks and load testing
+    - 11.6 Cost: production cost breakdown, exclusions and non-production cost
+12. **Architecture decision records**: links or summaries when separate ADRs exist (otherwise cover alternatives in section 6).
+13. **Risks and technical debt** (core): active risks, mitigations and owners; include likelihood and impact columns only when scored in the source.
+14. **Implementation and timeline**: key milestones, build phases, testing and pilot dates.
+15. **Open questions and decisions needed** (core): who decides what, by when (note missing dates once).
+16. **Glossary**: include only when defining 10 or more domain terms here instead of inline.
+17. **References**: linked specs or standards, only when the source names versions.
 - **Appendix A: Detailed diagrams and models** (component diagrams, ER diagram, detailed sequences).
 - **Appendix B: Requirements traceability** (requirement ID to design element).
 - **Appendix C: Capacity and cost calculations.**
@@ -56,7 +49,7 @@ Sources: arc42 (12 sections); ISO/IEC/IEEE 42010 (stakeholders, concerns, views,
 
 Sources: "Design Docs at Google" (Malte Ubl, 2020); Google's "mini design doc" for small changes.
 
-Note: explain first. Context and scope come first, with the problem and its number; the decisions needed come last. Goals are measurable. Each alternative says why it lost, with its number.
+Note: explain first, with no Document control table unless asked. Context and scope come first, with the problem and its number; the decisions needed come last. Goals are measurable. Each alternative says why it lost, with its number.
 
 1. **Context and scope** (core): the system today, the problem, with its number.
 2. **Goals and non-goals** (core)

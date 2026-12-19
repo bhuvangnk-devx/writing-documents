@@ -1,12 +1,12 @@
 # Heading templates for delivery documents
 
-Use this file in SKILL.md step 2 as the start of the outline. Each template lists the usual headings for one document type, with one line on what goes under each. They come from published standards and common templates (sources at the end). They guide; they do not bind.
+Use this file in SKILL.md step 2 as a flexible starting point for the outline, not a fixed rule. Each template lists the usual headings for one document type, with one line on what goes under each. They come from published standards and common industry templates (sources at the end).
 
 ## How to use a template
 
 1. Find the type in the table below. Read only that phase file, and only the template for your type.
-2. Put every heading marked **(core)** in the outline.
-3. Add any other heading only when a reader in the reader map needs it. Do not list the headings you leave out.
+2. Start from the headings marked **(core)**, in the template's order. Merge or drop a heading when the source has no facts for it or two headings would repeat the same list.
+3. Add a non-core heading only when the source has distinct facts for it that do not fit inside a core heading, and a named reader needs them. Do not list the headings you leave out.
 4. A template from the user, the client or the company wins over these files. So does an RFP's own order.
 
 | Phase | Types | File |
@@ -15,17 +15,17 @@ Use this file in SKILL.md step 2 as the start of the outline. Each template list
 | Requirements | BRD or URD, FRD or SRS, PRD | `templates/requirements.md` |
 | Design | System design or solution architecture (HLD), design doc (lightweight), low-level design (LLD), ADR, data model specification, API specification, security design and threat model | `templates/design.md` |
 | Build and test | Test plan, UAT plan, deployment, release or cutover plan, runbook | `templates/build-and-test.md` |
-| Governance | Project charter or initiation document, status report, steering committee update, RAID log, change request | `templates/governance.md` |
+| Governance | Project charter or initiation document, status update or status report, steering committee update, RAID log, change request | `templates/governance.md` |
 | Closure and any phase | Handover to operations, project closure report, post-mortem, case study, guide or how-to | `templates/closure-and-guides.md` |
 
 A type that is not listed: use the standard structure for that type in the reader's company or field. If you do not know one, take the nearest type above, and use the ending for its kind (TYPES.md).
 
 ## Parts that most documents share
 
-Add these when a reader needs them:
+Add these only when the type and reader need them:
 
-- **Document control** (at the top, in a small table): title, version, status (draft, for review, approved), date, author, reviewers, approvers. Add a change history table for documents that have versions.
-- **Glossary**: each term and abbreviation that a reader may not know, in one line each.
+- **Document control** (at the top of a formal versioned spec such as an HLD or SOW, not a short design doc, proposal or update): title, version, status, review date, authors or approvers. Include only rows the source gives.
+- **Glossary**: use only when the document defines 10 or more domain terms; otherwise define each term once inline where it first appears. Never define every term in both places.
 - **References**: linked documents, with version or date.
 - **Appendices**: content that one reader needs and others skip: full tables, detailed diagrams, raw data, traceability. Name them Appendix A, B, C. Keep the main text readable without them.
 
