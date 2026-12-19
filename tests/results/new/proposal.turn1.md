@@ -1,24 +1,15 @@
-**Who it is for:** Mei Lin decides and holds the budget. Lumen's CTO checks the method. After reading, Mei Lin must sign the agreement by 20 January. Lumen must also give a TMS API sandbox by week 1 of the start and name an operations lead.
+**Who it is for:** Mei Lin (decides and holds budget) must approve the plan and sign by 20 January. Lumen's CTO checks the technical approach.
 
-**Outline: AI document processing proposal for Lumen Logistics** (proposal, layered depth, about 900 words, within the 1,200-word limit)
+**Outline: AI document processing proposal for Lumen Logistics** (proposal; layered depth, page 1 for Mei Lin, one labelled technical section for the CTO; source: 608 words, budget: 450 words; skill type row ceiling: 400 words page 1, 1,200 total)
 
-1. **Executive summary**: the need (9,000 documents a month, 4% error rate, SGD 38,000 lost last quarter). The proposal (an AI pipeline). The price (SGD 148,000, 12 weeks). The main limit (the proof of concept used only historical documents).
-2. **Understanding of your need**: the current process in Lumen's numbers: 14 staff, 11 minutes a document, about 4% errors, customs delays.
-3. **Proposed solution** (for the CTO, labelled "technical detail"): how a document flows through the system.
-   - 3.1 Approach and method: OCR, LLM field extraction, rule validation, TMS API push, human review for low confidence or a failed rule.
-   - 3.2 Proof of concept result: 600 historical documents, 96.5% field accuracy, 71% passed with no human review. The limit is beside it: live and handwritten customs forms may differ.
-4. **Scope and deliverables**: in scope are three document types, the review screen and the parallel run. The out-of-scope list is empty because your source gives none (see below).
-5. **Plan and timeline**: a table of three phases with weeks and what each phase delivers.
-6. **Pricing**: a table of SGD 52,000, 48,000 and 48,000 (total 148,000). Running cost is SGD 2,100 a month. The 60% effort cut is shown as an estimate that depends on the live straight-through rate.
-7. **Assumptions and dependencies**: Lumen gives a TMS API sandbox by the start of week 1. Lumen names one operations lead to sign off each phase.
-8. **Risks**: only the live accuracy risk and how the parallel run tests it.
-9. **Next steps**: Mei Lin signs by 20 January for a start in the first week of February. Lumen gives the sandbox and the named lead.
+1. **Executive summary: cut 4% manual-entry errors, SGD 148,000 over 12 weeks**: the need, the solution, the price, the timeline and the proof result, in 3 to 5 sentences.
+2. **Understanding of your need: errors cost SGD 38,000 last quarter**: 9,000 documents a month, 14 data entry staff, 11 minutes per document, about 4% errors and the customs delays they cause.
+3. **Proposed solution: extract, validate, push to your TMS, review the exceptions**: what the pipeline does and where a human reviewer steps in. The proof of concept result sits here with its one caveat: 600 historical documents, 96.5% field accuracy, 71% passed without review, live and handwritten forms may differ.
+4. **How it works (technical detail, for the CTO)**: OCR (optical character recognition), a large language model for field extraction, rule-based validation, and the push through the existing TMS API.
+5. **Plan and price: three phases, SGD 148,000**: one table with phase, weeks, scope and price (52,000, 48,000, 48,000). It also gives running cost (SGD 2,100 a month) and the estimated 60% effort reduction, which depends on the live straight-through rate.
+6. **What we need from Lumen**: TMS API sandbox by the start of week 1, and a named operations lead to sign off each phase.
+7. **Next steps**: Mei Lin signs the agreement by 20 January for a start in the first week of February.
 
-**What I cut:** "Introduction", "About devx" and "Why devx". They give no facts a reader can use. Your source names no team, no past project and no results, so I add no "Team" section.
+I dropped "About devx" and "Why devx". They hold no checkable facts, only claims. I also dropped the generic introduction. The source has no team, security or risk facts, so I added no sections for them.
 
-**Gaps the source does not fill:**
-- No out-of-scope list, no security or data-handling detail, no support or warranty terms. The CTO may ask about these.
-- No payment milestones or price validity date.
-- No payback figure. I can compute the volume (9,000 documents × 11 minutes = about 1,650 staff hours a month). I would mark it as derived from your numbers. Tell me if you want it.
-
-Is this good enough for you? Tell me what to add, drop or move, and I will draft after you confirm.
+Is this good enough for you? Tell me what to add, drop or move.

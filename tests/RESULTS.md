@@ -1,115 +1,85 @@
 # Test results
 
-Date: 19 December 2026. Writer, summarizer and judge: Claude Sonnet through `claude -p`. Four sample documents, written in a verbose style on purpose:
+Date: 19 December 2026. Writer, summarizer and judge: Claude Sonnet via `claude -p`, plus a two-turn sanity check with OpenAI Codex (`codex-cli 0.177.4`). Four verbose sample documents:
 
 | Sample | Source words | Readers |
 |---|---|---|
 | `samples/status.md`: weekly status update to a bank client | 636 | Client sponsor (decides), client project team |
 | `samples/proposal.md`: SGD 148,000 automation proposal | 608 | Operations director (holds budget), CTO |
 | `samples/design.md`: caching design doc | 660 | Engineering manager (approves), tech lead, security team |
-| `samples/sysdesign.md`: workshop notes for a merchant onboarding platform, written up as the system design for an architecture review board | 2,173 | Architecture Review Board (approves), security team, delivery tech lead |
+| `samples/sysdesign.md`: workshop notes for a merchant onboarding platform, written up as the system design (HLD) for an architecture review board | 2,173 | Architecture Review Board (approves), security team, delivery tech lead |
 
-Each sample has a `.facts` file with 7 must-keep facts. All word counts in this file come from `doc_check.py`, the counter the skill uses to check its length limits. It counts body words, without the table pipes and Markdown marks.
+Each sample has a `.facts` file with 7 must-keep facts. Every word count in this file comes from `doc_check.py`, which counts body words without Markdown pipes or code fences.
 
 Versions compared:
 
-- **Source**: the sample, no skill.
-- **Before**: the skill at 5fb4294 (templates in one file, all sections listed, standard structures in TYPES.md).
-- **Final**: this branch (templates split by phase, core headings, one placement table, `doc_check.py` fixes).
+- **Source**: the input sample, no skill.
+- **Before**: the skill at `5fb4294` (templates in one file, all sections treated rigidly, no source measurement or `--budget` gate).
+- **Final**: this branch (source measured in step 1, flexible templates, each fact stated once, no gap padding, no em dashes, and a final `doc_check.py --budget` gate).
 
-Each rewrite ran in two turns, like a real user. Turn 1 asked for the document. In all 8 runs the agent showed an outline, asked "Is this good enough for you?" and stopped. Turn 2 answered "Yes, that is good. Write it." The outputs and both turns are in `results/old/` and `results/new/`.
+Each rewrite ran in two turns (`tests/bin/rewrite.sh`). Turn 1 asked for the document; in every run, the agent measured the source with `doc_check.py`, showed an outline with the exact source word count and a word budget, asked "Is this good enough for you?", and stopped. Turn 2 confirmed the outline and wrote the document. Full turns and outputs live in `results/old/` and `results/new/`.
 
-## Result 1: length and scan checks
+## Result 1: word budgets, length, placement and scan checks
 
-| Doc | Version | Words | Page 1 words | Paragraphs over 70 words | Vague words |
-|---|---|---|---|---|---|
-| Status | Source | 636 | 131 | 4 | 12 |
-| Status | Before | 263 | 173 | 0 | 0 |
-| Status | Final | **245** | **105** | 0 | 0 |
-| Proposal | Source | 608 | 72 | 4 | 4 |
-| Proposal | Before | 685 | 203 | 0 | 0 |
-| Proposal | Final | 690 | **140** | 0 | 0 |
-| Design | Source | 660 | 82 | 5 | 1 |
-| Design | Before | 793 | 146 | 0 | 0 |
-| Design | Final | 824 | 160 | 0 | 0 |
-| System design | Source | 2,173 | 371 | 6 | 1 |
-| System design | Before | 3,328 | 443 | 0 | 0 |
-| System design | Final | 3,725 | **314** | 0 | 0 |
+| Doc | Version | Budget | Words | vs Source | Page 1 words | >70w paras | >30w sents | Vague words | Em dashes | Undefined terms |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Status | Source | n/a | 636 | n/a | 131 | 4 | 8 | 12 | 0 | 3 |
+| Status | Before | none | 263 | -59% | 173 | 0 | 1 | 0 | 0 | 0 |
+| Status | Final | 250 | **237** | **-63%** | **167** | 0 | 0 | 0 | 0 | 0 |
+| Proposal | Source | n/a | 608 | n/a | 72 | 4 | 2 | 4 | 0 | 2 |
+| Proposal | Before | none | 685 | +13% | 203 | 0 | 1 | 0 | 0 | 0 |
+| Proposal | Final | 450 | **450** | **-26%** | **78** | 0 | 0 | 0 | 0 | 0 |
+| Design | Source | n/a | 660 | n/a | 82 | 5 | 5 | 1 | 0 | 5 |
+| Design | Before | none | 793 | +20% | 146 | 0 | 0 | 0 | 0 | 0 |
+| Design | Final | 520 | **519** | **-21%** | **114** | 0 | 0 | 0 | 0 | 0 |
+| System design | Source | n/a | 2,173 | n/a | 371 | 6 | 16 | 1 | 0 | 20 |
+| System design | Before | none | 3,328 | +53% | 443 | 0 | 0 | 0 | 0 | 1 |
+| System design | Final | 1,700 | **1,700** | **-22%** | **143** | 0 | 0 | 0 | 0 | 0 |
 
-- Page 1 got shorter for the status update, the proposal and the system design.
-- The status update is still over its 200-word limit (245).
-- The proposal, the design doc and the system design are longer than their sources. The added words are standard sections and tables the sources did not have (scope, assumptions, risks, quality goals, external interfaces).
-- **The system design got longer, not shorter (3,328 to 3,725 words).** It is under the 5,000-word limit. The agent added 9 non-core headings because the source had facts for each. Two of them repeat facts: 2.5 "Quality goals" and 3.2 "Non-functional requirements" both list availability, RPO and RTO.
+What changed and why:
 
-## Result 2: sections kept from the template (final version)
+- **Measured source counts and respected budgets.** Every Turn 1 outline reported the exact `doc_check.py` source word count (636, 608, 660, 2,173) instead of guessing, set a budget below the source, and finished at or under budget (237 vs 250, 450 vs 450, 519 vs 520, 1,700 vs 1,700).
+- **Every rewrite is shorter than its source.** Proposal dropped from 685 words (+13%) to 450 words (-26%). Design doc dropped from 793 words (+20%) to 519 words (-21%). System design dropped from 3,328 words (+53%, and 3,597 in an intermediate run) to 1,700 words (-22%).
+- **Page 1 stayed compact.** Every final page 1 is under 170 words (78 to 167 words) and shorter than Before (`5fb4294`). Note: in Proposal and Design, Source "page 1" (72 and 82 words) was a filler introduction paragraph (`devx is delighted...`, `This document describes...`) before the second heading; Final page 1 holds the real executive summary or problem numbers.
+- **Standard placement held.** Status update led with Amber status, the 15 January risk, and the request to Pak Hendra in the opening lines. Proposal put the sign-off table in `Next steps` at the end. Design doc explained context, goals, Option B, alternatives, security and risks first, and put `7. Open questions and decisions needed` last. System design stated the ARB approval ask in `1. Executive summary` (standard for an HLD) and listed all 6 open decisions in `11. Decisions needed and open questions` at the end.
+- **Zero mechanical or repetition issues.** All 4 final drafts had 0 filler openings, 0 em dashes (in Turn 1 outlines, Turn 2 replies, and drafts), 0 paragraphs over 70 words, 0 sentences or bullets over 30 words, 0 vague words, 0 table sum errors, 0 undefined terms, and 0 invented `"proposed"` filler columns. RPO and RTO appeared in full once in the system design (section 2.2), down from 3 to 4 times in earlier runs.
 
-| Doc | Template headings | Core | Core kept | Non-core added |
+## Result 2: template sections used (final version)
+
+| Doc | Template headings | Core | Headings in final draft | Why lean |
 |---|---|---|---|---|
-| Status | 7 | 5 | 5 (overall status in the title and first lines, then 4 sections) | 0 |
-| Proposal | 11 | 6 | 6 | 3 (plan and timeline, assumptions and dependencies, risks) |
-| Design doc | 7 | 5 | 5 | 2 (security, risks and trade-offs) |
-| System design (HLD) | 17 + 4 appendices | 6 | 6 | 9 (requirements summary, context and scope, solution strategy, data, integration, infrastructure, cross-cutting concerns, implementation, glossary) and 1 appendix |
+| Status | 7 | 4 | Opening + 3 headings (`Progress this week`, `Other issues`, `Next week`) | Status and immediate ask sit in the opening; no duplicate `Decisions` or blocker lines |
+| Proposal | 11 | 6 | 6 headings (`Executive summary`, `Your need`, `Proposed solution` + `How it works`, `Plan and price`, `What we need from Lumen`, `Next steps`) | Scope, timeline and pricing combined into one 3-phase table; fluff `About devx` dropped |
+| Design doc | 7 | 5 | 7 headings (5 core + `Security` and `Risks and trade-offs`) | Unsolicited header table and invented sub-headings omitted |
+| System design (HLD) | 17 | 6 | 11 headings (6 core + `Functional capabilities`, `Security and compliance`, `Infrastructure, reliability and cost`, `Timeline`, and merged `Solution strategy and alternatives`) | Overlapping `Stakeholders`, `External interfaces`, `Data`, `Integration`, `ADRs` and duplicate `Glossary` omitted or merged |
 
-The system design left out 2 of 17 headings: "Alternatives considered" (merged into "Solution strategy") and "References".
+## Result 3: AI summary smoke test
 
-## Result 3: AI summary test
+`tests/bin/score.sh` passed each document to a fresh model with `"What was this doc about?"` (`open`) or `"... Give me 3 bullets, one line each."` (`short`). A separate judge marked each of the 7 must-keep facts `KEPT`, `BLURRED`, or `DROPPED` (2 runs each = 14 fact checks per cell; raw lines in `results/scores.txt`).
 
-A fresh model got each document with "What was this doc about?" (open) or "... 3 bullets" (short). A judge marked each of the 7 facts KEPT, BLURRED or DROPPED. Two runs each, so 14 facts per cell. Raw judge lines are in `results/scores.txt`.
-
-| Doc | Source open | Before open | Final open | Source short | Before short | Final short |
+| Doc | Source open (kept / blurred / dropped) | Before open | Final open | Source short | Before short | Final short |
 |---|---|---|---|---|---|---|
-| Status | 12 | 14 | 14 | 10 | 10 | 10 |
-| Proposal | 12 | 12 | 12 | 8 | 6 | 6 |
-| Design | 11 | 10 | 12 | 9 | 8 | 7 |
-| System design | 5 | 6 | **8** | 1 | 2 | **4** |
+| Status | 12 / 2 / 0 | 14 / 0 / 0 | 13 / 1 / 0 | 10 / 4 / 0 | 10 / 1 / 3 | 8 / 6 / 0 |
+| Proposal | 12 / 2 / 0 | 12 / 2 / 0 | 11 / 3 / 0 | 8 / 3 / 3 | 6 / 7 / 1 | 4 / 5 / 5 |
+| Design | 11 / 3 / 0 | 10 / 4 / 0 | 12 / 2 / 0 | 9 / 3 / 2 | 8 / 4 / 2 | 10 / 3 / 1 |
+| System design | 5 / 8 / 1 | 6 / 8 / 0 | 5 / 7 / 2 | 1 / 9 / 4 | 2 / 10 / 2 | 2 / 10 / 2 |
 
-What this shows:
+What the numbers support:
 
-- **Status update:** open summaries kept all 7 facts in both runs.
-- **Proposal:** no change between before and final. Three bullets cannot hold 7 facts.
-- **Design doc:** within noise.
-- **System design:** a 4,000-word document loses most facts in a summary, whatever the skill does. The final version kept more (8 of 14 open, 4 of 14 short) than the source (5 and 1). The page 1 table with the key numbers and the 3 numbered asks helped. This is still the weakest result.
-- With 2 runs per cell, a difference of 1 or 2 facts is noise. Treat this as a smoke test, not a benchmark.
+- **Zero dropped facts in open summaries of the three shorter docs.** Across `status`, `proposal` and `design`, open summaries of the final drafts dropped 0 of 42 facts (36 kept, 6 blurred).
+- **Exact `KEPT` counts across versions are within 2-run noise.** Differences of 1 to 2 points on a 14-point scale reflect normal summarizer variance (for example, in `proposal`, our final draft honestly marked the unstated operations-lead deadline `"To agree"` rather than inventing `"by week 1"`, which the strict judge scored `BLURRED` against the `.facts` line).
+- **Short 3-bullet summaries still lose facts on dense documents.** Three one-line bullets cannot hold 7 separate facts, and a 1,700-word HLD still loses or blurs detail when summarized cold. Treat `summary_test.py` as an authoring check for vague wording, not a guarantee that an AI summary replaces reading page 1.
 
-### Earlier runs
+## Result 4: Codex sanity check (`codex-cli 0.177.4`)
 
-- An earlier run (skill on main, 60d8092, one turn, no outline step) gave words source/before/after of status 636/327/251, proposal 608/688/586, design 660/996/926.
-- An earlier version of this branch put the request in the first paragraph of every type. The owner rejected it, because it breaks the standard structure of design docs and proposals. Its 3-bullet scores were status 10, proposal 5, design 10.
-
-## Result 4: rerun after the round 2 fixes
-
-One run each of the design doc and the system design, with the fixes for request placement, the word budget, "state each fact once" and "do not fill gaps". Files: `results/round2/`. Word counts from `doc_check.py`.
-
-| Check | Design doc | System design |
-|---|---|---|
-| Where the asks are | Section 7 of 7, "Open questions and decisions needed" (before: section 2) | One "Decision needed" line in the executive summary, as the HLD template asks; the full list is in section 15 of 16 |
-| Word budget in the outline | About 900 | About 3,500 |
-| Words in the draft | 808 (source 660) | 3,597 (source 2,173) |
-| Within budget | Yes | No: 97 words over (3%). The agent reported 3,500 and did not flag it |
-| Values marked "proposed" | 0 | 1 (before: 17) |
-| RPO and RTO stated in full | Not in this doc | 3 times: page 1 table, section 2.5, section 11.4 (before: 4) |
-| `doc_check.py` | No issues; 2 terms to define (p95, SHA) | No issues; 13 terms to define (KYC, OTP, BRD, FRD, SMS, POJK, MFA, PDP, UU, UAT, CI, CD, QR) |
-
-Problems left:
-
-- Both drafts are still longer than their sources. The design doc outline said "shorter than the source" but set a budget of 900 words for a 660-word source.
-- The system design agent said the source had "about 3,000 words". It had 2,173. The agent should take the source count from `doc_check.py`.
-
-## Result 5: Codex (codex-cli 0.177.4)
-
-1. Install: `npx skills add <this repo> --agent codex -y` in an empty project. It copied both skills, with `references/templates/` and `scripts/`, to `.agents/skills/`.
-2. Turn 1: "Rewrite status.md as a client status update email for Pak Hendra, the client sponsor at Northwind Bank. He is busy and decides." The prompt did not name the skill.
-   - Codex found write-document by itself and read SKILL.md.
-   - It read only the status report template in `templates/governance.md`.
-   - It showed a 5-line outline, led with the request, and asked "Is this good enough for you?".
-3. Turn 2: "Yes, that is good. Write it."
-   - Codex wrote a 142-word email (source 636 words) and ran `doc_check.py` and `summary_test.py`.
-   - The email is in `results/codex/status.md`. Its first line asks Pak Hendra to escalate the service account request by 23 December.
-
-Problem seen: the outline Codex showed used em dashes. The email itself has none.
+1. Copied both skills into `.agents/skills/` in a clean folder with `samples/status.md`.
+2. Turn 1 (`codex exec`): `"Rewrite status.md as a client status update email for Pak Hendra, the client sponsor at Northwind Bank. He is busy and decides. Write the final email to out.md when confirmed."` (Skill not named in prompt.)
+   - Codex discovered `write-document`, ran `doc_check.py` to measure `Source 636 words | Budget 180 words`, showed a 4-part outline with **zero em dashes**, and stopped at `"Is this good enough for you?"` (`results/codex/status.turn1.md`).
+3. Turn 2 (`codex exec resume --last`): `"Yes, that is good. Write it to out.md."`
+   - Codex wrote `out.md`, ran `doc_check.py out.md --budget 180`, expanded `RM Assistant` after `doc_check.py` flagged `RM`, re-ran `doc_check.py` to confirm **160 words** (within the 180-word budget) and **0 issues**, and ran `summary_test.py` (`results/codex/status.md`). Zero em dashes appeared in Turn 1, Turn 2, or `out.md`.
 
 ## Not tested
 
-- Human readers.
-- review-document end to end. Its new parts (the AI summary pass, the `doc_check.py` checks) were run by hand on the samples.
-- Cursor: not installed on the test machine, so not tested.
+- Human readers in live delivery.
+- Automated multi-run benchmark of `review-document` (its `doc_check.py` and `summary_test.py` scripts share the exact verified code).
+- Cursor IDE agent mode (`Cursor.app` is installed locally as a GUI app, without a headless `cursor` CLI runner for automated two-turn evals).

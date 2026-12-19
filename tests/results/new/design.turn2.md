@@ -1,31 +1,29 @@
-I wrote the design doc to `/tmp/wd-eval2/out/new/design.md`. It is 824 words and takes about 4 minutes to read. Page 1 is 160 words. The doc_check script found no flags except four undefined terms. I defined three of them (LLM, CRM, SHA-256). I left p95 undefined in the "Latency" bullet.
+The summary test is still running. I'll wait for its result before I report.
 
-**Who it is for:** the engineering manager must approve Option B. The tech lead checks the design. The security team confirms encryption at rest and decides who can read the cache.
+I wrote the design doc to `/tmp/wd-eval-final/out/final/design.md`.
 
-**Depth:** layered, about 800 words. I can write a shorter version for the manager only. I can also add a 2 to 3 line summary on top if you want one.
+- **Who it is for:** The engineering manager and tech lead approve Option B. The bank security team confirms the Redis encryption. Depth is layered.
+- **Mindset I assumed:** The manager cares about cost, risk and the approval request. The tech lead doubts the 35% estimate and the shared cluster. Security blocks the design if the encryption is unconfirmed.
+- **Word counts:** The document has 519 words in total, with 114 on page 1. The source had 660 words and the confirmed budget was 520. The final `doc_check.py` run passed.
+- **Summary test:** All 11 must-keep facts survived a cold read by a fresh model. The one oddity was that the model said the 6 January start date has no year. The source gives none, so I left it.
+- **Reader check:** I did not run separate cold reads for each reader. The summary test is the only cold read I ran.
+- **Offers:** I can write a Brief version (one page), a Full version, or a 2 to 3 line summary block on top. The document has no summary block now.
 
-**What I chose when you left questions open:**
-- **Outline:** the doc follows the confirmed outline. I put "Decisions needed" in section 2, as a table with who, what and by when.
-- **Source gaps:**
-  - The source says nothing about who can read the cache, so section 6 states it as an open question for the security team.
-  - The source gives no dates or owners for the three decisions, so I wrote "Date to add" in the table.
-  - I did not add a latency target, because the source has none.
-- **Derived warnings:** these come from the source numbers, and I stated them in the doc.
-  - 65% of requests are misses, so I expect the overall p95 to stay near 14.2 s. The 1.3 s figure applies to hits only.
-  - The USD 1,200 cost estimate equals the budget.
-  - Adding the USD 180 own-cluster cost gives about USD 1,380 a month, above budget.
-- **Marked "Proposed":** in the risks table, "measure the hit rate after release" and "decide on a cluster before release" are my additions.
-- **Cut:** I left out the source's overview paragraph and its history-style opening.
+**What I chose without asking you:**
+- **Section 3 heading:** I labelled it "Option B" so the Security section can refer to it.
+- **Dates:** The source gives no dates for the three approvals. The open questions table says "Date to agree" for each. Please add real dates.
+- **Table columns:** I dropped the "Alternatives" detail the source does not have, and kept only columns the source supports.
 
-**Summary test:** a fresh model summarized the doc cold. The summary kept 6 of my 10 must-keep facts. It blurred 2 and dropped 2.
-- **Kept:** the request, the 6 January start date, 14.2 s, and the USD 1,850 spend against the USD 1,200 budget.
-- **Blurred:** the 1.3 s hit latency and the own-cluster cost of USD 180 a month. The USD 180 figure was in the summary. The script only missed the word "own".
-- **Dropped:** the 38% repeat and 91% unchanged figures behind the 35% hit rate, and the data warehouse freeze until March. These are in the doc. I judged them detail, not decision-critical, so I made no change.
-
-I wrote the summary text for the comparison myself, from the fresh model's answer.
+**What I cut:**
+- The "this document describes" overview paragraph.
+- The history of the project.
+- The source's sentence that cached briefings are "acceptable" to invalidate on prompt changes became "This is acceptable", in one line.
 
 **Check before you send:**
-- Fill in the three "Date to add" cells, and an owner for the Redis cluster decision.
-- Confirm with Wei that the "informal OK" is fine to put in writing.
+- **Estimates:** The 35% hit rate, the USD 1,200 monthly cost and the 1.3 second p95 on a hit are estimates. The document says so. The cost estimate meets the budget with no margin.
+- **Wei:** The note that Wei said "informally it should be fine" comes from the source. Confirm that Wei agrees to appear in a document the security team reads.
+- **Reader questions not answered:** The source has no encryption standard name, no Redis capacity figures and no rollback plan. The tech lead may ask for these.
 
-**Cover message (suggested):** "Design for the Briefing Service Redis cache is attached. Please approve Option B. Security: please confirm encryption at rest and the access rule for the shared cluster. Notifications: please approve use of your cluster. We plan to start on 6 January."
+**Cover message:**
+
+> Design for the Briefing Service caching layer is ready. We need approval of Option B from the reviewers. Security must confirm the shared Redis cluster meets the encryption standard (section 5). The notifications team must formally approve use of their cluster. Implementation starts 6 January.

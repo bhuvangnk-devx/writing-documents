@@ -11,7 +11,7 @@ A before and after test for write-document. It needs `claude` (Claude Code CLI) 
 | `bin/rewrite.sh` | Rewrites one sample with a given copy of the skills, in two turns: turn 1 gets the outline, turn 2 confirms it |
 | `bin/survive.sh` | Asks a fresh model "What was this doc about?", then has a judge mark each fact KEPT, BLURRED or DROPPED |
 | `bin/score.sh` | Runs `survive.sh` on all 4 samples (set `DOCS` to pick some), open and 3-bullet questions, 2 runs each |
-| `results/` | The last run: `old/` (5fb4294) and `new/` (final) documents with both turns, `codex/`, and judge scores |
+| `results/` | The verified run: `old/` (`5fb4294`), `new/` (final branch) with both turns, `codex/` (`status.turn1.md` and `status.md`), and `scores.txt` |
 | `RESULTS.md` | What the last run showed |
 | `BEFORE-AFTER.md` | Each sample as source, old skill and new skill |
 

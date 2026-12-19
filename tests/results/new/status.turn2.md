@@ -1,23 +1,34 @@
-Written to `/tmp/wd-eval2/out/new/status.md`.
+I wrote the status update to `/tmp/wd-eval-final/out/final/status.md`. It is for Pak Hendra, who decides, and the client project team. After reading, Pak Hendra must escalate the service account to Reza's manager by 23 December.
 
-**Who it is for:** Pak Hendra, the sponsor who decides, and the client project team. After reading, Pak Hendra must escalate the service account request to Reza's manager by 23 December.
+- **Depth:** Brief. The opening gives status, the date at risk, the blocker and the request. Then come progress, other issues and next week.
+- **Mindset assumed:** Pak Hendra is busy and wants the decision first. The team wants to know what changes for them.
+- **Word counts:** 237 words in total and 167 on page 1, against the 250-word budget. The source has 636 words. The final `doc_check.py` run is clean.
+- **Summary test and subagent reader check:** I did not run them. I did a manual cold read for the request, the date and the numbers only.
 
-- **Depth:** brief, one layer. The document is 245 words, including the header and headings. Page 1 is 105 words. That is about 45 words over the 200-word ceiling for a status update. The overage is the Progress and Risks sections, which the project team needs. The source was about 480 words.
-- **Mindset I assumed:** Pak Hendra is busy and senior and cares about the date and his own action, so both lead the email. The project team needs the detail, so the Risks and Progress sections stay.
-- **Questions I answered myself:**
-  - **Status:** I rated it amber, because the go-live is at risk but not yet missed. The source gives no rating.
-  - **Missing owners and dates:** I left out owners and dates the source does not give. The foreign currency fix says "No fix date yet". Ibu Ratna's review says "Review date to agree".
-  - **Terms:** I defined RMs and OJK in the text. I wrote "AI model cost" instead of "LLM cost", because the source gives no reason to use the technical term.
-  - **Cuts:** I cut the greeting, the Background section, the thanks and the "Survey ran last Friday" detail.
-- **Reader questions not answered:** the source has no fix date for the foreign currency issue and no date for Ibu Ratna's review. I did not invent them.
-- **Checks:** `doc_check.py` is clean. It flagged no filler, long sentences, vague words or count errors. The scan check passes: the status, the date and the request are in the first paragraph and the first list. I did not run the fresh-model summary test or the separate-agent reader check. I checked every number against the source by hand instead.
-- **Check before you send:**
-  - Confirm amber with Arjun.
-  - Confirm that "Compliance fears recommendations may count as financial advice" is fine to show the client. I softened the source wording.
-  - Confirm that naming Reza and his manager is acceptable in a client email.
-- **Offer:** I can add a 2-3 line summary on top. The status paragraph already works as one, so I did not add it.
+**What I chose**
+- I rated the status **Amber**. The source gives no color.
+- I wrote the 23 December date as the deadline for the account, with no year, as in the source.
+- I expanded the terms OJK and LLM inline. I called the LLM "AI model (LLM)" and OJK "the financial regulator".
+- I split cost into two bullets, the overrun and the plan, to keep each bullet short.
 
-**Cover message:**
+**Left out**
+- The project background.
+- The greeting and closing.
+- The "follow up on the service account" next step, because the opening covers it.
+- The Phase 2 scope line.
+
+**Check before you send**
+- Confirm the Amber rating with Arjun.
+- Confirm Pak Hendra is the right person to escalate to Reza's manager.
+- Check that naming Reza and Ibu Ratna in a client email is fine.
+- Check the USD 1,850 and USD 1,200 cost figures, and whether the client sees cost numbers.
+- Confirm "financial regulator" is the right description of OJK. I added it and it is not in the source.
+- The survey caveat (21 of 43 RMs replied) is beside the 12-minute figure.
+
+**Cover message**
 ```
-Pak Hendra, the RM Assistant go-live on 15 January is at risk. The production service account is still not created. Could you escalate it to Reza's manager by 23 December? Details below. Project team: progress, risks and next steps are in the update.
+Week 14 update is below. The Phase 2 go-live on 15 January is at risk because the production service account is still not created.
+Pak Hendra, can you escalate it to Reza's manager by 23 December? Everyone else, the rest is progress and next week.
 ```
+
+I can add a 2-3 line summary on top if you want one.

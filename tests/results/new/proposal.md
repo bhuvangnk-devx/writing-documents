@@ -2,101 +2,53 @@
 
 ## Executive summary
 
-Lumen's 14 data entry staff key in about 9,000 shipping documents a month. About 4% of them contain errors. Customs delays from data errors cost Lumen about SGD 38,000 last quarter.
+Manual data entry errors cost Lumen about SGD 38,000 last quarter. We propose a pipeline that reads each document, checks the fields and enters them in your TMS (transport management system). The price is SGD 148,000 over 12 weeks. In a test on 600 of your past documents, 96.5% of fields were correct.
 
-devx proposes an AI pipeline that reads the documents, checks them and sends valid data to your TMS (transport management system). A person reviews only the documents the pipeline cannot validate. In a proof of concept, 71% of documents needed no human review.
+Mei Lin: please sign by 20 January for a start in the first week of February.
 
-The price is SGD 148,000 for 12 weeks. Running cost after go-live is about SGD 2,100 a month. One limit can change the result: the proof of concept used historical documents only. Live accuracy, especially on handwritten customs forms, may differ.
+## Your need: 4% errors cause customs delays
 
-To start in the first week of February, devx needs a signed agreement by 20 January.
+- Lumen handles about 9,000 shipping documents a month: bills of lading, commercial invoices and customs declarations.
+- 14 staff key the fields into the TMS by hand. Each document takes 11 minutes on average.
+- About 4% of documents contain errors. These cause customs delays and rework.
+- Customs delays from data errors cost roughly SGD 38,000 last quarter in demurrage (port storage charges) and penalties.
 
-## Understanding of your need
+## Proposed solution: automatic entry, human review of exceptions
 
-Lumen processes about 9,000 shipping documents a month: bills of lading, commercial invoices and customs declarations. Today the process looks like this:
+The pipeline extracts the key fields from each incoming document. It checks them against business rules and reference data. It then sends the valid data to your TMS through its existing API.
 
-| Item | Today |
-|---|---|
-| Staff who key in fields to the TMS | 14 |
-| Time for each document | 11 minutes on average |
-| Error rate | About 4% |
-| Cost of customs delays from data errors, last quarter | About SGD 38,000 (demurrage and penalties, as Mei Lin told us) |
+A reviewer sees any document with low model confidence or a failed rule on a simple review screen.
 
-Errors cause customs delays and rework.
+**Proof of concept:** we tested 600 of your historical documents in October. Field-level accuracy was 96.5%. 71% of documents passed all checks without human review. Live documents, especially handwritten customs forms, may give different accuracy.
 
-## Proposed solution
+### How it works (technical detail)
 
-The pipeline reads each incoming document, extracts the key fields, checks them and pushes the valid data into your TMS. It uses the existing TMS API.
+1. OCR (optical character recognition) turns each document into text.
+2. A large language model extracts the fields from the text.
+3. Rule-based validation checks each field against business rules and reference data.
+4. Documents that pass go to the TMS through its existing API. Other documents go to the review screen.
 
-### Approach and method (technical detail)
+## Plan and price: three phases, SGD 148,000
 
-Each document goes through four steps:
+| Phase | Weeks | Scope | Price (SGD) |
+|---|---|---|---|
+| 1 | 1 to 4 | Bills of lading and commercial invoices | 52,000 |
+| 2 | 5 to 8 | Customs declarations and the review screen | 48,000 |
+| 3 | 9 to 12 | Parallel run beside the manual team, then cutover | 48,000 |
+| Total | 12 | | 148,000 |
 
-1. **OCR** (optical character recognition) turns the document image into text.
-2. **A large language model** extracts the key fields from the text.
-3. **Rule-based validation** checks the fields against your business rules and reference data.
-4. **TMS API push** sends the validated data to your TMS.
+- Running cost after go-live: about SGD 2,100 a month for cloud and model usage, at current volumes.
+- We estimate a 60% cut in manual data entry effort. This depends on the live rate of documents that pass without review.
 
-The pipeline sends a document to a human reviewer when the model has low confidence or a validation rule fails. The reviewer uses a simple review screen.
+## What we need from Lumen
 
-### Proof of concept result
-
-In October, devx ran the pipeline on 600 of your historical documents:
-
-| Measure | Result |
-|---|---|
-| Field-level accuracy | 96.5% |
-| Documents that passed all checks with no human review | 71% |
-
-This was a test on historical documents. It is not a result on live documents. Accuracy on live documents, especially handwritten customs forms, may differ. Phase 3 measures it (see the plan below).
-
-## Scope and deliverables
-
-devx delivers:
-
-- Automatic extraction and validation for bills of lading and commercial invoices (Phase 1).
-- The same for customs declarations, and the human review screen (Phase 2).
-- A parallel run next to your manual team, then cutover (Phase 3).
-
-This proposal covers these three document types only.
-
-## Plan and timeline
-
-The project takes 12 weeks in three phases. A named Lumen operations lead signs off each phase.
-
-| Phase | Weeks | What devx delivers |
-|---|---|---|
-| 1 | 1–4 | Bills of lading and commercial invoices |
-| 2 | 5–8 | Customs declarations and the review screen |
-| 3 | 9–12 | Parallel run with the manual team, then cutover |
-
-## Pricing
-
-| Item | Price (SGD) |
-|---|---|
-| Phase 1 | 52,000 |
-| Phase 2 | 48,000 |
-| Phase 3 | 48,000 |
-| **Total, 12 weeks** | **148,000** |
-
-Running cost after go-live is about SGD 2,100 a month for cloud and model usage at current volumes.
-
-devx estimates the solution can reduce manual data entry effort by about 60%. This depends on the live straight-through rate (the share of documents that need no human review). The proof of concept gave 71% on historical documents.
-
-## Assumptions and dependencies
-
-The dates depend on two items from Lumen:
-
-- A TMS API sandbox, ready by the start of week 1.
-- One named operations lead, who signs off each phase.
-
-## Risks
-
-**Live accuracy may be lower than the proof of concept.** The proof of concept used historical documents. Handwritten customs forms are the main concern. Phase 3 runs the pipeline next to the manual team before cutover, so Lumen sees live results first. A lower live straight-through rate lowers the 60% effort reduction.
+- A TMS API sandbox by the start of week 1.
+- A named operations lead to sign off each phase.
 
 ## Next steps
 
-| Who | What | By when |
+| Who | Action | By when |
 |---|---|---|
-| Mei Lin (Lumen) | Sign the agreement | 20 January |
-| Lumen | Give the TMS API sandbox | Start of week 1 (first week of February) |
-| Lumen | Name the operations lead | Before week 1 (proposed) |
+| Mei Lin | Sign the agreement | 20 January |
+| Lumen | Provide the TMS API sandbox | Start of week 1 (first week of February) |
+| Lumen | Name the operations lead who signs off each phase | To agree |
