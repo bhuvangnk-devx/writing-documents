@@ -72,17 +72,17 @@ Set a word budget within the ceiling in `references/TYPES.md` (a ceiling is a ma
 
 Show the user the outline as a sample of the output: each heading and sub-heading in order, with one line under it on what goes there. In the header line, state who it is for, the depth, the measured source word count (when from a source), and the word budget. Use no em dashes (`—`). Do not show the reader map table, and do not draft any section yet. End with "Is this good enough for you?". Draft only after the user confirms.
 
-Depths for your notes: **Brief** (about one page), **Layered** (page 1 for all, then a labelled section for each other reader; default when two or more reader groups are named), **Full** (everything to build, verify or audit; page 1 still works alone).
+Depths for your notes: **Brief** (about one page), **Layered** (page 1 for all, then a section for each other reader; default when two or more reader groups are named), **Full** (everything to build, verify or audit; page 1 still works alone).
 
 Example:
 
 > **Outline: Webhook retry queue design** (design doc for the payments lead who approves it, the on-call engineer and security; layered depth; source: 740 words, budget: 480 words)
 >
-> 1. **Context and scope: 4.1% of merchant webhooks fail on brief timeouts**: how delivery works today and what fails.
+> 1. **4.1% of webhooks fail on timeouts**: how delivery works today and what fails.
 > 2. **Goals and non-goals**: 99.9% delivery within 15 minutes, zero duplicate charges; no change to merchant payload format.
-> 3. **Design: Postgres outbox with exponential backoff**: retry schedule, idempotency header and dead-letter handling.
+> 3. **Postgres outbox with backoff**: retry schedule, idempotency header and dead-letter handling.
 > 4. **Alternatives considered**: synchronous retries in the API pod and a new Kafka cluster, with why each lost.
-> 5. **Security and risks**: HMAC signature replay window (for security) and outbox table growth during a long outage.
+> 5. **Security and risks**: HMAC signature replay window and outbox table growth during a long outage.
 > 6. **Open questions and decisions needed**: payments lead approves design by 14 March; security confirms the 15-minute replay window.
 >
 > Is this good enough for you? Tell me what to add, drop or move.
@@ -96,7 +96,7 @@ When the user said "do not ask" or has no time: show the outline in your reply, 
 3. **No filler openings in any type.** No greeting, no "this document describes", no history of the project. Before the opening, put only a title and a short header (To, From, Date) when the type uses one.
 4. **A separate summary block on top (TL;DR) is optional.** Add it only when the user asks for one. Otherwise offer it in one line in your reply.
 5. **The user's order wins.** When the user asks for the ask on top, or names a template, use it.
-6. **State each detailed table or list once**, in the section that owns it, and point there ("see section 2.2") instead of repeating it. **Keep critical qualifications beside every claim:** IF an executive summary or opening states a headline result, date or target, and a condition, test limit or expiring dependency can change the decision, THEN state that caveat in a few words right beside the claim too, and point to the detailed section.
+6. **State each detailed table or list once**, in the section that owns it, and point there ("see section 2.2") instead of repeating it. **Keep critical qualifications beside every claim:** IF an executive summary or opening states a headline result, date or target, and a condition, test limit or expiring dependency can change the decision, THEN state that caveat in a few words beside the claim too, and point to the detailed section. Give the caveat in full in one section only; do not restate it in headings or other sections.
 7. **Do not fill or narrate what the source does not have.** Leave out any template section, sub-section or table column whose facts are missing from the source. Do not invent consequences, do not repeat "to confirm" down a column, and never write "the source does not state" inside the document. Put real client decisions once under Open questions, and tell the author what you left out in your reply.
 
 `references/READ-FAST.md` gives the openings, the rules for the optional summary block, and the story order (context, problem, turn, ask) for a document that must persuade.
@@ -106,7 +106,7 @@ When the user said "do not ask" or has no time: show the outline in your reply, 
 - Each section answers a question that a reader in the map asks. No question, no section.
 - Explain the side a reader does not know, where they meet it.
 - Keep the type's section order. Inside each section, lead with what its reader cares about and answer their objection where they meet it.
-- Label detail sections so their reader finds them and others skip them: "How it works (technical detail)".
+- Give a detail section a plain heading that says what is in it ("How order lookup works"). Do not add reader labels such as "(for Arjun)" or "(technical detail)".
 - Keep technical sections specific: method, setup, data, numbers, what failed.
 - Put long lookup material in an appendix.
 
@@ -114,11 +114,11 @@ When the user said "do not ask" or has no time: show the outline in your reply, 
 
 ## 5. Draft in plain language
 
-- Short sentences, one idea each, active voice, common words. Never use em dashes (`—`).
+- Write every sentence in the sentence style in `references/AI-PATTERNS.md`: one idea, about 20 words, active voice, "we" and "you", common words. Never use em dashes (`—`).
 - **Be specific.** Write "We cut the search index from USD 1,096 to USD 68 a month", not "we improved cost". Make vague sentences specific, or delete them.
 - One term for one thing. Define each unfamiliar term or metric (`p95`, `RPO`) once: inline where it first appears, or in a Glossary when the document defines 10 or more domain terms. Never define every term in both places.
-- Headings state the point in a report, proposal, design doc, status update or case study where it helps the reader ("Service account blocks go-live", not "Challenges and risks"). Keep standard section names when readers look for them ("Goals and non-goals", "Alternatives considered"); you may add a short point after the name. Use plain labels in a reference document.
-- Paragraphs of at most 4 sentences (under 70 words). One fact per bullet (under 30 words). Put 3 or more numbers to compare in one compact table, without repeating the table in prose. Add a diagram only when text is hard to follow.
+- A heading is a few words (at most 8). Either state the point ("Service account blocks go-live", not "Challenges and risks") or keep the standard name readers look for ("Pricing", "Next steps"). Never both, and never a full sentence, date range, price or reader label. Use plain labels in a reference document.
+- Paragraphs of at most 4 sentences (under 70 words). One fact per bullet (under 25 words). Put 3 or more numbers to compare in one compact table, without repeating the table in prose. Add a diagram only when text is hard to follow.
 - **Write each must-keep fact so it survives alone:** the number with its unit, the owner by name, an exact date (not "soon"), the condition beside the claim, the result and not the activity. Write a request as a request ("We need X from Y by Z"), not as a hope (`references/READ-FAST.md` part 3).
 - No filler openings, no section previews, no closing summary that the type does not have, and no sales adjectives in place of evidence.
 
@@ -160,15 +160,15 @@ If the user asks for assumptions in the document, put them in one short list or 
 
 ## 9. Write the cover message
 
-Write 2 to 4 lines: the point, the action and the date, in the user's tone. Say which part is for which reader. Give it in your reply.
+Write 2 to 4 lines: the point, the action and the date, in the user's tone. Give it in your reply, never in the document.
 
 ## 10. Final check and report
 
-1. **Mechanical check:** run `python3 scripts/doc_check.py <file> --budget <budget>`. Fix any wrong sum or count, em dash, filler opening, paragraph over 70 words, sentence or bullet over 30 words, label heading, or vague word. Define in a few words (or replace with plain words) every term it lists, so `doc_check.py` reports none.
+1. **Mechanical check:** run `python3 scripts/doc_check.py <file> --budget <budget>`. Fix any wrong sum or count, em dash, filler opening, paragraph over 70 words, sentence or bullet over 25 words, label heading or heading over 8 words, or vague word. Define in a few words (or replace with plain words) every term it lists, so `doc_check.py` reports none.
 2. **Opening and skim check:** read the opening (or Executive summary) alone: check that the reader can name the purpose, impact, action, owner, deadline, and any caveat that could change the decision. Read the headings and first sentences only: check that the reader can find the rationale, trade-offs, dependencies (including date conflicts such as a contract expiring before launch) and next steps; if not, sharpen the heading or add a short pointer.
 3. **Source coverage check:** privately match every distinct substantive detail from the source (numbers, dates, scope and exclusions, conditions, exceptions, uncertainties, named parties and owners, rationale and trade-offs) to its place in the body or appendix. Restore any missing detail and remove any unsupported claim.
 4. **Summary and reader check:** give the draft to a fresh model with `python3 scripts/summary_test.py prompt <file>`, then run `summary_test.py compare` with your must-keep list (`references/READ-FAST.md`). Read the draft cold as each reader (use subagents when available) to verify their job questions and objections are answered before the request. Separate draft omissions (fix in step 3) from AI summary losses (tighten wording in place).
-5. **AI-pattern check:** fix AI-writing patterns from `references/AI-PATTERNS.md` and `doc_check.py` by rewording the sentence in place. Do not change structure, length or facts.
+5. **AI-pattern check:** fix sentence-style breaks and AI-writing patterns from `references/AI-PATTERNS.md` and `doc_check.py` by rewording the sentence in place. Do not change structure, length or facts.
 6. **Final gate:** if steps 2 to 5 changed the file, run `python3 scripts/doc_check.py <file> --budget <budget>` and verify source coverage again after your last edit. Cut repetition first; IF a hard limit still conflicts with complete source coverage, THEN flag the conflict and list every omitted detail in your reply.
 
 Reply in a few short lines (use no em dashes; skip a line with nothing to say):

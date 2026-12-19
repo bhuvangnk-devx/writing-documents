@@ -2,7 +2,7 @@
 
 Pattern list adapted from the no-ai-slop skill.
 
-This check changes words inside sentences only. It never changes headings, section order, tables, lists, bold labels, the opening or summary block, length, or any fact, number, date, owner or caveat. If a fix would change any of those, skip it.
+This check changes words inside sentences only, and may split a long sentence. It never changes headings, section order, tables, lists, bold labels, the opening or summary block, length, or any fact, number, date, owner or caveat. If a fix would change any of those, skip it.
 
 Use this list as the last check on a document. Each pattern makes a reader skim or trust the text less. For each hit, quote the line, name the pattern, and give the plain fix.
 
@@ -12,6 +12,14 @@ Where a pattern here conflicts with a rule in SKILL.md, the template or the user
 
 - **Quoted text stays.** Do not change a quote, a contract term or a source title.
 - **Truth rules win.** When you cut puffery or a weasel phrase, do not invent a fact or a source to replace it. Ask the user.
+
+## Sentence style (from ASD-STE100)
+
+- One idea per sentence, about 20 words at most. Split a sentence that joins two facts with "and", "which" or an `-ing` clause.
+- Full sentences with a subject and a verb. Write "we" for us and "you" or the client's name for them. Not label fragments such as "Manual bottleneck: agents reply by hand".
+- Active voice, simple tenses and verbs, not nouns made from verbs: "Kaya pays Meta directly", not "payment is made directly by Kaya".
+- Common words ("uses", not "is powered by"), and instructions as commands ("Sign by 15 January").
+- No hedges such as "provided that" or "subject to". State a condition once: "If X, then Y."
 
 ## Words to cut
 
@@ -42,4 +50,4 @@ Where a pattern here conflicts with a rule in SKILL.md, the template or the user
 
 ## What `doc_check.py` flags
 
-`doc_check.py` flags some patterns as candidates: banned words, filler phrases, and "not just" and "not only" contrasts. Check the rest of this list by reading. Ignore a hit inside a quote or a source title.
+`doc_check.py` flags some patterns as candidates: banned words, filler phrases, "not just" and "not only" contrasts, and sentences over 25 words. Check the rest of this list by reading. Ignore a hit inside a quote or a source title.

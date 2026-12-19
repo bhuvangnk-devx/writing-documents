@@ -79,7 +79,7 @@ Each lost fact is an AI-summary finding (proof: the summary text). Separate AI s
 
 ## 3. Truth pass
 
-First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It reports page-1 and total word counts, the opening, filler openings, em dashes, paragraphs over 70 words, sentences or bullets over 30 words, label headings, vague words, table totals that do not add up, counts that do not match their list, and terms with no definition nearby. Treat its output as candidates: a flagged item is a finding only when it changes what a reader in the model does (for example, a status update hides the request in its last paragraph, so the busy decider never sees it). Do not flag a design doc, proposal or other structured type because its request is at the end, and do not ask to reorder a standard structure: that is its usual order. Flag it only when the request is missing, vague or hidden in a paragraph.
+First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It reports page-1 and total word counts, the opening, filler openings, em dashes, paragraphs over 70 words, sentences or bullets over 25 words, label headings, headings over 8 words, vague words, table totals that do not add up, counts that do not match their list, and terms with no definition nearby. Treat its output as candidates: a flagged item is a finding only when it changes what a reader in the model does (for example, a status update hides the request in its last paragraph, so the busy decider never sees it). Do not flag a design doc, proposal or other structured type because its request is at the end, and do not ask to reorder a standard structure: that is its usual order. Flag it only when the request is missing, vague or hidden in a paragraph.
 
 - With the sources: privately check every distinct substantive source detail (numbers, dates, names, owners, scope and exclusions, conditions, exceptions, uncertainties, and rejected-option trade-offs) against the document. Flag any silent omission, weakened condition ("below 2%" turned into "acceptable"), or claim separated from a qualification that can change the decision.
 - Without the sources: check that counts match their lists and sums are correct (`doc_check.py` checks both). Flag any headline claim whose qualification sits only in a later section or is missing, and list important claims with no evidence. Say that you could not check facts against sources.
@@ -87,7 +87,7 @@ First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It reports p
 
 ## 3b. AI-pattern pass (last)
 
-Read the document once against `references/AI-PATTERNS.md`, and check the AI-writing patterns that `doc_check.py` lists. This pass checks sentence wording only. Each hit is a finding when it makes a reader skim or trust the text less. Proof: the quoted line and the pattern name. Merge hits of one pattern into one finding. These are usually rank 3 (Slows); rank 2 when they fill page 1.
+Read the document once against `references/AI-PATTERNS.md` (sentence style and AI-writing patterns), and check what `doc_check.py` lists. This pass checks sentence wording and heading length only. Each hit is a finding when it makes a reader skim or trust the text less. Proof: the quoted line and the pattern name. Merge hits of one pattern into one finding. These are usually rank 3 (Slows); rank 2 when they fill page 1.
 
 ## 4. Keep only the findings with proof
 
@@ -129,5 +129,5 @@ Rules for the report:
 - Do not invent a value for a fix. Write a placeholder in square brackets and say that the author must fill it.
 - Do not rewrite the document unless the user asked. Offer the rewrite in one line. When the user asks to "review and fix", apply the fixes with the write-document skill if it is installed, and list what you changed.
 - Do not soften a rank 1 finding. Do not add praise to balance the list.
-- When two readers need opposite things, do not choose for the user. Name the readers that conflict and give the layered fix: one page 1 for all, then one labelled section for each reader.
+- When two readers need opposite things, do not choose for the user. Name the readers that conflict and give the layered fix: one page 1 for all, then one section for each reader.
 - Never put the reader model or your guesses about a person into the document.
