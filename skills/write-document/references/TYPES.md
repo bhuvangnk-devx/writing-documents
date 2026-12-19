@@ -50,10 +50,12 @@ Each type is one of three kinds:
 
 Each type below follows the standard structure that readers of that type expect. The sources are named where one exists. The skill makes the text clear inside that structure: plain words, short sentences, headings that are clear, key facts stated explicitly. It does not change the order of the sections.
 
+This section gives a short order for each type. `TEMPLATES.md` gives the full heading templates (with sub-headings, appendices and sources) for more delivery types. Use those for the outline in step 2. Both are starting points; the user decides the final structure.
+
 Rules for every type:
 
 - When the user, the client or the company has a template, use it. It wins over this file.
-- Leave out a section only when no reader in the reader map needs it. Do not add sections that the standard does not have.
+- Leave out a section when no reader in the reader map needs it. Add a section when the user or a reader needs it.
 - Keep the standard section names when readers look for them ("Goals and non-goals", "Alternatives considered"). You may add the point after the name: "Alternatives considered: why not a CDN".
 
 ## Decision documents

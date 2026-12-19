@@ -24,7 +24,7 @@ When no rule fits a case, decide from these.
 
 In your reply, say first in one line who the document is for and what they must do after they read it.
 
-References: `references/READ-FAST.md` (openings, the optional summary block, scannable layout, summary survival, story order), `references/TYPES.md` (section order, placement and length limits for each document type), `references/READERS.md` (seven common readers with a usual mindset), `references/PERSONAL-STYLE.md` (optional; only when the user asks for "my style" or `~/.claude/writing-style/PROFILE.md` exists). To review without rewriting, use review-document.
+References: `references/READ-FAST.md` (openings, the optional summary block, scannable layout, summary survival, story order), `references/TEMPLATES.md` (heading templates for each document type, with sources), `references/TYPES.md` (placement and length limits for each document type), `references/READERS.md` (seven common readers with a usual mindset), `references/PERSONAL-STYLE.md` (optional; only when the user asks for "my style" or `~/.claude/writing-style/PROFILE.md` exists). To review without rewriting, use review-document.
 
 ## 1. Map the readers
 
@@ -60,7 +60,7 @@ Rules:
 
 ## 2. Show the outline and get it confirmed before you draft
 
-Think from first principles about the source the user gave, even when it is large (for example a full architecture with every detail). Ask: who reads this, what each reader needs to do, and which content serves that. Start from the standard structure for the type (`references/TYPES.md`). Adapt it to this content: rename headings to state their point, drop sections no reader needs, and add sub-headings where the content is large.
+Think from first principles about the source the user gave, even when it is large (for example a full architecture with every detail). Ask: who reads this, what each reader needs to do, and which content serves that. Start from the heading template for the type in `references/TEMPLATES.md` (proposal, SOW, estimate, BRD, system design, test plan, status report, handover and more). A template is a starting point, not a rule. Adapt it to this content and to what the user wants: keep, drop, rename or add sections. A template from the user, client or company wins.
 
 Show the user the outline as a sample of the output: each heading and sub-heading in order, with one line under it that says what goes there. Add one line on who it is for and the depth. Do not show the reader map table, and do not draft any section yet. End with "Is this good enough for you?". Change the outline as the user asks, and show it again if the change is large. Draft only after the user confirms.
 
@@ -86,7 +86,7 @@ When the user said "do not ask" or has no time: show the outline in your reply, 
 ## 3. Follow the type's structure, and make the key facts explicit
 
 1. **Must-keep list (your notes).** At most 10 lines: the request (who, what, by when), the key numbers, the owners, the dates, and the limit that can change the decision. Each line must appear explicitly in the document, in the section where the type puts it. `python3 scripts/summary_test.py extract <source>` lists candidates.
-2. **Keep the type's standard structure** from `references/TYPES.md` (for example the Google design doc structure, common SOW and PRD templates, a RAG status report). A template from the user, client or company wins over it. The structure wins over "lead with the point". The skill makes the text clear inside the structure; it does not reorder, rename or drop standard sections that a reader needs.
+2. **Keep the structure the user confirmed** in step 2. The structure wins over "lead with the point". The skill makes the text clear inside the structure.
    - **Lead with the point** only in a status update, a client update email, any short email and the cover message: the first paragraph states the status or the request.
    - **In every other type** (proposal, design doc, PRD, SOW, estimate, report and others), the opening is the type's first standard section (for example "Context and scope" in a design doc), in concrete terms and numbers. The decisions and requests go in the type's own section ("Open questions", "Next steps", "Approvals"), usually the last. Each request is explicit: who, what, by when.
 3. **No filler openings in any type.** No greeting, no "this document describes", no history of the project. Before the opening, only a title and a short header (To, From, Date) when the type uses one.

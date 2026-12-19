@@ -82,7 +82,7 @@ If you want documents in your own style, say "build my writing style profile". T
 | Step | What the agent does |
 |---|---|
 | 1. Map the readers | For each reader: the job they do with the document, and the side they do not know (business or technical) |
-| 2. Confirm the outline | Shows you the headings in order, with one line on what goes under each, and asks "Is this good enough for you?". Drafts only after you confirm. |
+| 2. Confirm the outline | Starts from a heading template for the type (`TEMPLATES.md`: 30 consulting and IT services types, from proposal to handover). You keep, drop or change sections. Shows you the headings in order, with one line on what goes under each, and asks "Is this good enough for you?". Drafts only after you confirm. |
 | 3. Follow the type's structure | Lists the must-keep facts. Keeps the type's section order. Leads with the point only in updates and emails. Offers an optional summary block. |
 | 4. Give each reader their detail | Adds only the sections that answer a reader's question |
 | 5. Draft for fast reading | Short paragraphs, headings that state the point, every key fact explicit |
@@ -108,6 +108,7 @@ If you want documents in your own style, say "build my writing style profile". T
 |---|---|
 | `skills/write-document/SKILL.md` | The 10 write steps and the truth rules |
 | `skills/write-document/references/READ-FAST.md` | Openings, the optional summary block, scannable layout, summary survival, story order |
+| `skills/write-document/references/TEMPLATES.md` | Heading templates for 30 delivery document types (pre-sales, requirements, design, test, governance, closure), with sources |
 | `skills/write-document/references/TYPES.md` | Section order, placement of the request, and length limits for each document type |
 | `skills/write-document/references/READERS.md` | Starting points for 7 common readers, with usual mindsets |
 | `skills/write-document/references/PERSONAL-STYLE.md` | Optional: build a style profile from your own documents |
