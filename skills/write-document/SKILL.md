@@ -60,9 +60,9 @@ Rules:
 
 ## 2. Show the outline and get it confirmed before you draft
 
-Think from first principles about the source the user gave, even when it is large (for example a full architecture with every detail). Ask: who reads this, what each reader needs to do, and which content serves that. Find the type in `references/TEMPLATES.md` and read only that type's template. Put its (core) headings in the outline. Add another heading only when a reader needs it. The user can keep, drop, rename or add sections. A template from the user, client or company wins.
+Think from first principles about the source the user gave, even when it is large (for example a full architecture with every detail). Ask: who reads this, what each reader needs to do, and which content serves that. Find the type in `references/TEMPLATES.md` and read only that type's template. Put its (core) headings in the outline, in the template's order. Do not move the request up unless the user asks. Add another heading only when a reader needs it. The user can keep, drop, rename or add sections. A template from the user, client or company wins.
 
-Show the user the outline as a sample of the output: each heading and sub-heading in order, with one line under it that says what goes there. Add one line on who it is for and the depth. Do not show the reader map table, and do not draft any section yet. End with "Is this good enough for you?". Change the outline as the user asks, and show it again if the change is large. Draft only after the user confirms.
+Show the user the outline as a sample of the output: each heading and sub-heading in order, with one line under it that says what goes there. Add one line on who it is for, the depth and the word budget (within the type's limit in `references/TYPES.md`; shorter than the source for a rewrite). Do not show the reader map table, and do not draft any section yet. End with "Is this good enough for you?". Change the outline as the user asks, and show it again if the change is large. Draft only after the user confirms.
 
 Depths for your notes: **Brief** (about one page), **Layered** (page 1 for all, then a labelled section for each other reader; default when two or more reader groups are named), **Full** (everything to build, verify or audit; page 1 still works alone).
 
@@ -90,6 +90,8 @@ When the user said "do not ask" or has no time: show the outline in your reply, 
 3. **No filler openings in any type.** No greeting, no "this document describes", no history of the project. Before the opening, only a title and a short header (To, From, Date) when the type uses one.
 4. **A separate summary block on top (TL;DR) is optional.** Add it only when the user asks for one. Otherwise offer it in one line in your reply.
 5. **The user's order wins.** When the user asks for the ask on top, or names a template, use it.
+6. **State each must-keep fact in full once.** Other sections point to it ("see section 2"), and do not repeat it.
+7. **Do not fill what the source does not have.** Leave out a template section or table column with no facts in the source, and do not propose values for it. List each gap once under the open items.
 
 `references/READ-FAST.md` gives the openings, a before and after example, the rules for the optional summary block, and the story order (context, problem, turn, ask) for a document that must persuade. Page-1 and whole-document length limits for each type are in `references/TYPES.md`.
 
@@ -135,7 +137,7 @@ Brevity never overrides a truth rule.
 
 Cut what no reader in the map needs: sections that answer no question, background every reader knows, a point stated twice, process stories, standard risk lists that change nothing, a hedge on every sentence, filler words. Do not cut one reader's detail because another reader does not need it.
 
-`references/TYPES.md` gives a length limit for page 1 and for the whole document of each type. A limit is a ceiling, not a target. A rewrite is shorter than its source unless a reader in the map lacked an answer; if your draft is longer, say which reader needed the added text. If the user gave a limit, meet it and say which reader questions it left out.
+`references/TYPES.md` gives a length limit for page 1 and for the whole document of each type. A limit is a ceiling, not a target. Stay within the word budget from the outline. A rewrite is shorter than its source; a reader's open question goes in the open items, not in added text. If the user gave a limit, meet it and say which reader questions it left out.
 
 ## 8. Put the honesty text in the right place
 
@@ -157,7 +159,7 @@ If the user asks for assumptions in the document, put them in one short table.
 
 ## 10. Final check and report
 
-1. Run `python3 scripts/doc_check.py <file>`. Fix any wrong sum or count. Define or remove each term it lists that a reader may not know. Fix the opening if it is filler, or if it does not follow the type's placement (TYPES.md). Split each paragraph it flags. Where it flags a label heading such as "Background", state the point in the heading or add it after the name.
+1. Run `python3 scripts/doc_check.py <file>`. Compare the word count with the outline's budget. If it is over, cut; if you cannot, tell the user by how much and why. Fix any wrong sum or count. Define or remove each term it lists that a reader may not know. Fix the opening if it is filler, or if it does not follow the type's placement (TYPES.md). Split each paragraph it flags. Where it flags a label heading such as "Background", state the point in the heading or add it after the name.
 2. **Scan check:** from the title, the first paragraph and the headings only, can you say what the document is about, and find the request in 30 seconds? For a status update or an email, the request must be in the first paragraph. For other types, it must be in its own clearly named section.
 3. **Summary test:** give the draft to a fresh model with the prompt from `python3 scripts/summary_test.py prompt <file>`, then run `summary_test.py compare` with your must-keep list. Fix each lost or blurred fact by stating it explicitly or giving it its own line, not by adding text or breaking the type's order. Steps and the fallback when no fresh model is available: `references/READ-FAST.md`, "The summary test".
 4. **Reader check:** read the draft as each reader, cold. Can they say the point and their action? Where do they stop, and do they have what they need by then? Is each job question answered? Is their objection answered before the request? Is each unknown term explained, and does each doubted claim have a number, a source or a method? Fix each problem that has proof. When subagents are available, give each reader to a separate agent with only the draft and that reader's row.

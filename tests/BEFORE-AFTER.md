@@ -1,6 +1,6 @@
 # Before and after: four sample documents
 
-Same source content, three versions of each: A is the source with no skill, B is the old skill (main, 60d8092), C is the new skill (this branch, final). The status, proposal and design C versions are from the final run. The system design sample shows outlines and page 1 only, because each version is about 3,500 to 4,500 words.
+Same source content, three versions of each: A is the source with no skill, B is the old skill (main, 60d8092), C is the new skill (this branch, final). The status, proposal and design C versions are from the final run. The system design sample shows outlines and page 1 only, because each version is about 3,300 to 3,700 words.
 
 The new skill keeps the standard structure of each type and starts every outline from the type's template. The agent shows the outline, and the user confirms it before the draft. Only the status update leads with the status and the request.
 
@@ -8,12 +8,12 @@ AI summary test: a fresh model summarizes the document, and a judge checks 7 mus
 
 | Document | Words: source / before / final | Open summary: source / before / final | 3-bullet summary: source / before / final |
 |---|---|---|---|
-| Status update | 642 / 292 / 263 | 12 / 14 / 14 | 10 / 10 / 10 |
-| Proposal | 614 / 793 / 780 | 12 / 12 / 12 | 8 / 6 / 6 |
-| Design doc | 667 / 888 / 913 | 11 / 10 / 12 | 9 / 8 / 7 |
-| System design (large source) | 2,234 / 4,007 / 4,489 | 5 / 6 / 8 | 1 / 2 / 4 |
+| Status update | 636 / 263 / 245 | 12 / 14 / 14 | 10 / 10 / 10 |
+| Proposal | 608 / 685 / 690 | 12 / 12 / 12 | 8 / 6 / 6 |
+| Design doc | 660 / 793 / 824 | 11 / 10 / 12 | 9 / 8 / 7 |
+| System design (large source) | 2,173 / 3,328 / 3,725 | 5 / 6 / 8 | 1 / 2 / 4 |
 
-Word counts are `wc -w`, so they include tables.
+Word counts come from `doc_check.py` (body words), the counter the skill uses for its length limits.
 
 ---
 
@@ -580,7 +580,7 @@ Option B (this design) gives one shared hit rate across the 4 instances. It hand
 
 # System design from a large source (HLD template: core headings plus the ones the readers need)
 
-Source: `samples/sysdesign.md`, 2,234 words of workshop notes for a merchant onboarding platform. Readers: the bank's Architecture Review Board (approves), the security team, the delivery tech lead. The test ran in two turns: turn 1 asked for the document, the agent showed an outline and stopped; turn 2 answered "Yes, that is good. Write it."
+Source: `samples/sysdesign.md`, 2,173 words of workshop notes for a merchant onboarding platform. Readers: the bank's Architecture Review Board (approves), the security team, the delivery tech lead. The test ran in two turns: turn 1 asked for the document, the agent showed an outline and stopped; turn 2 answered "Yes, that is good. Write it."
 
 ## System design: outline the new skill showed (turn 1)
 
@@ -653,7 +653,7 @@ Is this good enough for you? Tell me what to add, drop or move. I will draft aft
 
 ## System design: section headings, before (5fb4294) and final
 
-Before: 13 top-level sections, 4,007 words. Final: 15 top-level sections and 1 appendix, 4,489 words.
+Before: 13 top-level sections, 3,328 words. Final: 15 top-level sections and 1 appendix, 3,725 words.
 
 Before:
 

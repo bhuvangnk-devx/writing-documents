@@ -16,10 +16,8 @@ Sources: arc42 (12 sections); ISO/IEC/IEEE 42010 (stakeholders, concerns, views,
    - 2.2 Business context and drivers: why the system is needed
    - 2.3 Goals and non-goals
    - 2.4 Stakeholders and their concerns: who reads this and what each needs from it
-   - 2.5 Quality goals: the top 3 to 5 qualities, each with a measure (for example "p95 response under 2 s")
-3. **Requirements summary**
-   - 3.1 Key functional requirements: the main capabilities, with IDs from the BRD or FRD
-   - 3.2 Non-functional requirements: performance, availability, scalability, security, compliance, with targets
+   - 2.5 Quality goals and non-functional requirements: the top 3 to 5 qualities first, each with a measure (for example "p95 response under 2 s"), then the other targets (performance, availability, scalability, security, compliance). This is the one place for these numbers; other sections point here.
+3. **Functional requirements summary**: the main capabilities, with IDs from the BRD or FRD.
 4. **Constraints, assumptions and dependencies** (core)
    - 4.1 Constraints: technical, organizational and regulatory (for example data residency, approved cloud, bank policies)
    - 4.2 Assumptions: each with an owner and what changes if it is false
@@ -41,7 +39,7 @@ Sources: arc42 (12 sections); ISO/IEC/IEEE 42010 (stakeholders, concerns, views,
     - 11.1 Security: identity and access, encryption in transit and at rest, secrets, threat model summary
     - 11.2 Privacy and compliance: personal data, regulatory rules and how the design meets them
     - 11.3 Observability: logs, metrics, traces, alerts
-    - 11.4 Reliability and disaster recovery: availability target, backup, RPO and RTO (recovery point and time objectives)
+    - 11.4 Reliability and disaster recovery: backup and disaster recovery approach, and how it meets the availability, RPO and RTO (recovery point and time objectives) targets in 2.5
     - 11.5 Performance and scalability: expected load, capacity, scaling approach
     - 11.6 Cost: one-off and running cost, and what drives it
 12. **Alternatives considered and decisions**: the main other options and why not; a list of architecture decisions (ADRs) with links.

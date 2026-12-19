@@ -96,6 +96,16 @@ def check_tables(lines):
                         if not t or False in vals:
                             continue
                         vals = [v for v in vals if v]
+                        # A timeline column (weeks 1-4, 5-8, 9-12): each range starts at or after the
+                        # previous end. Its total is the last end, the span, or first start to last end.
+                        timeline = len(vals) >= 2 and all(v[0] < v[1] for v in vals) and all(
+                            b[0] >= a[1] for a, b in zip(vals, vals[1:]))
+                        if timeline and t in ((vals[-1][1],) * 2, (vals[-1][1] - vals[0][0] + 1,) * 2,
+                                              (vals[0][0], vals[-1][1])):
+                            continue
+                        if timeline:
+                            issues.append(f"line {start + 1}: table total {row[col]} in column {col + 1}, the rows above run from {vals[0][0]:g} to {vals[-1][1]:g}")
+                            continue
                         lo, hi = sum(v[0] for v in vals), sum(v[1] for v in vals)
                         off = lambda a, b: abs(a - b) > 0.01 * max(1, abs(b))
                         single_in_range = t[0] == t[1] and lo - 0.01 * abs(lo) <= t[0] <= hi + 0.01 * abs(hi)

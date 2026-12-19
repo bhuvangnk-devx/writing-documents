@@ -4,12 +4,12 @@ Date: 19 December 2026. Writer, summarizer and judge: Claude Sonnet through `cla
 
 | Sample | Source words | Readers |
 |---|---|---|
-| `samples/status.md`: weekly status update to a bank client | 642 | Client sponsor (decides), client project team |
-| `samples/proposal.md`: SGD 148,000 automation proposal | 614 | Operations director (holds budget), CTO |
-| `samples/design.md`: caching design doc | 667 | Engineering manager (approves), tech lead, security team |
-| `samples/sysdesign.md`: workshop notes for a merchant onboarding platform, written up as the system design for an architecture review board | 2,234 | Architecture Review Board (approves), security team, delivery tech lead |
+| `samples/status.md`: weekly status update to a bank client | 636 | Client sponsor (decides), client project team |
+| `samples/proposal.md`: SGD 148,000 automation proposal | 608 | Operations director (holds budget), CTO |
+| `samples/design.md`: caching design doc | 660 | Engineering manager (approves), tech lead, security team |
+| `samples/sysdesign.md`: workshop notes for a merchant onboarding platform, written up as the system design for an architecture review board | 2,173 | Architecture Review Board (approves), security team, delivery tech lead |
 
-Each sample has a `.facts` file with 7 must-keep facts.
+Each sample has a `.facts` file with 7 must-keep facts. All word counts in this file come from `doc_check.py`, the counter the skill uses to check its length limits. It counts body words, without the table pipes and Markdown marks.
 
 Versions compared:
 
@@ -21,25 +21,25 @@ Each rewrite ran in two turns, like a real user. Turn 1 asked for the document. 
 
 ## Result 1: length and scan checks
 
-| Doc | Version | Words (`wc -w`) | Page 1 words | Paragraphs over 70 words | Vague words |
+| Doc | Version | Words | Page 1 words | Paragraphs over 70 words | Vague words |
 |---|---|---|---|---|---|
-| Status | Source | 642 | 131 | 4 | 12 |
-| Status | Before | 292 | 173 | 0 | 0 |
-| Status | Final | **263** | **105** | 0 | 0 |
-| Proposal | Source | 614 | 72 | 4 | 4 |
-| Proposal | Before | 793 | 203 | 0 | 0 |
-| Proposal | Final | 780 | **140** | 0 | 0 |
-| Design | Source | 667 | 82 | 5 | 1 |
-| Design | Before | 888 | 146 | 0 | 0 |
-| Design | Final | 913 | 160 | 0 | 0 |
-| System design | Source | 2,234 | 371 | 6 | 1 |
-| System design | Before | 4,007 | 443 | 0 | 0 |
-| System design | Final | 4,489 | **314** | 0 | 0 |
+| Status | Source | 636 | 131 | 4 | 12 |
+| Status | Before | 263 | 173 | 0 | 0 |
+| Status | Final | **245** | **105** | 0 | 0 |
+| Proposal | Source | 608 | 72 | 4 | 4 |
+| Proposal | Before | 685 | 203 | 0 | 0 |
+| Proposal | Final | 690 | **140** | 0 | 0 |
+| Design | Source | 660 | 82 | 5 | 1 |
+| Design | Before | 793 | 146 | 0 | 0 |
+| Design | Final | 824 | 160 | 0 | 0 |
+| System design | Source | 2,173 | 371 | 6 | 1 |
+| System design | Before | 3,328 | 443 | 0 | 0 |
+| System design | Final | 3,725 | **314** | 0 | 0 |
 
 - Page 1 got shorter for the status update, the proposal and the system design.
-- The status update is still over its 200-word limit (263).
+- The status update is still over its 200-word limit (245).
 - The proposal, the design doc and the system design are longer than their sources. The added words are standard sections and tables the sources did not have (scope, assumptions, risks, quality goals, external interfaces).
-- **The system design got longer, not shorter (4,007 to 4,489 words).** It is under the 5,000-word limit. The agent added 9 non-core headings because the source had facts for each. Two of them repeat facts: 2.5 "Quality goals" and 3.2 "Non-functional requirements" both list availability, RPO and RTO.
+- **The system design got longer, not shorter (3,328 to 3,725 words).** It is under the 5,000-word limit. The agent added 9 non-core headings because the source had facts for each. Two of them repeat facts: 2.5 "Quality goals" and 3.2 "Non-functional requirements" both list availability, RPO and RTO.
 
 ## Result 2: sections kept from the template (final version)
 
@@ -73,7 +73,7 @@ What this shows:
 
 ### Earlier runs
 
-- An earlier run (skill on main, 60d8092, one turn, no outline step) gave words source/before/after of status 636/327/251, proposal 608/688/586, design 660/996/926. The samples were reformatted since, so word counts differ by a few words.
+- An earlier run (skill on main, 60d8092, one turn, no outline step) gave words source/before/after of status 636/327/251, proposal 608/688/586, design 660/996/926.
 - An earlier version of this branch put the request in the first paragraph of every type. The owner rejected it, because it breaks the standard structure of design docs and proposals. Its 3-bullet scores were status 10, proposal 5, design 10.
 
 ## Result 4: Codex (codex-cli 0.177.4)
@@ -84,7 +84,7 @@ What this shows:
    - It read only the status report template in `templates/governance.md`.
    - It showed a 5-line outline, led with the request, and asked "Is this good enough for you?".
 3. Turn 2: "Yes, that is good. Write it."
-   - Codex wrote a 146-word email (source 642 words) and ran `doc_check.py` and `summary_test.py`.
+   - Codex wrote a 142-word email (source 636 words) and ran `doc_check.py` and `summary_test.py`.
    - The email is in `results/codex/status.md`. Its first line asks Pak Hendra to escalate the service account request by 23 December.
 
 Problem seen: the outline Codex showed used em dashes. The email itself has none.

@@ -6,7 +6,7 @@ A before and after test for write-document. It needs `claude` (Claude Code CLI) 
 
 | Path | Content |
 |---|---|
-| `samples/*.md` | Four verbose sample documents: status update, proposal, design doc, and system design notes (2,234 words) |
+| `samples/*.md` | Four verbose sample documents: status update, proposal, design doc, and system design notes (2,173 words) |
 | `samples/*.facts` | 7 must-keep facts for each sample, one per line |
 | `bin/rewrite.sh` | Rewrites one sample with a given copy of the skills, in two turns: turn 1 gets the outline, turn 2 confirms it |
 | `bin/survive.sh` | Asks a fresh model "What was this doc about?", then has a judge mark each fact KEPT, BLURRED or DROPPED |
