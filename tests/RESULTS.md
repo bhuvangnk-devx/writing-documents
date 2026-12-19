@@ -76,7 +76,26 @@ What this shows:
 - An earlier run (skill on main, 60d8092, one turn, no outline step) gave words source/before/after of status 636/327/251, proposal 608/688/586, design 660/996/926.
 - An earlier version of this branch put the request in the first paragraph of every type. The owner rejected it, because it breaks the standard structure of design docs and proposals. Its 3-bullet scores were status 10, proposal 5, design 10.
 
-## Result 4: Codex (codex-cli 0.177.4)
+## Result 4: rerun after the round 2 fixes
+
+One run each of the design doc and the system design, with the fixes for request placement, the word budget, "state each fact once" and "do not fill gaps". Files: `results/round2/`. Word counts from `doc_check.py`.
+
+| Check | Design doc | System design |
+|---|---|---|
+| Where the asks are | Section 7 of 7, "Open questions and decisions needed" (before: section 2) | One "Decision needed" line in the executive summary, as the HLD template asks; the full list is in section 15 of 16 |
+| Word budget in the outline | About 900 | About 3,500 |
+| Words in the draft | 808 (source 660) | 3,597 (source 2,173) |
+| Within budget | Yes | No: 97 words over (3%). The agent reported 3,500 and did not flag it |
+| Values marked "proposed" | 0 | 1 (before: 16) |
+| RPO and RTO stated in full | Not in this doc | 3 times: page 1 table, section 2.5, section 11.4 (before: 4) |
+| `doc_check.py` | No issues; 2 terms to define (p95, SHA) | No issues; 13 terms to define (KYC, OTP, BRD, FRD, SMS, POJK, MFA, PDP, UU, UAT, CI, CD, QR) |
+
+Problems left:
+
+- Both drafts are still longer than their sources. The design doc outline said "shorter than the source" but set a budget of 900 words for a 660-word source.
+- The system design agent said the source had "about 3,000 words". It had 2,173. The agent should take the source count from `doc_check.py`.
+
+## Result 5: Codex (codex-cli 0.177.4)
 
 1. Install: `npx skills add <this repo> --agent codex -y` in an empty project. It copied both skills, with `references/templates/` and `scripts/`, to `.agents/skills/`.
 2. Turn 1: "Rewrite status.md as a client status update email for Pak Hendra, the client sponsor at Northwind Bank. He is busy and decides." The prompt did not name the skill.
