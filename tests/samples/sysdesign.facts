@@ -1,0 +1,7 @@
+Decision asked: the Architecture Review Board approves the target architecture (Option B, microservices with Camunda on OpenShift) on 15 January 2027, so build starts 1 February
+Merchant onboarding takes 9 business days today; target under 2 business days
+Peak load 4,000 applications a day and 120 concurrent users
+Production running cost about USD 18,400 a month, under the USD 20,000 cap
+Dependency: core banking (Rina Wijaya) must expose the customer-create and account-open API on Kong by 28 February 2027; it is on the critical path
+Risk: the VeriData eKYC contract ends June 2027, no renewal started and no clear owner; if it lapses every application goes to manual review
+Open: the DR site, Batam or Surabaya, is not decided; data must stay in Indonesia (OJK)

@@ -30,7 +30,7 @@ Pick one. Each takes about a minute.
 
 Restart Claude Code. Type `/` and check that `write-document` and `review-document` are in the list.
 
-**Other agents (Cursor, Codex, Gemini CLI and more)** with the `skills` command from [skills.sh](https://skills.sh):
+**Other agents (Codex, Cursor, Gemini CLI and more)** with the `skills` command from [skills.sh](https://skills.sh). We tested Codex: it found and used write-document without being told (see `tests/RESULTS.md`). Cursor is not tested yet.
 
 ```bash
 npx skills add bhuvangnk-devx/writing-documents

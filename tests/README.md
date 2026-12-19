@@ -6,20 +6,20 @@ A before and after test for write-document. It needs `claude` (Claude Code CLI) 
 
 | Path | Content |
 |---|---|
-| `samples/*.md` | Three verbose sample documents: status update, proposal, design doc |
+| `samples/*.md` | Four verbose sample documents: status update, proposal, design doc, and system design notes (2,234 words) |
 | `samples/*.facts` | 7 must-keep facts for each sample, one per line |
-| `bin/rewrite.sh` | Rewrites one sample with a given copy of the skills |
+| `bin/rewrite.sh` | Rewrites one sample with a given copy of the skills, in two turns: turn 1 gets the outline, turn 2 confirms it |
 | `bin/survive.sh` | Asks a fresh model "What was this doc about?", then has a judge mark each fact KEPT, BLURRED or DROPPED |
-| `bin/score.sh` | Runs `survive.sh` on all 3 samples, open and 3-bullet questions, 2 runs each |
-| `results/` | The last run: before and after documents, and judge scores |
+| `bin/score.sh` | Runs `survive.sh` on all 4 samples (set `DOCS` to pick some), open and 3-bullet questions, 2 runs each |
+| `results/` | The last run: `old/` (5fb4294) and `new/` (final) documents with both turns, `codex/`, and judge scores |
 | `RESULTS.md` | What the last run showed |
-| `BEFORE-AFTER.md` | One status update in three versions, side by side |
+| `BEFORE-AFTER.md` | Each sample as source, old skill and new skill |
 
 ## Run
 
 1. Make a work folder: `export WD_EVAL=/tmp/wd-eval`, then copy `samples/*` to `$WD_EVAL/inputs/` and `bin/` to `$WD_EVAL/bin/`.
 2. Put a copy of the skills to test in a folder, for example `git archive main skills | tar -x -C $WD_EVAL/before`.
-3. Rewrite each sample: `$WD_EVAL/bin/rewrite.sh $WD_EVAL/before before status` (also `proposal` and `design`).
+3. Rewrite each sample: `$WD_EVAL/bin/rewrite.sh $WD_EVAL/before before status` (also `proposal`, `design` and `sysdesign`).
 4. Score: `$WD_EVAL/bin/score.sh before`.
 5. Repeat steps 2 to 4 with the branch you want to compare, then compare the SCORE lines.
 
