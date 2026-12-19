@@ -14,9 +14,8 @@ Reports:
   - table "Total" rows whose number does not match the rows above
   - "N items:" style counts that do not match the list that follows
   - acronyms and metric names used without a definition in the document
-  - AI-writing patterns (references/AI-PATTERNS.md): banned words and filler
-    phrases, "not just" / "not only" contrasts, all-caps headings, and
-    zero-padded heading numbers ("01", "02")
+  - AI-writing patterns inside sentences (references/AI-PATTERNS.md): banned
+    words, filler phrases, and "not just" / "not only" contrasts
 The script finds candidates. A person or the model decides what to fix.
 """
 import argparse
@@ -289,16 +288,6 @@ def check_scan(text, lines):
     for n, l in enumerate(lines):
         for m in list(AI_WORDS.finditer(l)) + list(AI_CONTRAST.finditer(l)):
             ai.setdefault(m.group(0).lower(), []).append(n + 1)
-    for n, l in enumerate(lines):
-        m = re.match(r"^#{1,6}\s+(.*)", l)
-        if not m:
-            continue
-        h = m.group(1).strip()
-        letters = re.sub(r"[^A-Za-z]", "", h)
-        if len(letters) >= 4 and letters.isupper() and len(h.split()) >= 2:
-            ai.setdefault("all-caps heading", []).append(n + 1)
-        if re.match(r"0\d\b", h):
-            ai.setdefault("zero-padded heading number", []).append(n + 1)
     out["ai"] = [f"{w} (line {', '.join(map(str, ns[:5]))})" for w, ns in ai.items()]
     return out
 
