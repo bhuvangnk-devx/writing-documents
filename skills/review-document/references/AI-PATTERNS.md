@@ -17,7 +17,7 @@ When a pattern conflicts with SKILL.md, the template or the user's instructions,
 
 - One idea per sentence, about 20 words at most. Keep a join that gives a reason or result ("so", "because", "if ... then"); split facts that do not depend on each other.
 - Full sentences with a subject and a verb: "we" for us, "you" or the client's name for them. A bold label before a full sentence is fine; reword only a fragment after it ("**Risk:** vendor delay" becomes "**Risk:** the vendor can be 2 weeks late").
-- Active voice, simple tenses, verbs not nouns: "The team signs the contract", not "signing is done by the team".
+- Active voice, simple tenses, verbs not nouns ("we sign", not "signing"). Give each percentage its base: "40% of tickets", not "40%".
 - Common words ("uses", not "is powered by"); instructions as commands ("Approve by 3 March").
 - No hedges ("where possible", "subject to"). State a condition once: "If X, then Y."
 - State a risk's size where you first mention it (how long, how much, what moves), not in a later section.

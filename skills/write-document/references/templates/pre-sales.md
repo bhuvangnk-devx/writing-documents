@@ -6,9 +6,9 @@ Read only the template for your type. Cover the content of the (core) headings i
 
 Sources: Shipley proposal guidance; common RFP response templates. When there is an RFP, its order and numbering win over this list.
 
-Note: the opening is 3 to 5 sentences, under a plain heading or none ("Executive summary" is optional): the need, who proposes what, the price and running cost, the timeline, and the proof result with its main caveat right beside it. It is part of the type, not the optional summary block. If a label or rule here makes the prose stiff, write it plainly instead. Sections 2 and 3 follow the story order (READ-FAST.md). When scope, timeline and pricing share the same phases, combine them into one phase-and-price table instead of listing the phases three times. Put the sign-off ask and client dependencies together in Next steps instead of duplicating them. Do not repeat the price, dates or caveat in headings or in other sections.
+Note: the opening is 3 to 5 sentences. Put the opening directly under the title with no heading, unless the user's template has one. It covers the need, who proposes what, the price and running cost, the timeline, and the proof result with its main caveat right beside it. It is part of the type, not the optional summary block. If a label or rule here makes the prose stiff, write it plainly instead. Sections 2 and 3 follow the story order (READ-FAST.md). When scope, timeline and pricing share the same phases, combine them into one phase-and-price table instead of listing the phases three times. Put the sign-off ask and client dependencies together in Next steps instead of duplicating them. Do not repeat the price, dates or caveat in headings or in other sections.
 
-1. **Opening summary** (core): the client's problem, what we propose, the price and timeline, the proof with its main limit, and the decision date.
+1. **Opening, with no heading** (core): the client's problem, what we propose, the price and timeline, the proof with its main limit, and the decision date.
 2. **Your situation** (core): their situation and problem, with their numbers, in their words.
 3. **Proposed solution** (core): what we build or do, and how it solves the problem.
    - 3.1 Approach and method
