@@ -1,36 +1,30 @@
-**Who it is for:** the ARB approves the target architecture, Pak Yusuf's security team checks the controls, and the delivery tech lead builds from it. The ARB must approve on 15 January 2027 so build can start on 1 February.
+The document is for the Architecture Review Board (ARB). After reading, the ARB approves the target architecture by 15 January 2027, so build starts on 1 February. Pak Yusuf's security team reviews the security section. The tech lead builds from the detail.
 
-**Outline: Merchant Onboarding Platform, system design (HLD)** (for the ARB, which decides; security, which checks it against bank rules; and the delivery tech lead, who builds from it; layered depth; source: 2,173 words; budget: 1,700 words, tightest that holds the source facts)
+**Outline: Merchant Onboarding Platform system design (HLD)** (layered depth, for the ARB which approves, Pak Yusuf's security team which checks it against bank rules, and the tech lead who builds it; source: 2,173 words; budget: about 2,400 words in total, page 1 under 400, because the source is dense notes and the HLD ceiling is 5,000)
 
-1. **Executive summary: new modular platform cuts onboarding from 9 to under 2 business days, USD 18,400 a month**: what it is, the chosen option, headline cost and timeline, and the decision needed from the ARB.
+1. **Executive summary: approve Option B (new microservices on OpenShift) by 15 January 2027**: what the system does, the 9-day to under-2-day target, cost of USD 18,400 a month against the USD 20,000 cap, and the decisions needed. Two caveats sit beside the dates: the VeriData contract ends June 2027 with no owner for the renewal, and the core banking API date (28 February 2027) is on the critical path.
 2. **Introduction and goals**
-   - 2.1 **Scope and business drivers**: 9-day average today, target under 2 days, about 30% of merchants lost, 1,100 to 4,000 applications a day. Out of scope: credit limits, core banking changes, QRIS switching, migrating 260,000 merchants.
-   - 2.2 **Quality goals (one table)**: availability, p95 latency, throughput, RPO, RTO, retention and audit. Stated once here.
-3. **Functional capabilities**: the 10 capabilities, in one short list.
+   - 2.1 **Scope and business drivers**: the paper process, 9 business days today, about 30% of merchants lost, and the volumes (1,100 a day now, 4,000 at peak). Phase 1 scope and the out-of-scope list.
+   - 2.2 **Quality goals (one table)**: availability, p95 latency, throughput, RPO, RTO, retention and audit. The numbers appear only here.
+3. **Functional requirements summary**: the ten capabilities, in one list.
 4. **Constraints, assumptions and dependencies**
-   - 4.1 **Constraints**: private OpenShift in Jakarta, OJK data residency, Kong and ESB only, Entra ID with MFA, HSM keys, TLS 1.2 or higher, pen test, Java and Kotlin stack, no Node.js, USD 20,000 cost cap.
-   - 4.2 **Assumptions**: the 5 stated assumptions.
-   - 4.3 **Dependencies (table)**: core banking API (Rina Wijaya, 28 February 2027, on the critical path), VeriData, MMS 7.2 upgrade, IAM, network.
-5. **Solution strategy and alternatives**: Option B (new microservices with Camunda) and why Option A (USD 410,000, 9-month lead time) and Option C (no Indonesian hosting) lost. Camunda over Temporal, with the reason.
-6. **Architecture overview (technical detail)**
-   - 6.1 **Building blocks (table)**: channels, orchestrator, domain services, Kafka events, data stores.
-   - 6.2 **Key flows**: the happy path (under 15 minutes of system time) and the core banking night window with retry rules.
-   - 6.3 **Diagram**: one container diagram, only if the source supports it.
-7. **Security and compliance (for the security team)**: PDP Law data, HSM encryption, document access through one service, offline tablet storage and 72-hour wipe, OTP flow, and STRIDE threat model status with its open items.
-8. **Infrastructure, reliability and cost**: production and DR, the Batam or Surabaya choice and how it affects RPO, cost table (total checked against the USD 20,000 cap), VeriData fees excluded, non-production USD 6,200.
-9. **Risks**: VeriData contract ends June 2027 with no clear owner, core banking date, thin Camunda skills, offline attack surface, Kafka quota before Lebaran, stakeholder doubt. Owners only where the source gives them.
-10. **Timeline**: ARB gate, build from 1 February, SIT, UAT, pen test, pilot from August 2027, March steering demo.
-11. **Decisions needed and open questions**: DR site (infrastructure team and ARB), VeriData renewal owner, web form hosting, iOS in phase 1, retention of OCR fields. Each says who decides. Dates only where the source gives one.
+   - 4.1 **Constraints**: private OpenShift in Jakarta, OJK data residency including backups, Kong and ESB only, Entra ID with MFA, HSM and TLS 1.2, pen test, stack, USD 20,000 cap.
+   - 4.2 **Assumptions**: five items, including Android 12 tablets and the 50 requests a second VeriData limit.
+   - 4.3 **Dependencies**: a table of what we need, who owns it and the date (core banking, VeriData, MMS 7.2, IAM, network).
+5. **Solution strategy and alternatives considered**: Options A, B and C with the reason each lost or won (USD 410,000 and 9 months; OJK residency). Camunda against Temporal, and why.
+6. **Architecture overview**
+   - 6.1 **Building blocks**: channels, orchestrator, domain services, Kafka events, data stores. This is for the tech lead.
+   - 6.2 **Key flows**: the happy path (under 15 minutes of system time), the core banking night window with retry at 05:00, and the 3-retry failure path.
+7. **Security and compliance (for Pak Yusuf's team)**: data classification under the PDP Law, encryption with HSM keys, document access rules, RM tablet storage (wipe after sync or 72 hours), identity, and the STRIDE draft status with its two open items (offline storage and the merchant OTP flow).
+8. **Infrastructure, reliability and cost**: production and DR set-up, the Batam or Surabaya choice and its effect on RPO, and a cost table with exclusions and the non-production USD 6,200.
+9. **Risks**: six risks with owners where the source gives them. These are not scored.
+10. **Implementation and timeline**: ARB gate, build increments, pen test in May, SIT, UAT, pilot from August 2027, and the March steering committee demo.
+11. **Open questions and decisions needed**: the ARB decides the DR site. The owner of the VeriData renewal is open. Also open: CDN or bank web servers for the web form, iOS in phase 1, and whether OCR fields keep for 10 years.
 
-Is this good enough for you? Tell me what to add, drop or move. I will not draft until you confirm.
+Appendix: none. There is no glossary, because inline definitions are enough.
 
-**What I assumed about reader mindset:**
-- The ARB wants cost, risk and the decision up front, and says no if the data residency or the cost cap is unproven.
-- The security team wants the controls and the open threat-model items easy to find.
-- The tech lead needs exact values, so I keep the components, retry rules and dependency dates exact.
+I left out the naming note ("MOP" and "Merchant Go"). I also left out the GenAI OCR idea, which is parked. I will mention the Camunda pattern reuse in section 5 only if it fits there. The source gives no risk scores, so section 9 has no likelihood or impact columns.
 
-**Left out on purpose:**
-- The 2023 failure story beyond one line.
-- The "MOP" and "Merchant Go" naming.
-- The GenAI parked item.
-- The Misc notes, except the Camunda reuse of the loan origination patterns.
+I assumed the ARB wants proof that the options were compared fairly, and that Pak Yusuf's team wants the unresolved security items stated plainly. I also assumed the tech lead reads sections 4 to 8 closely.
+
+Is this good enough for you? Tell me what to add, drop or move.

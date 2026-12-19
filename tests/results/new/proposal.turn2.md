@@ -1,23 +1,21 @@
-I wrote the proposal to `/tmp/wd-eval-final/out/final/proposal.md`.
+I wrote the proposal to `/tmp/wd-eval-r3/out/final/proposal.md`. I did not run the fresh-model summary test or the cold reader subagents (step 10.4), so the proposal has no result from them.
 
-- **Who it is for:** Mei Lin decides. Lumen's CTO checks the technical approach in the "How it works (technical detail)" section. The depth is layered. Mei Lin must sign by 20 January for a start in the first week of February.
-- **Mindset I assumed:** Mei Lin wants cost, risk and the date. The CTO will look for the limit of the proof. I put the proof caveat once, beside the proof result.
-- **Word counts:** The final `doc_check.py` run shows 450 words in total and 78 on page 1, against a 450-word budget. The source has 608 words.
-- **Summary test:** I did not run it with a fresh model. I checked by hand that all 14 facts from `summary_test.py extract` are in the document.
-- **Reader check:** I did not run separate subagent reader checks.
-- **Questions I answered myself:**
-  - I wrote "TMS (transport management system)" and a short gloss for "demurrage" (port storage charges). The source gives neither expansion, so please confirm them.
-  - I put the phases, scope and prices in one table.
-  - I added a "who, what, by when" table under Next steps.
-  - I wrote "To agree" for the date of the named operations lead, because the source gives no date.
-- **Left out:** "About devx", "Why devx" and the generic introduction. They hold claims without proof. The source has no team, security or risk facts, so I added no sections for them.
-- **Values you must add:** the date for the operations lead.
+- **Reader and depth:** Mei Lin decides whether Lumen signs by 20 January. The CTO checks the approach in section 3.2, which is labelled as technical detail. Depth is layered.
+- **Mindset I assumed:** Mei Lin cares about cost and risk. She will doubt the 60% claim, so I put the caveat next to it. The CTO goes straight to the weak point, so the proof-of-concept limit is stated twice.
+- **Word count:** 541 words in total, 142 on page 1. The source has 608 words and the type ceiling is 1,200. The confirmed budget was 480, so I am 61 words over. The two tables (phases and price, and Lumen's needs) cost words but replace prose, and I kept every source number.
+- **Left out, as in the outline:** "About devx", "Why devx", team, security, risks and alternatives. The source has no facts for them.
+- **Choices I made without asking:**
+  - I wrote "Lumen" as the owner of the signature and the sandbox. The source does not name a person.
+  - I put "To agree with devx" for the date of the named operations lead. The source gives no date.
+  - I defined demurrage, TMS, API, OCR, LLM and straight-through rate where each first appears.
 - **Check before you send:**
-  - The 60% effort cut is only an estimate. The document says it depends on the live rate of documents that pass without review.
-  - The proof was on historical documents only.
-  - Offer a 2-to-3-line summary on top if you want one. I did not add it.
+  - Mei Lin's SGD 38,000 figure is quoted from a conversation. Confirm she accepts it in writing.
+  - The October proof of concept used Lumen's documents. Confirm Lumen approves quoting its results.
+  - The source gives no year for 20 January or February. Add the year if needed.
 
 **Cover message:**
 ```
-Hi Mei Lin, the proposal for AI document processing is attached. Price is SGD 148,000 over 12 weeks. We need your signature by 20 January to start in the first week of February. Page 1 is for you. The "How it works" section is for your CTO.
+Hi Mei Lin, attached is our proposal for AI document processing: SGD 148,000 over 12 weeks. To start in the first week of February, we need a signed agreement by 20 January. Section 3.2 has the technical detail for your CTO.
 ```
+
+I can add a 2-3 line summary on top. I can also write a shorter one-page version for Mei Lin alone.

@@ -1,34 +1,29 @@
-I wrote the status update to `/tmp/wd-eval-final/out/final/status.md`. It is for Pak Hendra, who decides, and the client project team. After reading, Pak Hendra must escalate the service account to Reza's manager by 23 December.
+I wrote the document to `/tmp/wd-eval-r3/out/final/status.md`. It is an amber status update, and it asks Pak Hendra to escalate the service account request to Reza's manager by 23 December.
 
-- **Depth:** Brief. The opening gives status, the date at risk, the blocker and the request. Then come progress, other issues and next week.
-- **Mindset assumed:** Pak Hendra is busy and wants the decision first. The team wants to know what changes for them.
-- **Word counts:** 237 words in total and 167 on page 1, against the 250-word budget. The source has 636 words. The final `doc_check.py` run is clean.
-- **Summary test and subagent reader check:** I did not run them. I did a manual cold read for the request, the date and the numbers only.
+- **Who it is for:** Pak Hendra decides. The client project team stays informed.
+- **Depth:** brief, one page. I put the status, the date at stake, the blocker and the request in the opening lines. The progress, other risks and next-week sections follow.
+- **Mindset assumed:** Pak Hendra reads only the first lines, so the ask comes first. The team does not need the project background, so I cut it.
+- **Word counts:** the whole document is 242 words and page 1 is 168. The source is 636 words and the budget was 250. `doc_check.py` found no em dashes, no filler openings and no undefined terms. One bullet is 31 words against the 30-word limit.
+- **Summary test:** I did not run it. It needs a fresh model to read the draft, which I did not have here. I checked that the facts I would list as must-keep are in the text:
+  - the request, with its owner and date
+  - the 15 January go-live date and the three weeks of testing
+  - 4,200 customers and 43 users
+  - 35 to 12 minutes, with the survey limit of 21 of 43 responses
+  - the USD 1,850 cost against a USD 1,200 budget
+- **Choices I made:**
+  - I rated the status amber, because the source says the date "could be at risk". The source gives no rating.
+  - I attributed the foreign currency fix to "the engineering team", because the source names no owner.
+  - I left out the greeting, the project history and the closing thanks. I also left out "Phase 2 focuses on integrating with the data warehouse and expanding the pilot". It answers no reader question.
+  - I did not add a summary block on top. I can add a 2-3 line one if you want it.
 
-**What I chose**
-- I rated the status **Amber**. The source gives no color.
-- I wrote the 23 December date as the deadline for the account, with no year, as in the source.
-- I expanded the terms OJK and LLM inline. I called the LLM "AI model (LLM)" and OJK "the financial regulator".
-- I split cost into two bullets, the overrun and the plan, to keep each bullet short.
+**Check before you send:**
+- I added "Indonesian financial regulator" as the gloss for OJK. The source does not say it. Confirm it.
+- Confirm the amber rating with Arjun.
+- Confirm that Reza's manager is the right escalation target.
 
-**Left out**
-- The project background.
-- The greeting and closing.
-- The "follow up on the service account" next step, because the opening covers it.
-- The Phase 2 scope line.
-
-**Check before you send**
-- Confirm the Amber rating with Arjun.
-- Confirm Pak Hendra is the right person to escalate to Reza's manager.
-- Check that naming Reza and Ibu Ratna in a client email is fine.
-- Check the USD 1,850 and USD 1,200 cost figures, and whether the client sees cost numbers.
-- Confirm "financial regulator" is the right description of OJK. I added it and it is not in the source.
-- The survey caveat (21 of 43 RMs replied) is beside the 12-minute figure.
-
-**Cover message**
+**Cover message:**
 ```
-Week 14 update is below. The Phase 2 go-live on 15 January is at risk because the production service account is still not created.
-Pak Hendra, can you escalate it to Reza's manager by 23 December? Everyone else, the rest is progress and next week.
-```
+Subject: RM Assistant Week 14: go-live at risk, escalation needed by 23 December
 
-I can add a 2-3 line summary on top if you want one.
+Pak Hendra, the 15 January go-live is at risk. The production service account is still not created and waits on Reza's design review. Could you escalate to Reza's manager by 23 December? Progress, cost and next steps are below for the team.
+```

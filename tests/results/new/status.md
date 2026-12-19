@@ -1,24 +1,23 @@
-# Week 14 status: Northwind Bank RM Assistant
+# RM Assistant, Week 14 update: amber
 
-**To:** Pak Hendra and the project team | **From:** Arjun
+**Subject:** RM Assistant Week 14: go-live at risk, escalation needed by 23 December
 
-**Status: Amber. The Phase 2 go-live on 15 January is at risk.** The service account for the production data warehouse is not created. It waits on a design review by Reza (infrastructure team). The team needs about three weeks of testing on production data before go-live.
+**Status: amber.** The Phase 2 go-live on 15 January is at risk. The production data warehouse service account is not created. It waits on a design review by Reza (infrastructure team). The team needs about three weeks of testing on production data. The account must exist by 23 December.
 
-**Request: Pak Hendra, please escalate the service account to Reza's manager by 23 December.** If the account is not ready by then, the 15 January date is at risk.
+**Request:** Pak Hendra, please escalate the service account request to Reza's manager by 23 December.
 
 ## Progress this week
 
-- Portfolio holdings are connected for all 4,200 pilot customers.
-- 18 relationship managers (RMs) from Jakarta Selatan joined. The pilot now has 43 users.
-- Average meeting preparation time fell from 35 to 12 minutes. Only 21 of 43 RMs answered the survey.
-- Compliance fears product recommendations could count as financial advice under OJK (the financial regulator) guidelines. We will add a disclaimer.
-- Ibu Ratna's team will review recommendations before RMs see them in production.
+- **Data:** the portfolio holdings connection is complete. We pull holdings for all 4,200 pilot customers.
+- **Pilot:** we added 18 relationship managers (RMs) from Jakarta Selatan. The pilot now has 43 users.
+- **Time saved:** reported meeting preparation time fell from 35 to 12 minutes. Only 21 of 43 RMs answered the survey.
+- **Compliance:** OJK (Indonesian financial regulator) guidelines may treat product recommendations as financial advice. We agreed to add a disclaimer. Ibu Ratna's team will review recommendations before RMs see them in production.
 
-## Other issues
+## Other risks and issues
 
-- **Foreign currency transactions:** the transactions feed shows some of them wrongly. The team is fixing this.
-- **AI model (LLM) cost:** November cost was about USD 1,850 against a USD 1,200 budget, because briefings are longer.
-- **Cost plan:** we will use caching and shorter prompts. We expect to be within budget by January.
+- **Foreign currency transactions:** the transactions feed mostly works. Some foreign currency transactions display wrongly. The engineering team is investigating.
+- **Cost of the AI model (LLM):** November cost about USD 1,850 against a USD 1,200 budget, because briefings are longer.
+  We will test caching and shorter prompts. We expect to be within budget by January.
 
 ## Next week
 

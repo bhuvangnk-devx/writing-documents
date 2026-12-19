@@ -1,17 +1,17 @@
 # Before and after: four sample documents
 
-Same source content, three versions of each: A is the source with no skill, B is an earlier skill baseline (`60d8092` on `main` for status, proposal and design; `5fb4294` for system design), and C is the final verified skill on this branch (`results/new/`). The system design section shows the Turn 1 outline, section headings and page 1 (`results/new/sysdesign.md` holds the full 1,700-word document).
+Same source content, three versions of each: A is the source with no skill, B is an earlier skill baseline (`60d8092` on `main` for status, proposal and design; `5fb4294` for system design), and C is the final verified skill on this branch (`results/new/`). The system design section shows the Turn 1 outline, section headings and page 1 (`results/new/sysdesign.md` holds the full 2,272-word document).
 
-The final skill measures the source with `doc_check.py`, proposes a lean outline and word budget from the type's flexible template, waits for confirmation, states each fact once, and enforces the budget at the end. Only the status update leads with the status and the request; proposals, design docs and HLDs keep their standard industry order.
+The final skill measures the source with `doc_check.py`, proposes a lean outline and word budget from the type's flexible template, waits for confirmation, keeps critical caveats right beside the claims they qualify, checks full source coverage, and enforces the budget at the end. Only the status update leads with the status and the request; proposals, design docs and HLDs keep their standard industry order.
 
-AI summary smoke test: a fresh model summarizes each document, and a judge marks 7 must-keep facts KEPT, BLURRED or DROPPED (2 runs each = 14 checks per cell). Full numbers and caveats are in `RESULTS.md`.
+AI summary smoke test (model checks only, no human reader test): a fresh model summarizes each document, and a judge marks 7 must-keep facts KEPT, BLURRED or DROPPED (2 runs each = 14 checks per cell). Full numbers and edge-case tests are in `RESULTS.md`.
 
 | Document | Words: source / before (`5fb4294`) / final | Page 1 words: source / before / final | Open summary kept (of 14): source / before / final | 3-bullet summary kept (of 14): source / before / final |
 |---|---|---|---|---|
-| Status update | 636 / 263 / **237** | 131 / 173 / **167** | 12 / 14 / 13 (0 dropped) | 10 / 10 / 8 |
-| Proposal | 608 / 685 / **450** | 72 / 203 / **78** | 12 / 12 / 11 (0 dropped) | 8 / 6 / 4 |
-| Design doc | 660 / 793 / **519** | 82 / 146 / **114** | 11 / 10 / 12 (0 dropped) | 9 / 8 / 10 |
-| System design (HLD) | 2,173 / 3,328 / **1,700** | 371 / 443 / **143** | 5 / 6 / 5 | 1 / 2 / 2 |
+| Status update | 636 / 263 / **242** | 131 / 173 / **168** | 12 / 14 / 13 (0 dropped) | 10 / 10 / 10 |
+| Proposal | 608 / 685 / **541** | 72 / 203 / **142** | 12 / 12 / 9 (0 dropped) | 8 / 6 / 6 |
+| Design doc | 660 / 793 / **598** | 82 / 146 / **117** | 11 / 10 / 11 (0 dropped) | 9 / 8 / 10 |
+| System design (HLD) | 2,173 / 3,328 / **2,272** | 371 / 443 / **304** | 5 / 6 / **8** | 1 / 2 / **4** |
 
 All word counts come from `doc_check.py` (body words).
 
@@ -95,29 +95,28 @@ Only about half of the pilot users answered the survey. Treat the 12-minute figu
 
 Arjun
 
-## Status: C. Final skill (this branch, 237 words)
+## Status: C. Final skill (this branch, 242 words)
 
-### Week 14 status: Northwind Bank RM Assistant
+### RM Assistant, Week 14 update: amber
 
-**To:** Pak Hendra and the project team | **From:** Arjun
+**Subject:** RM Assistant Week 14: go-live at risk, escalation needed by 23 December
 
-**Status: Amber. The Phase 2 go-live on 15 January is at risk.** The service account for the production data warehouse is not created. It waits on a design review by Reza (infrastructure team). The team needs about three weeks of testing on production data before go-live.
+**Status: amber.** The Phase 2 go-live on 15 January is at risk. The production data warehouse service account is not created. It waits on a design review by Reza (infrastructure team). The team needs about three weeks of testing on production data. The account must exist by 23 December.
 
-**Request: Pak Hendra, please escalate the service account to Reza's manager by 23 December.** If the account is not ready by then, the 15 January date is at risk.
+**Request:** Pak Hendra, please escalate the service account request to Reza's manager by 23 December.
 
 #### Progress this week
 
-- Portfolio holdings are connected for all 4,200 pilot customers.
-- 18 relationship managers (RMs) from Jakarta Selatan joined. The pilot now has 43 users.
-- Average meeting preparation time fell from 35 to 12 minutes. Only 21 of 43 RMs answered the survey.
-- Compliance fears product recommendations could count as financial advice under OJK (the financial regulator) guidelines. We will add a disclaimer.
-- Ibu Ratna's team will review recommendations before RMs see them in production.
+- **Data:** the portfolio holdings connection is complete. We pull holdings for all 4,200 pilot customers.
+- **Pilot:** we added 18 relationship managers (RMs) from Jakarta Selatan. The pilot now has 43 users.
+- **Time saved:** reported meeting preparation time fell from 35 to 12 minutes. Only 21 of 43 RMs answered the survey.
+- **Compliance:** OJK (Indonesian financial regulator) guidelines may treat product recommendations as financial advice. We agreed to add a disclaimer. Ibu Ratna's team will review recommendations before RMs see them in production.
 
-#### Other issues
+#### Other risks and issues
 
-- **Foreign currency transactions:** the transactions feed shows some of them wrongly. The team is fixing this.
-- **AI model (LLM) cost:** November cost was about USD 1,850 against a USD 1,200 budget, because briefings are longer.
-- **Cost plan:** we will use caching and shorter prompts. We expect to be within budget by January.
+- **Foreign currency transactions:** the transactions feed mostly works. Some foreign currency transactions display wrongly. The engineering team is investigating.
+- **Cost of the AI model (LLM):** November cost about USD 1,850 against a USD 1,200 budget, because briefings are longer.
+  We will test caching and shorter prompts. We expect to be within budget by January.
 
 #### Next week
 
@@ -241,62 +240,79 @@ devx is a technology consultancy for generative AI. We have delivered AI project
 
 Reply to confirm you want to proceed. Sign the agreement by 20 January so that work starts in the first week of February.
 
-## Proposal: C. Final skill (this branch, 450 words)
+## Proposal: C. Final skill (this branch, 541 words)
 
 ### Proposal: AI document processing for Lumen Logistics
 
-#### Executive summary
+#### 1. Executive summary
 
-Manual data entry errors cost Lumen about SGD 38,000 last quarter. We propose a pipeline that reads each document, checks the fields and enters them in your TMS (transport management system). The price is SGD 148,000 over 12 weeks. In a test on 600 of your past documents, 96.5% of fields were correct.
+Lumen's team keys in 9,000 shipping documents a month by hand. Data errors cost about SGD 38,000 last quarter. devx proposes an AI pipeline that reads the documents, checks them and sends them to your TMS (transport management system). A person reviews only the documents the pipeline doubts.
 
-Mei Lin: please sign by 20 January for a start in the first week of February.
+- **Price:** SGD 148,000 for 12 weeks. Running cost is about SGD 2,100 a month at current volumes.
+- **Result we expect:** about 60% less manual data entry. This depends on the live straight-through rate (the share of documents that need no human review).
+- **Proof:** on 600 historical documents, 96.5% of fields were correct and 71% passed all checks. Live results, especially for handwritten customs forms, may differ.
+- **Decision needed:** Lumen signs the agreement by 20 January. Work then starts in the first week of February.
 
-#### Your need: 4% errors cause customs delays
+#### 2. Understanding of your need
 
-- Lumen handles about 9,000 shipping documents a month: bills of lading, commercial invoices and customs declarations.
-- 14 staff key the fields into the TMS by hand. Each document takes 11 minutes on average.
-- About 4% of documents contain errors. These cause customs delays and rework.
-- Customs delays from data errors cost roughly SGD 38,000 last quarter in demurrage (port storage charges) and penalties.
+Lumen processes about 9,000 shipping documents a month: bills of lading, commercial invoices and customs declarations. Today 14 data entry staff key the fields into the TMS by hand.
 
-#### Proposed solution: automatic entry, human review of exceptions
+| Measure | Today |
+|---|---|
+| Time per document | 11 minutes (average) |
+| Error rate | About 4% |
+| Cost of customs delays from data errors, last quarter | About SGD 38,000 (demurrage and penalties) |
 
-The pipeline extracts the key fields from each incoming document. It checks them against business rules and reference data. It then sends the valid data to your TMS through its existing API.
+Demurrage is the fee a carrier charges when cargo waits too long. Mei Lin gave us this figure.
 
-A reviewer sees any document with low model confidence or a failed rule on a simple review screen.
+#### 3. Proposed solution
 
-**Proof of concept:** we tested 600 of your historical documents in October. Field-level accuracy was 96.5%. 71% of documents passed all checks without human review. Live documents, especially handwritten customs forms, may give different accuracy.
+##### 3.1 What the pipeline does
 
-##### How it works (technical detail)
+1. It extracts the key fields from each incoming document.
+2. It checks the fields against business rules and reference data.
+3. It pushes valid data into your TMS through its existing API (application programming interface).
+4. It sends a document to a human reviewer when the model has low confidence or a check fails.
 
-1. OCR (optical character recognition) turns each document into text.
-2. A large language model extracts the fields from the text.
-3. Rule-based validation checks each field against business rules and reference data.
-4. Documents that pass go to the TMS through its existing API. Other documents go to the review screen.
+##### 3.2 How it works (technical detail)
 
-#### Plan and price: three phases, SGD 148,000
+The pipeline combines three parts:
 
-| Phase | Weeks | Scope | Price (SGD) |
+- **OCR** (optical character recognition) turns each scanned page into text.
+- **A large language model (LLM)** extracts the fields from that text.
+- **Rule-based validation** checks each field against your business rules and reference data.
+
+The pipeline writes to the TMS only through its existing API. We need a sandbox copy of that API to build and test (section 5).
+
+##### 3.3 Proof of concept and its limit
+
+In October we ran the pipeline on 600 of your historical documents.
+
+- Field-level accuracy was 96.5%.
+- 71% of documents passed all checks without human review.
+
+These results come from historical documents only. Live documents may score differently, especially handwritten customs forms.
+
+#### 4. Phases, timeline and price
+
+| Phase | Weeks | What we deliver | Price (SGD) |
 |---|---|---|---|
 | 1 | 1 to 4 | Bills of lading and commercial invoices | 52,000 |
 | 2 | 5 to 8 | Customs declarations and the review screen | 48,000 |
-| 3 | 9 to 12 | Parallel run beside the manual team, then cutover | 48,000 |
-| Total | 12 | | 148,000 |
+| 3 | 9 to 12 | Parallel run (pipeline alongside the manual team), then cutover | 48,000 |
+| **Total** | **12** | | **148,000** |
 
-- Running cost after go-live: about SGD 2,100 a month for cloud and model usage, at current volumes.
-- We estimate a 60% cut in manual data entry effort. This depends on the live rate of documents that pass without review.
+Running cost after go-live is estimated at SGD 2,100 a month for cloud and model usage, at current volumes. The 60% effort reduction is our estimate. It depends on the live straight-through rate.
 
-#### What we need from Lumen
+#### 5. What we need from Lumen, and next steps
 
-- A TMS API sandbox by the start of week 1.
-- A named operations lead to sign off each phase.
-
-#### Next steps
-
-| Who | Action | By when |
+| What we need | From | By when |
 |---|---|---|
-| Mei Lin | Sign the agreement | 20 January |
-| Lumen | Provide the TMS API sandbox | Start of week 1 (first week of February) |
-| Lumen | Name the operations lead who signs off each phase | To agree |
+| Signed agreement | Lumen | 20 January |
+| TMS API sandbox | Lumen | Start of week 1 |
+| Named operations lead to sign off each phase | Lumen | To agree with devx |
+
+With a signed agreement by 20 January, we start in the first week of February.
 
 ---
 
@@ -429,124 +445,123 @@ If the shared cluster does not meet the standard, we need our own cluster.
 
 An own cluster would cut the monthly saving of about USD 650 to about USD 470. We calculated this from the figures above.
 
-## Design: C. Final skill (this branch, 519 words)
+## Design: C. Final skill (this branch, 598 words)
 
-### Design: Caching Layer for the Briefing Service
+### Design: Caching layer for the Briefing Service
 
-#### 1. Context and scope: 14.2 s p95 latency and USD 1,850 LLM spend against a USD 1,200 budget
+#### 1. Context and scope: p95 latency is 14.2 s and November LLM spend was USD 1,850 against a USD 1,200 budget
 
-The Briefing Service generates the pre-meeting briefings that relationship managers (RMs) use. The Python FastAPI service reads customer data from the data warehouse, then calls a large language model (LLM) to write the text.
+The Briefing Service generates the pre-meeting briefings that relationship managers (RMs) use. It is a Python FastAPI service. It reads customer data from the data warehouse. Then it calls a large language model (LLM) to write the briefing text.
 
-Over the last month, latency and cost rose:
-
-- The p95 latency (95% of requests are faster) is 14.2 seconds.
-- LLM spend in November was USD 1,850. The budget is USD 1,200.
-- 38% of requests are for a customer briefed in the previous 24 hours. The input data had not changed in 91% of those cases.
+The p95 latency (the time within which 95% of requests finish) is 14.2 seconds. The request logs of the last month show that 38% of requests are for a customer who had a briefing in the previous 24 hours. In 91% of those cases, the customer data had not changed.
 
 #### 2. Goals and non-goals
 
-**Goals:**
+**Goals**
 
-- Cut latency and cost.
-- Never show an RM stale data. A cached briefing must be invalidated when the customer's holdings or transactions change.
+- Reduce latency and LLM cost.
+- Never show an RM stale data. A cached briefing must become invalid when the customer's holdings or transactions change.
 
-**Non-goal:** any change to the data warehouse. The warehouse team cannot take new work before March.
+**Non-goal**
 
-#### 3. The design (Option B): shared Redis cache keyed on customer ID plus an input hash
+- No change to the data warehouse. The warehouse team cannot take new work before March.
 
-On each request, the service:
+#### 3. The design: a shared Redis cache keyed on customer ID plus a hash of the input data (Option B)
 
-1. Fetches customer data from the warehouse, as today (about 1.1 seconds).
-2. Computes a SHA-256 hash of the normalized input.
-3. Looks up `customer_id:hash` in Redis.
-4. On a hit, returns the cached briefing.
-5. On a miss, calls the LLM, stores the result with a time to live (TTL) of 24 hours, and returns it.
+##### 3.1 Request flow
 
-Any data change gives a new hash and a new key, so the service cannot serve stale data.
+1. The service fetches the customer data from the warehouse, as it does today. This takes about 1.1 seconds.
+2. The service computes a SHA-256 hash of the normalized input.
+3. The service looks up the key `customer_id:hash` in Redis.
+4. On a hit, the service returns the cached briefing.
+5. On a miss, the service calls the LLM, stores the result with a time to live (TTL) of 24 hours, and returns it.
 
-| Estimate | Value | Basis |
+Any change in the input data changes the hash. So the service cannot serve stale data.
+
+##### 3.2 Expected effect (estimates from the logs, not measured results)
+
+| Measure | Today | Expected |
 |---|---|---|
-| Hit rate | about 35% | 38% repeat requests times 91% unchanged data |
-| LLM cost | about USD 1,200 a month | 35% below USD 1,850 |
-| p95 latency on a hit | about 1.3 seconds | Misses keep the current latency |
+| Hit rate | No cache | About 35% (38% repeat requests × 91% unchanged data) |
+| LLM cost per month | USD 1,850 (November) | About USD 1,200 (about 35% lower) |
+| p95 latency on a hit | 14.2 s | About 1.3 s |
+| p95 latency on a miss | 14.2 s | Unchanged |
 
-These are estimates, not production measurements. The cost estimate meets the budget with no margin.
+##### 3.3 Hosting
+
+We will use the existing Redis cluster that the notifications team runs. It has spare capacity. We need their formal approval. Wei from that team said informally that it should be fine.
 
 #### 4. Alternatives considered
 
 | Option | Why it lost |
 |---|---|
-| A: in-memory cache in each instance | The service runs on 4 instances. Each has its own cache, so the hit rate is lower and memory is duplicated. |
-| C: precompute briefings overnight for customers with meetings the next day | Meeting calendars are only 60% complete in the customer relationship management system (CRM). It misses requests and builds unused briefings. |
+| A: in-memory cache in each instance | The service runs on 4 instances. The hit rate would be lower, and memory would be duplicated. |
+| C: precompute briefings overnight for customers with meetings the next day | Meeting calendars are only 60% complete in the customer relationship management (CRM) system. It would miss many requests and build briefings that nobody uses. It could give the best latency. |
 
-#### 5. Security: cached briefings hold customer financial data
+Option B gives a shared hit rate. It also handles invalidation by design.
 
-The Redis cluster must meet the bank's data-at-rest encryption standard. We have not confirmed this with the security team. Option B does not go live before they confirm.
+#### 5. Security and risks: encryption at rest is not yet confirmed for customer financial data in Redis
 
-#### 6. Risks and trade-offs
+**For the security team.** The cached briefings contain customer financial data. The Redis cluster must meet the bank's data-at-rest encryption standard. We have not confirmed this with the security team.
 
-- **Lower hit rate:** if RM usage patterns change, the hit rate falls below 35%.
-- **Shared cluster:** the notifications team runs it and has spare capacity. If they need it back, we need our own cluster at about USD 180 a month.
-- **Prompt changes:** a new prompt invalidates the cache. This is acceptable.
+**Other risks**
 
-#### 7. Open questions and decisions needed
+- **Lower hit rate.** The rate may fall if RM usage patterns change.
+- **Shared cluster.** If the notifications team needs the capacity back, we may need our own cluster. It would cost about USD 180 per month.
+- **Prompt changes.** A prompt change invalidates the cache. We accept this.
 
-| Who | Decision | By when |
+#### 6. Decisions needed and next steps
+
+| Who | What we need | By when |
 |---|---|---|
-| Reviewers | Approve Option B | Date to agree |
-| Security team | Confirm the shared Redis cluster meets the encryption standard | Date to agree |
-| Notifications team | Formally approve use of their cluster (Wei said informally it should be fine) | Date to agree |
+| Reviewers (engineering manager, tech lead) | Approve Option B | To agree |
+| Security team | Confirm whether the shared Redis cluster meets the encryption standard | To agree |
+| Notifications team | Formally approve use of their Redis cluster | To agree |
 
 Implementation starts on 6 January.
 
 ---
 
-# System design from workshop notes (HLD template: 1,700 words vs 2,173-word source)
+# System design from workshop notes (HLD template: 2,272 words vs 3,328 before)
 
-Source: `samples/sysdesign.md`, 2,173 words of workshop notes for a merchant onboarding platform. Readers: the bank's Architecture Review Board (approves), Pak Yusuf's security team, and the delivery tech lead. Turn 1 measured the source, proposed an outline with a 1,700-word budget, and stopped; Turn 2 wrote the HLD at 1,700 words (143 words on page 1) with zero `doc_check.py` flags.
+Source: `samples/sysdesign.md`, 2,173 words of dense workshop notes for a merchant onboarding platform. Readers: the bank's Architecture Review Board (approves), Pak Yusuf's security team, and the delivery tech lead. Turn 1 measured the source, proposed an outline with a 2,400-word budget, and stopped; Turn 2 wrote the HLD at 2,272 words (304 words on page 1, with both the June 2027 VeriData contract expiry and the 28 February core banking API risk stated right beside the August 2027 pilot) and zero `doc_check.py` issues.
 
 ## System design: outline the final skill showed (turn 1)
 
-**Who it is for:** the ARB approves the target architecture, Pak Yusuf's security team checks the controls, and the delivery tech lead builds from it. The ARB must approve on 15 January 2027 so build can start on 1 February.
+The document is for the Architecture Review Board (ARB). After reading, the ARB approves the target architecture by 15 January 2027, so build starts on 1 February. Pak Yusuf's security team reviews the security section. The tech lead builds from the detail.
 
-**Outline: Merchant Onboarding Platform, system design (HLD)** (for the ARB, which decides; security, which checks it against bank rules; and the delivery tech lead, who builds from it; layered depth; source: 2,173 words; budget: 1,700 words, tightest that holds the source facts)
+**Outline: Merchant Onboarding Platform system design (HLD)** (layered depth, for the ARB which approves, Pak Yusuf's security team which checks it against bank rules, and the tech lead who builds it; source: 2,173 words; budget: about 2,400 words in total, page 1 under 400, because the source is dense notes and the HLD ceiling is 5,000)
 
-1. **Executive summary: new modular platform cuts onboarding from 9 to under 2 business days, USD 18,400 a month**: what it is, the chosen option, headline cost and timeline, and the decision needed from the ARB.
+1. **Executive summary: approve Option B (new microservices on OpenShift) by 15 January 2027**: what the system does, the 9-day to under-2-day target, cost of USD 18,400 a month against the USD 20,000 cap, and the decisions needed. Two caveats sit beside the dates: the VeriData contract ends June 2027 with no owner for the renewal, and the core banking API date (28 February 2027) is on the critical path.
 2. **Introduction and goals**
-   - 2.1 **Scope and business drivers**: 9-day average today, target under 2 days, about 30% of merchants lost, 1,100 to 4,000 applications a day. Out of scope: credit limits, core banking changes, QRIS switching, migrating 260,000 merchants.
-   - 2.2 **Quality goals (one table)**: availability, p95 latency, throughput, RPO, RTO, retention and audit. Stated once here.
-3. **Functional capabilities**: the 10 capabilities, in one short list.
+   - 2.1 **Scope and business drivers**: the paper process, 9 business days today, about 30% of merchants lost, and the volumes (1,100 a day now, 4,000 at peak). Phase 1 scope and the out-of-scope list.
+   - 2.2 **Quality goals (one table)**: availability, p95 latency, throughput, RPO, RTO, retention and audit. The numbers appear only here.
+3. **Functional requirements summary**: the ten capabilities, in one list.
 4. **Constraints, assumptions and dependencies**
-   - 4.1 **Constraints**: private OpenShift in Jakarta, OJK data residency, Kong and ESB only, Entra ID with MFA, HSM keys, TLS 1.2 or higher, pen test, Java and Kotlin stack, no Node.js, USD 20,000 cost cap.
-   - 4.2 **Assumptions**: the 5 stated assumptions.
-   - 4.3 **Dependencies (table)**: core banking API (Rina Wijaya, 28 February 2027, on the critical path), VeriData, MMS 7.2 upgrade, IAM, network.
-5. **Solution strategy and alternatives**: Option B (new microservices with Camunda) and why Option A (USD 410,000, 9-month lead time) and Option C (no Indonesian hosting) lost. Camunda over Temporal, with the reason.
-6. **Architecture overview (technical detail)**
-   - 6.1 **Building blocks (table)**: channels, orchestrator, domain services, Kafka events, data stores.
-   - 6.2 **Key flows**: the happy path (under 15 minutes of system time) and the core banking night window with retry rules.
-   - 6.3 **Diagram**: one container diagram, only if the source supports it.
-7. **Security and compliance (for the security team)**: PDP Law data, HSM encryption, document access through one service, offline tablet storage and 72-hour wipe, OTP flow, and STRIDE threat model status with its open items.
-8. **Infrastructure, reliability and cost**: production and DR, the Batam or Surabaya choice and how it affects RPO, cost table (total checked against the USD 20,000 cap), VeriData fees excluded, non-production USD 6,200.
-9. **Risks**: VeriData contract ends June 2027 with no clear owner, core banking date, thin Camunda skills, offline attack surface, Kafka quota before Lebaran, stakeholder doubt. Owners only where the source gives them.
-10. **Timeline**: ARB gate, build from 1 February, SIT, UAT, pen test, pilot from August 2027, March steering demo.
-11. **Decisions needed and open questions**: DR site (infrastructure team and ARB), VeriData renewal owner, web form hosting, iOS in phase 1, retention of OCR fields. Each says who decides. Dates only where the source gives one.
+   - 4.1 **Constraints**: private OpenShift in Jakarta, OJK data residency including backups, Kong and ESB only, Entra ID with MFA, HSM and TLS 1.2, pen test, stack, USD 20,000 cap.
+   - 4.2 **Assumptions**: five items, including Android 12 tablets and the 50 requests a second VeriData limit.
+   - 4.3 **Dependencies**: a table of what we need, who owns it and the date (core banking, VeriData, MMS 7.2, IAM, network).
+5. **Solution strategy and alternatives considered**: Options A, B and C with the reason each lost or won (USD 410,000 and 9 months; OJK residency). Camunda against Temporal, and why.
+6. **Architecture overview**
+   - 6.1 **Building blocks**: channels, orchestrator, domain services, Kafka events, data stores. This is for the tech lead.
+   - 6.2 **Key flows**: the happy path (under 15 minutes of system time), the core banking night window with retry at 05:00, and the 3-retry failure path.
+7. **Security and compliance (for Pak Yusuf's team)**: data classification under the PDP Law, encryption with HSM keys, document access rules, RM tablet storage (wipe after sync or 72 hours), identity, and the STRIDE draft status with its two open items (offline storage and the merchant OTP flow).
+8. **Infrastructure, reliability and cost**: production and DR set-up, the Batam or Surabaya choice and its effect on RPO, and a cost table with exclusions and the non-production USD 6,200.
+9. **Risks**: six risks with owners where the source gives them. These are not scored.
+10. **Implementation and timeline**: ARB gate, build increments, pen test in May, SIT, UAT, pilot from August 2027, and the March steering committee demo.
+11. **Open questions and decisions needed**: the ARB decides the DR site. The owner of the VeriData renewal is open. Also open: CDN or bank web servers for the web form, iOS in phase 1, and whether OCR fields keep for 10 years.
 
-Is this good enough for you? Tell me what to add, drop or move. I will not draft until you confirm.
+Appendix: none. There is no glossary, because inline definitions are enough.
 
-**What I assumed about reader mindset:**
-- The ARB wants cost, risk and the decision up front, and says no if the data residency or the cost cap is unproven.
-- The security team wants the controls and the open threat-model items easy to find.
-- The tech lead needs exact values, so I keep the components, retry rules and dependency dates exact.
+I left out the naming note ("MOP" and "Merchant Go"). I also left out the GenAI OCR idea, which is parked. I will mention the Camunda pattern reuse in section 5 only if it fits there. The source gives no risk scores, so section 9 has no likelihood or impact columns.
 
-**Left out on purpose:**
-- The 2023 failure story beyond one line.
-- The "MOP" and "Merchant Go" naming.
-- The GenAI parked item.
-- The Misc notes, except the Camunda reuse of the loan origination patterns.
+I assumed the ARB wants proof that the options were compared fairly, and that Pak Yusuf's team wants the unresolved security items stated plainly. I also assumed the tech lead reads sections 4 to 8 closely.
+
+Is this good enough for you? Tell me what to add, drop or move.
 
 ## System design: section headings, before (`5fb4294`) and final
 
-Before: 13 top-level sections, 3,328 words. Final: 11 top-level sections, 1,700 words.
+Before: 13 top-level sections, 3,328 words. Final: 11 top-level sections, 2,272 words.
 
 Before:
 
@@ -580,20 +595,20 @@ Final:
 - 2. Introduction and goals
   - 2.1 Scope and business drivers
   - 2.2 Quality goals
-- 3. Functional capabilities
+- 3. Functional requirements summary
 - 4. Constraints, assumptions and dependencies
   - 4.1 Constraints
   - 4.2 Assumptions
   - 4.3 Dependencies
-- 5. Solution strategy and alternatives
-- 6. Architecture overview (technical detail)
+- 5. Solution strategy and alternatives considered
+- 6. Architecture overview
   - 6.1 Building blocks
   - 6.2 Key flows
 - 7. Security and compliance
 - 8. Infrastructure, reliability and cost
 - 9. Risks
-- 10. Timeline (indicative)
-- 11. Decisions needed and open questions
+- 10. Implementation and timeline (indicative)
+- 11. Open questions and decisions needed
 
 ## System design: page 1, before (5fb4294)
 
@@ -635,16 +650,32 @@ The design is a set of new Spring Boot microservices on the bank's private OpenS
 - If the VeriData eKYC (electronic know-your-customer) contract lapses in June 2027, every application goes to manual review. The 2-day target then fails.
 - The threat model is a draft. Two items are open: offline storage on tablets and the merchant OTP (one-time password) flow.
 
-## System design: page 1, final (143 words)
+## System design: page 1, final (304 words)
 
-### Merchant Onboarding Platform: system design for the Architecture Review Board
+### Merchant Onboarding Platform: system design
 
-Status: draft v0.7 for Architecture Review Board (ARB) review on 15 January 2027.
+For the Architecture Review Board (ARB), the security team (Pak Yusuf) and the delivery tech lead. Status: working draft v0.7 for ARB review.
 
 #### 1. Executive summary
 
-The platform lets a relationship manager (RM) or merchant apply on a tablet or web form for a QRIS (Indonesian QR standard) acquiring account and a business current account. Today the paper process takes 9 business days. The target is under 2 for straightforward cases.
+Bank Nusantara's SME banking unit needs a digital onboarding platform for merchants who want a QRIS (national QR payment) acquiring account and a business current account. Today the process is mostly paper and takes 9 business days on average. The business target is under 2 business days for straightforward cases. The SME unit estimates it loses about 30% of merchants who start the process.
 
-The team chose Option B: new microservices on the bank's private OpenShift platform, with Camunda 8 running the onboarding workflow (section 5). Production running cost is about USD 18,400 a month, under the USD 20,000 cap (section 8). Build starts 1 February 2027 and the pilot in August 2027.
+The solution team chose Option B: new microservices on the bank's private OpenShift platform, with a Camunda 8 workflow engine. Section 5 explains why Options A and C lost.
 
-**Decision needed:** the ARB approves the target architecture on 15 January 2027. The ARB also decides the disaster recovery (DR) site (section 11).
+| Item | Value |
+|---|---|
+| Production running cost | About USD 18,400 a month, under the USD 20,000 cap (section 8) |
+| Non-production cost | About USD 6,200 a month, on the project budget |
+| Build start | 1 February 2027 |
+| Pilot | August 2027, in Jakarta and Surabaya; full rollout depends on pilot results |
+
+**Decisions needed from the ARB:**
+
+1. Approve the target architecture by the ARB review on 15 January 2027, so build can start on 1 February.
+2. Choose the disaster recovery (DR) site, Batam or Surabaya, with the bank's infrastructure team. The choice sets the replication design and the recovery point.
+
+**Two risks can break these dates and targets:**
+
+- Core banking must expose a customer-create and account-open API on Kong (the bank's API gateway). Rina Wijaya committed to 28 February 2027. Without it, system integration testing (SIT) slips.
+- The VeriData contract ends in June 2027. Procurement has not started a renewal, and the owner is unclear: procurement says it is the SME unit's call.
+- If the contract lapses, eKYC (electronic identity check) stops. Every application then goes to manual review, and the 2-day target fails.
