@@ -1,0 +1,7 @@
+Decision asked: approve Option B, a shared Redis cache
+p95 latency 14.2 seconds today, about 1.3 seconds on a cache hit
+LLM spend USD 1,850 against USD 1,200 budget, expected to fall about 35%
+Estimated hit rate about 35%
+Open: security team must confirm the shared Redis meets the data-at-rest encryption standard
+Open: notifications team must formally approve use of their Redis cluster
+Implementation starts 6 January

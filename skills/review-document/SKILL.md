@@ -1,6 +1,6 @@
 ---
 name: review-document
-description: Review a document as the people who will read it, and predict what each reader does with it. Use when the user asks to "review", "check", "give feedback on", "proofread for clarity" or "is this ready to send" for any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, guide, email, deck — in any format, or asks "will they understand this" or "will the client read this", and does not ask for a rewrite. Builds a model of each reader (their job with the document, what they do not know, and any concern the user states about them), reads the document as each reader cold, and reports only findings with proof, ranked by what the reader does. Does not rewrite unless asked; to write or rewrite, use write-document.
+description: Review a document as the people who will read it, and predict what each reader does with it. Use when the user asks to "review", "check", "give feedback on", "proofread for clarity" or "is this ready to send" for any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, guide, email, deck — in any format, or asks "will they understand this", "will the client read this", "is this too long" or "what will an AI summary of this say", and does not ask for a rewrite. Builds a model of each reader (their job with the document, what they do not know, and any concern the user states about them), reads the document as each reader cold, and reports only findings with proof, ranked by what the reader does. Does not rewrite unless asked; to write or rewrite, use write-document.
 ---
 
 # Review a document as its readers
@@ -66,9 +66,19 @@ In each pass, act as the reader and record:
 | **Trust.** | Each claim this reader will not believe as written: no number, no source, no method, or a claim larger than its evidence. |
 | **Next action.** | What this reader does after reading: acts, asks a question (which one), forwards it, ignores it, or gives it to an AI for a summary. |
 
+### The AI summary pass
+
+Many readers do not read the document. They paste it into an AI and ask "what was this doc about?". Test that reader too.
+
+1. Write the must-keep list: at most 10 facts the decider must not lose (the request with owner and date, the key numbers, the main limit). `python3 scripts/summary_test.py extract <file>` lists candidates.
+2. Give the document to a fresh model that has seen nothing else (a subagent, `claude -p`, or a new chat) with the prompt from `python3 scripts/summary_test.py prompt <file>`.
+3. Run `python3 scripts/summary_test.py compare <facts.txt> <summary.txt>`, then read each BLURRED or DROPPED fact yourself.
+
+Each lost fact is a finding. The proof is the summary text. The usual cause is in the document: the fact is late, inside a long paragraph, vague ("soon", "higher than estimated"), split from its condition, or written as a hope and not a request. When no fresh model is available, skip this pass and say so in the report.
+
 ## 3. Truth pass
 
-First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It gives page-1 and total word counts, table totals that do not add up, counts that do not match their list, and terms with no definition nearby. Treat its output as candidates: a flagged term is a finding only if a reader in the model does not know it.
+First run `python3 scripts/doc_check.py <file>` on a Markdown copy. It gives page-1 and total word counts, the opening, filler openings, paragraphs over 70 words, sentences over 30 words, label headings, vague words, table totals that do not add up, counts that do not match their list, and terms with no definition nearby. Treat its output as candidates: a flagged item is a finding only when it changes what a reader in the model does (for example, the request is not in the opening, so the busy decider never sees it).
 
 - With the sources: check each number, date, name and condition against them. A condition must keep the same number, comparison and object ("below 2%" must not become "acceptable"). A claim must not be larger than its evidence (a test result is not a production result).
 - Without the sources: check that counts match their lists and sums are correct (doc_check.py does the first check). List each important claim with no evidence in the document. Say that you could not check facts against sources.
@@ -89,7 +99,7 @@ Rank by the result for the reader:
 | Rank | Result for the reader |
 |---|---|
 | 1. Blocks | The reader cannot do their job: cannot decide, builds the wrong thing, refuses, or holds the decision until the author answers a question. A wrong fact, or two statements that contradict each other on a fact, is always rank 1. |
-| 2. Loses | The reader stops reading, or gives the document to an AI. |
+| 2. Loses | The reader stops reading, or gives the document to an AI. The AI summary drops or blurs a must-keep fact. A wall of text before the point. |
 | 3. Slows | The reader gets there, with extra work or a question that does not hold the decision. |
 
 ## 5. Report
@@ -102,6 +112,7 @@ Give the user this, and nothing more:
 4. **Keep:** at most three things that work for a reader and must stay in a rewrite.
 5. **Assumed:** what you assumed about the readers and about unclear words in the request.
 6. **Facts:** what you checked (counts, sums, sources) and what you could not check.
+7. **AI summary:** how many must-keep facts survived the summary test, and which were lost. Or one line that you could not run it.
 
 Then say in one line that this is a prediction from a model of the readers. The real test is one real reader: ask them to say the point back after page 1.
 

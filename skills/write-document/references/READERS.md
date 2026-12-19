@@ -30,3 +30,13 @@ This table is a start, not a fact about a person. Use the evidence in the reques
 | Tech lead | Whether the team can build it and operate it | Interfaces, edge cases or test results are vague. | Reads the technical section line by line. |
 | Engineer | Exact facts they can use or check | The text is general, or a number has no method. | Reads closely. Searches it again later. |
 | Engineer who builds from a business document | Building the right thing the first time | A business term is not explained, or a rule has no example. | Reads all of it. Returns to single rules many times. |
+
+## What to change for each mindset
+
+| Mindset | What you change |
+|---|---|
+| Doubts or is against | Evidence and the limit before the request. State their objection and answer it with a fact. No sales words. Use the story order in READ-FAST.md. |
+| Agrees already | Keep it short. Give them what they need to defend it to others. |
+| Fears blame | Show what was tested, who approved what, and what is not covered. |
+| Skims or reads on a phone | Page 1 works alone. Each heading states its point. |
+| Busy and senior | The request and the date in the first paragraph. |

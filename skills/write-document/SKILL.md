@@ -1,6 +1,6 @@
 ---
 name: write-document
-description: Write or rewrite a document so that each reader can use it without help and without giving it to an AI for a summary. Use BEFORE drafting or rewriting any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, guide, explainer — in any format (.docx, Google Doc, PDF, Markdown, HTML, slides). Use when the user asks to "write", "draft", "rewrite", "shorten", "simplify" or "make a doc/report/proposal", or asks to fix a document that is too long, too vague or that people do not read. Maps every reader (their job, what they do not know, and their mindset), lets the user choose the depth, writes the short version first, gives each reader the detail for their job, keeps every fact true to the sources, and writes the cover message. To review a document without rewriting it, use review-document.
+description: Write or rewrite a document so that each reader gets the point in 30 seconds, can use it without help, and does not need an AI to summarize it. Use BEFORE drafting or rewriting any document a person will read — proposal, report, case study, estimate, SOW, PRD, URD/BRD, design doc, status update, client update email, guide, explainer — in any format (.docx, Google Doc, PDF, Markdown, HTML, slides). Use when the user asks to "write", "draft", "rewrite", "shorten", "simplify", "add a TL;DR", "make it skimmable" or "make a doc/report/proposal", or says a document is too long, too vague, or that the client will not read it. Leads with the decision or request, maps every reader, keeps the key numbers, owners, dates and requests explicit so an AI summary cannot drop them, keeps every fact true to the sources, and tests the draft with a summary test. To review a document without rewriting it, use review-document.
 ---
 
 # Writing documents people read
@@ -20,10 +20,11 @@ When no rule fits a case, decide from these.
 4. **The writer cannot read their own document as the reader.** Test it as each reader, cold.
 5. **A problem needs proof:** the reader, the exact text or missing answer, and what that reader does as a result. Style opinions are not problems.
 6. **Truth wins over brevity and persuasion.** Fit the order and emphasis to the reader. Never fit the facts.
+7. **Assume the reader skims it or pastes it into an AI.** The point, the request and the must-keep facts must be early, explicit and short, so that both a 30-second reader and an AI summary keep them.
 
 In your reply, say first in one line who the document is for and what they must do after they read it.
 
-References: `references/READERS.md` (seven common readers with a usual mindset), `references/TYPES.md` (defaults for each document type), `references/PERSONAL-STYLE.md` (only when the user asks for "my style" or a profile exists). To review without rewriting, use review-document.
+References: `references/READ-FAST.md` (the opening, the optional summary block, scannable layout, summary survival, story order), `references/TYPES.md` (defaults and length limits for each document type), `references/READERS.md` (seven common readers with a usual mindset), `references/PERSONAL-STYLE.md` (optional; only when the user asks for "my style" or `~/.claude/writing-style/PROFILE.md` exists). To review without rewriting, use review-document.
 
 ## 1. Map the readers
 
@@ -49,18 +50,10 @@ Read the request, the conversation and the sources first. For each reader group,
 | Technical side (a manager reads a technical document) | Technical terms in plain words, or left out. What the design means for cost, time and risk. No code or tool names on page 1. |
 | Both (new or forwarded reader) | Both rows. Start with what the thing is and who uses it. |
 
-| Mindset | What you change |
-|---|---|
-| Doubts or is against | Evidence and the limit before the request. State their objection and answer it with a fact. No sales words. |
-| Agrees already | Keep it short. Give them what they need to defend it to others. |
-| Fears blame | Show what was tested, who approved what, and what is not covered. |
-| Skims or reads on a phone | Page 1 works alone. Each heading states its point. |
-| Busy and senior | The request and the date in the first paragraph. |
-
 Rules:
 
 - Name every reader group, including forwarded readers. Mark the one who decides.
-- Take mindset from evidence. A role is not a mindset; READERS.md is only a start. Tell the user in one line what you assumed.
+- Take mindset from evidence. A role is not a mindset; READERS.md is only a start, and it says what to change for each mindset. Tell the user in one line what you assumed.
 - Mindset never changes a fact. Do not flatter, and do not hide a limit.
 - An engineer who builds from a business document has the largest job and the largest gap. Give that reader the most care.
 - Ignore a source that answers no reader's question, and say so.
@@ -86,13 +79,17 @@ Depths for your notes: **Brief** (about one page), **Layered** (page 1 for all, 
 
 After the draft, offer the other depth in one line. When the user picks a short document for a mixed audience, say once which reader will find it thin. Then do what they chose.
 
-## 3. Write the short version first
+## 3. Lead with the point
 
-At most 120 words: the point, the key number or fact, the condition or limit the reader must know, and the action and date (only when there is one). `references/TYPES.md` defines these for each type.
+1. **Must-keep list (your notes).** At most 10 lines: the request (who, what, by when), the key numbers, the owners, the dates, and the limit that can change the decision. Every line must appear explicitly on page 1. `python3 scripts/summary_test.py extract <source>` lists candidates.
+2. **The first paragraph states the point:** the request for a decision document, the main result for a record, the coverage and what is open for a reference, the status for an update. No greeting, no context, no "this document describes" before it. Write it first, in at most 120 words.
+3. **A separate summary block on top (TL;DR) is optional.** Add it only when the user asks for one. Otherwise offer it in one line in your reply.
 
-**Page 1** holds the short version, the one table or list that proves it, the main limit and the request. About 300 to 500 words. A reader who stops there has the point and the proof. Nothing before the short version except a short header (To, From, Date) when the type uses one.
+`references/READ-FAST.md` gives the opening for each kind, a before and after example, the rules for the optional summary block, and the story order (context, problem, turn, ask) for a document that must persuade.
 
-For a small decision, the short version can be the whole document.
+**Page 1** holds the opening, the one table or list that proves it, the main limit and the request. Its length limit for each type is in `references/TYPES.md`. A reader who stops there has the point and the proof. Nothing before the opening except a title and a short header (To, From, Date) when the type uses one.
+
+For a small decision or a status update, the opening can be the whole document.
 
 ## 4. Give each reader their detail
 
@@ -111,9 +108,10 @@ For a small decision, the short version can be the whole document.
 - Short sentences, one idea each, active voice, common words.
 - **Be specific.** "We cut the search index from $1,096 to $68 a month", not "we improved cost". Make a sentence a reader cannot check or use specific, or delete it.
 - One term for one thing. Define each term, including metric names (F1, p95), where it first appears if any reader may not know it.
-- Headings state the point in a report, proposal or case study. Plain labels in a reference document.
-- Three or more numbers to compare go in a table. A diagram only when text is hard to follow.
-- No filler openings, no section previews, no closing summary.
+- Headings state the point in a report, proposal, design doc, status update or case study ("Service account blocks go-live", not "Challenges and risks"). Plain labels in a reference document.
+- Paragraphs of at most 4 sentences. One fact per bullet. Three or more numbers to compare go in a table. A diagram only when text is hard to follow.
+- **Write each must-keep fact so it survives alone:** the number with its unit, the owner by name, an exact date (not "soon"), the condition beside the claim, the result and not the activity. A request reads as a request ("We need X from Y by Z"), not as a hope. Rules and examples: `references/READ-FAST.md` part 3.
+- No filler openings, no section previews, no "about us" or "why us" section, no closing summary, no sales adjectives in place of evidence.
 
 ## 6. Truth rules (always apply)
 
@@ -132,7 +130,9 @@ Brevity never overrides a truth rule.
 
 ## 7. Cut pass
 
-Cut what no reader in the map needs: sections that answer no question, background every reader knows, a point stated twice, process stories, standard risk lists that change nothing, a hedge on every sentence, filler words. Do not cut one reader's detail because another reader does not need it. There is no word target. If the user gave a limit, meet it and say which reader questions it left out.
+Cut what no reader in the map needs: sections that answer no question, background every reader knows, a point stated twice, process stories, standard risk lists that change nothing, a hedge on every sentence, filler words. Do not cut one reader's detail because another reader does not need it.
+
+`references/TYPES.md` gives a length limit for page 1 and for the whole document of each type. A limit is a ceiling, not a target. A rewrite is shorter than its source unless a reader in the map lacked an answer; if your draft is longer, say which reader needed the added text. If the user gave a limit, meet it and say which reader questions it left out.
 
 ## 8. Put the honesty text in the right place
 
@@ -154,16 +154,18 @@ If the user asks for assumptions in the document, put them in one short table.
 
 ## 10. Final check and report
 
-1. Run `python3 scripts/doc_check.py <file>`. Fix any wrong sum or count. Define or remove each term it lists that a reader may not know.
-2. **Page 1 check:** from the title, first paragraph and headings only, can you say the point and the action in 30 seconds?
-3. **Reader check:** read the draft as each reader, cold. Can they say the point and their action? Where do they stop, and do they have what they need by then? Is each job question answered? Is their objection answered before the request? Is each unknown term explained, and does each doubted claim have a number, a source or a method? Fix each problem that has proof. When subagents are available, give each reader to a separate agent with only the draft and that reader's row.
+1. Run `python3 scripts/doc_check.py <file>`. Fix any wrong sum or count. Define or remove each term it lists that a reader may not know. Fix the opening if it does not state the point. Split each paragraph it flags, and turn each label heading it flags into a point, unless the document is a reference document.
+2. **Page 1 check:** from the title, the first paragraph and the headings only, can you say the point and the action in 30 seconds?
+3. **Summary test:** give the draft to a fresh model with the prompt from `python3 scripts/summary_test.py prompt <file>`, then run `summary_test.py compare` with your must-keep list. Fix each lost or blurred fact by moving it up or stating it explicitly, not by adding text. Steps and the fallback when no fresh model is available: `references/READ-FAST.md`, "The summary test".
+4. **Reader check:** read the draft as each reader, cold. Can they say the point and their action? Where do they stop, and do they have what they need by then? Is each job question answered? Is their objection answered before the request? Is each unknown term explained, and does each doubted claim have a number, a source or a method? Fix each problem that has proof. When subagents are available, give each reader to a separate agent with only the draft and that reader's row.
 
 Reply in a few short lines; skip a line with nothing to say:
 
-- Who it is for and the depth; offer the other depth.
+- Who it is for and the depth; offer the other depth. Offer a 2-3 line summary on top if the document has none.
 - What you assumed about a reader's mindset.
 - Reader questions the document does not answer, and why.
-- Word count and reading time for page 1 and the whole (from doc_check).
+- Word count and reading time for page 1 and the whole (from doc_check), against the source length when you rewrote one.
+- Summary test result: how many must-keep facts survived, and what you changed.
 - Assumptions, cuts, source conflicts, values the user must add.
 - "Check before you send".
 - The cover message.

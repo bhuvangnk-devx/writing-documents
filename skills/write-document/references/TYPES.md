@@ -1,6 +1,25 @@
 # Document types: defaults
 
-Use this file as a menu. The parts listed for a type are the usual ones. Include a part only when a reader in the reader map needs it (SKILL.md steps 1 and 4). The length comes from the readers' questions and the depth the user chose (step 2), not from the type.
+Use this file as a menu. The parts listed for a type are the usual ones. Include a part only when a reader in the reader map needs it (SKILL.md steps 1 and 4). The length comes from the readers' questions and the depth the user chose (step 2). The table below sets the ceiling.
+
+## Length limits
+
+A limit is a ceiling, not a target. Most documents need less. Go over a limit only when a named reader needs the text to do their job, and tell the user which reader. The user's own limit wins over this table. An appendix does not count, but nothing on page 1 may depend on it.
+
+| Type | Page 1 (opening, proof and request) | Whole document |
+|---|---|---|
+| Status update, client update email | The whole update | 200 words |
+| Decision memo, recommendation | 300 words | 600 words |
+| Proposal | 400 words | 1,200 words |
+| Estimate | 300 words | Page 1 plus the breakdown table |
+| SOW | 300 words | No limit: it is a contract |
+| Design doc | 400 words | 1,500 words |
+| Case study | 300 words | 800 words |
+| Report, analysis, post-mortem | 400 words | 1,500 words |
+| PRD | 400 words | No limit after page 1 (reference) |
+| URD/BRD, guide | 300 words | No limit (reference) |
+
+`scripts/doc_check.py` gives the page-1 and total word counts.
 
 Each type is one of three kinds:
 
@@ -14,9 +33,10 @@ Each type is one of three kinds:
 
 ### Proposal, recommendation, decision memo
 
-- **First paragraph:** what you recommend, what it costs, what you need approved.
+- **First paragraph:** what you need approved, by when, and what it costs.
 - **Usual parts:** the reason for the choice against the main other option; the cost; the main risk and what you do about it; what you need from the reader.
-- **Leave out by default:** the history of the project, the method, risks that are standard, options that nobody considers.
+- **Order:** when the reader is neutral or doubts, use the story order after the first paragraph: context, problem with a number, turn with proof, ask (READ-FAST.md).
+- **Leave out by default:** the history of the project, the method, risks that are standard, options that nobody considers, an "about us" or "why us" section, sales adjectives.
 - **Scope lists** ("in scope", "out of scope") only when the reader could expect more than you offer.
 
 ### Estimate, SOW (statement of work)
@@ -25,9 +45,11 @@ Each type is one of three kinds:
 - **Usual parts:** breakdown by item in a table; assumptions that change the number; what is excluded; what the client must provide and when.
 - **Rules:** give a range when the number is uncertain, and say what moves it. Show one buffer line; do not pad each task. A SOW is also a contract: be complete on scope, deliverables and acceptance, and keep page 1 short.
 
-### Status update
+### Status update, client update email
 
-- **Whole document:** usually under 200 words. On track or not; what changed; what blocks you; what you need. No list of everything done.
+- **First paragraph:** on track, at risk or late (with the date at stake), and the request with its owner. One to three sentences.
+- **Then:** what changed, each item with its number; what blocks you, with the owner and the date it must clear by; open decisions. Use short labelled bullets ("Blocker:", "Ask:", "Done:", "Next:").
+- **Leave out:** greetings, "I hope", background the reader knows, thanks, a list of everything done, "please reach out" closings.
 
 ### PRD (product requirements document)
 
@@ -63,7 +85,8 @@ Each type is one of three kinds:
 
 ### Design doc
 
-- **Page 1:** the problem, the chosen design, the main trade-off, and the decision you need from reviewers.
+- **First paragraph:** the decision you need from reviewers and by when, and the chosen design in one line with its main number (cost, latency, risk).
+- **Page 1:** the problem with its number, the main trade-off, and open items with an owner each.
 - **Usual parts:** options considered with the reason for the choice; the design; risks; open questions.
 
 ### Guide, how-to, explainer

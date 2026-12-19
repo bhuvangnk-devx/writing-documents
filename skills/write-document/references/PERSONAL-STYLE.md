@@ -1,6 +1,14 @@
 # Personal style profile: write documents in the user's own style
 
-A **style profile** is one file, `PROFILE.md`, that records how one person writes. The skill builds it from 3 to 5 documents that the person wrote and thinks are clear. After that, every document follows the profile for style (tier 3) and keeps the skill's truth rules (tier 1). See "The 3-tier rule" in SKILL.md.
+A **style profile** is one file, `PROFILE.md`, that records how one person writes. It is optional. Without it, the skill writes in plain company style. The skill builds it from 3 to 5 documents that the person wrote and thinks are clear.
+
+A profile works on three levels:
+
+| Level | What it is | Can the profile change it? |
+|---|---|---|
+| Truth rules | SKILL.md step 6 (T1 to T8) | Never |
+| Reader defaults | Lead with the point, page 1 works alone, length limits (TYPES.md), summary survival (READ-FAST.md) | Only through an "Overrides" line that the person confirmed |
+| Style | Tone, words, headings, tables, openings, endings | Yes: the profile wins over the skill's style defaults |
 
 The skill stays the same for the whole team. Each person keeps their own profile in their home folder, so one person's style does not change another person's documents.
 
@@ -67,9 +75,9 @@ Read every sample. For each item below, write the rule and **quote a short examp
 
 Copy the template at the end of this file. Fill each section. Keep it under 600 words: the writer must read it before every document.
 
-Put a rule in "Overrides" only when the samples clearly break a tier-2 reader default **and** the person confirms it in step 6. Example: all 4 samples open with 2 lines of context before the ask. The person says, "Yes, my clients expect that." Then H1 becomes "ask in the first 200 words, after a 2-line context".
+Put a rule in "Overrides" only when the samples clearly break a reader default **and** the person confirms it in step 6. Example: all 4 samples open with 2 lines of context before the ask. The person says, "Yes, my clients expect that." Then "lead with the point" becomes "the request in the first 200 words, after a 2-line context".
 
-Never put tier-1 truth rules in the profile. If a sample has an unsupported claim, do not copy that habit.
+Never put truth rules in the profile. If a sample has an unsupported claim, do not copy that habit.
 
 ### Step 6. Show the profile and get a yes
 
@@ -77,9 +85,9 @@ Show the person a short summary: the 5 to 8 strongest rules, each with its examp
 
 ## Use a profile
 
-1. Read PROFILE.md at workflow step 0.
-2. Apply tier 3 rules while you draft. The profile wins over the skill's defaults and over the global CLAUDE.md for documents.
-3. Apply the overrides it lists to tier 2 checks. Do not apply anything to tier 1.
+1. Read PROFILE.md before SKILL.md step 1.
+2. Apply its style rules while you draft. For documents, the profile wins over the skill's style defaults and over the person's general writing instructions (for example a global CLAUDE.md).
+3. Apply the overrides it lists to the reader defaults. Do not apply anything to the truth rules.
 4. In the final reply, write one line: "Style profile: applied (<path>). Overrides used: <list or none>."
 
 ## Keep the profile current
@@ -97,10 +105,10 @@ Run this test once after you build a profile, and after big changes.
 3. **Write 2 documents**: one with the profile and one without it. Use the same task and the same sources.
 4. **Blind style judge.** A judge agent sees the held-out sample and the 2 documents as doc-A and doc-B in random order. It answers: "Which document was more likely written by the author of the sample? Quote 3 signs." Run it twice with the order swapped. The profile wins only when both orders agree.
 5. **Distance check.** Run `style_profile.py` on the 2 documents and the held-out sample. The document with the profile should be closer on most measures.
-6. **Quality guard.** Run the normal hard checks on both documents. The profile must not lower the tier-1 results. It may turn off only the tier-2 checks that it lists.
+6. **Quality guard.** Run the normal hard checks on both documents. The profile must not lower the truth-rule results. It may change only the reader defaults that it lists.
 7. **Person check.** Show the person both documents without labels. Ask which one sounds like them. This is the strongest test.
 
-Pass: the judge agrees in both orders, the distance check favours the profile, and tier-1 checks do not drop.
+Pass: the judge agrees in both orders, the distance check favours the profile, and truth-rule checks do not drop.
 
 ## PROFILE.md template
 
@@ -122,7 +130,7 @@ Samples:
 | Formality | <contractions yes/no>; <passive rare/common> |
 | Spelling and dates | <UK/US>; <date format>; <currency format> |
 
-## Style rules (tier 3: these win over the skill defaults)
+## Style rules (these win over the skill's style defaults)
 1. Opening: <rule>. Example: "<quote>" (<file>)
 2. Structure by type: <type>: <section order>. Example: <file>
 3. Headings: <rule>. Example: "<quote>"
@@ -134,7 +142,7 @@ Samples:
 9. Ending: <rule>. Example: "<quote>"
 10. Length: <type>: <typical words>
 
-## Overrides (tier 2: confirmed by <name> on <date>)
+## Overrides of reader defaults (confirmed by <name> on <date>)
 - <check id>: <new rule>. Reason: "<person's words>"
 (none)
 

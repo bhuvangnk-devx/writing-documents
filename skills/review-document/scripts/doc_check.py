@@ -9,6 +9,10 @@ Reports:
   - table "Total" rows whose number does not match the sum of the rows above
   - "N items" style counts that do not match the list that follows
   - acronyms and metric names used without a definition nearby
+  - the opening (first two prose lines), and filler openings
+  - long paragraphs (over 70 words) and long sentences (over 30 words)
+  - label headings ("Background", "Next steps") that state no point
+  - vague words that an AI summary drops or blurs ("soon", "significant")
 The script finds candidates. A person or the model decides what to fix.
 """
 import re
@@ -20,6 +24,23 @@ NUM_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
 COMMON = {"AI", "API", "PDF", "URL", "USD", "IDR", "INR", "OK", "FAQ", "CEO", "CTO",
           "CFO", "HR", "IT", "UI", "UX", "TODO", "N/A", "Q1", "Q2", "Q3", "Q4", "US",
           "UK", "EU", "ID", "IDS", "PM", "AM", "README"}
+
+
+FILLER_OPEN = re.compile(
+    r"\b(i hope|hope (you|everyone)|i wanted to|we wanted to|as you (may )?(recall|know)|"
+    r"this document (describes|outlines|presents)|in today'?s|we are (delighted|pleased|excited)|"
+    r"is delighted|thank you for|quick update|just a quick)\b", re.I)
+LABELS = {"introduction", "overview", "background", "summary", "executive summary", "conclusion",
+          "next steps", "progress", "progress this week", "challenges", "challenges and risks",
+          "risks", "about us", "why us", "context", "details", "discussion", "updates", "update",
+          "investment", "our proposed solution", "proposed solution", "approach",
+          "approach and timeline", "understanding your needs", "requirements", "options considered",
+          "proposed design", "results", "findings", "notes", "misc", "other"}
+VAGUE = re.compile(
+    r"\b(soon|shortly|asap|in the coming (days|weeks|months)|in due course|going forward|"
+    r"significant(ly)?|a number of|various|some (issues|options|concerns|challenges)|"
+    r"as discussed|as mentioned|the above|leverage|transformative|seamless|cutting-edge|"
+    r"world-class|best-in-class|robust|synerg\w*|journey|comprehensive|really|very)\b", re.I)
 
 
 def words(text):
@@ -117,6 +138,53 @@ def check_terms(text):
     return issues
 
 
+def prose_lines(lines):
+    """Paragraphs: runs of non-blank lines that are not headings, tables, lists or quotes."""
+    paras, cur, start = [], [], 0
+    for n, line in enumerate(lines + [""]):
+        plain = line.strip() and not re.match(r"^\s*(#|\||[-*]\s|\d+[.)]\s|>)", line)
+        if plain:
+            if not cur:
+                start = n
+            cur.append(line.strip())
+        elif cur:
+            paras.append((start + 1, " ".join(cur)))
+            cur = []
+    return paras
+
+
+def check_scan(text, lines):
+    out = {}
+    body = [l for l in lines if l.strip() and not re.match(r"^\s*#", l)
+            and not re.match(r"^\s*\**(to|from|date|cc|subject)\**\s*:", l, re.I)]
+    first = " ".join(body[:2])
+    out["first"] = first[:300]
+    out["filler"] = [f"line {n + 1}: {m.group(0)}" for n, l in enumerate(lines[:12])
+                     for m in [FILLER_OPEN.search(l)] if m]
+    paras = prose_lines(lines)
+    out["long_paras"] = [f"line {n}: {words(p)} words" for n, p in paras if words(p) > 70]
+    sents = []
+    for n, p in paras:
+        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", p):
+            if words(s) > 30:
+                sents.append(f"line {n}: {words(s)} words: {s[:70]}...")
+    for n, l in enumerate(lines):
+        m = re.match(r"^\s*[-*]\s+(.*)", l)
+        if m and words(m.group(1)) > 30:
+            sents.append(f"line {n + 1}: {words(m.group(1))} words (bullet): {m.group(1)[:70]}...")
+    out["long_sents"] = sents
+    heads = [(n + 1, re.sub(r"^#+\s*(\d+[.)]?\s*)?", "", l).strip().rstrip(":"))
+             for n, l in enumerate(lines) if re.match(r"^#{2,4}\s", l)]
+    out["labels"] = [f"line {n}: {h}" for n, h in heads if h.lower() in LABELS]
+    out["n_heads"] = len(heads)
+    vague = {}
+    for n, l in enumerate(lines):
+        for m in VAGUE.finditer(l):
+            vague.setdefault(m.group(0).lower(), []).append(n + 1)
+    out["vague"] = [f"{w} (line {', '.join(map(str, ns[:5]))})" for w, ns in vague.items()]
+    return out
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -126,7 +194,14 @@ def main():
     total, p1 = words(text), words(page_one(text))
     print(f"Words: {total} (about {max(1, round(total / WPM))} min)")
     print(f"Page 1 words: {p1} (about {max(1, round(p1 / WPM))} min)" + ("  <- over 500, check page 1" if p1 > 500 else ""))
-    for title, items in (("Table totals that do not add up", check_tables(lines)),
+    sc = check_scan(text, lines)
+    print(f"\nOpening (must state the point or the request): {sc['first']}")
+    for title, items in (("Filler openings", sc["filler"]),
+                         ("Paragraphs over 70 words (wall of text)", sc["long_paras"]),
+                         ("Sentences or bullets over 30 words", sc["long_sents"]),
+                         (f"Label headings that state no point ({len(sc['labels'])} of {sc['n_heads']})", sc["labels"]),
+                         ("Vague words a summary will drop or blur", sc["vague"]),
+                         ("Table totals that do not add up", check_tables(lines)),
                          ("Counts that do not match their list", check_counts(lines)),
                          ("Terms with no definition nearby (define or remove if a reader may not know them)", check_terms(text))):
         print(f"\n{title}: {len(items) or 'none'}")

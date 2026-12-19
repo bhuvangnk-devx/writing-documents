@@ -1,0 +1,7 @@
+Price SGD 148,000 for a 12-week build
+Ask: signed agreement by 20 January to start in February
+Problem: customs delays from data errors cost SGD 38,000 last quarter
+Proof: test on 600 historical documents gave 96.5% field accuracy and 71% with no human review
+Limit: test used historical documents only; live and handwritten customs forms may differ
+Running cost SGD 2,100 per month
+Lumen must provide a TMS API sandbox and a named operations lead by week 1
