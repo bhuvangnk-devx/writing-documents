@@ -58,26 +58,30 @@ Rules:
 - An engineer who builds from a business document has the largest job and the largest gap. Give that reader the most care.
 - Ignore a source that answers no reader's question, and say so.
 
-## 2. Let the user choose the depth, with one question at most
+## 2. Show the outline and get it confirmed before you draft
 
-The user decides how detailed the document is. Never show them the reader map or a form.
+Think from first principles about the source the user gave, even when it is large (for example a full architecture with every detail). Ask: who reads this, what each reader needs to do, and which content serves that. Start from the standard structure for the type (`references/TYPES.md`). Adapt it to this content: rename headings to state their point, drop sections no reader needs, and add sub-headings where the content is large.
 
-| Situation | What you do |
-|---|---|
-| The request or files make the depth clear ("one page", "short", "brief", "detailed", a status update, a URD) | Do not ask. "Short" or "brief" means page 1 only. |
-| The user said "do not ask" or has no time | Choose, write, and say what you chose in one line. |
-| The depth is a real choice and a wrong guess wastes the draft | Ask **one** question, 2 or 3 options, your recommendation first. |
-
-Each option says what the user gets:
-
-> Who is this mainly for?
-> 1. Founders only: one page, results and cost. (Recommended)
-> 2. Founders and their engineers: the same page, plus a technical section.
-> 3. Engineers: full technical detail.
+Show the user the outline as a sample of the output: each heading and sub-heading in order, with one line under it that says what goes there. Add one line on who it is for and the depth. Do not show the reader map table, and do not draft any section yet. End with "Is this good enough for you?". Change the outline as the user asks, and show it again if the change is large. Draft only after the user confirms.
 
 Depths for your notes: **Brief** (about one page), **Layered** (page 1 for all, then a labelled section for each other reader; default when two or more reader groups are named), **Full** (everything to build, verify or audit; page 1 still works alone).
 
-After the draft, offer the other depth in one line. When the user picks a short document for a mixed audience, say once which reader will find it thin. Then do what they chose.
+Example:
+
+> **Outline: Briefing Service caching design** (design doc, for the engineering manager who approves it, the tech lead and the security team; layered depth, about 1,200 words)
+>
+> 1. **Context and scope**: what the Briefing Service does and why briefings take 14.2 s today.
+> 2. **Goals and non-goals**: under 2 s on a cache hit, LLM cost back under USD 1,200 a month; not a rewrite of the data warehouse calls.
+>    - 2.1 How we measure it: p95 latency and monthly LLM cost.
+> 3. **Design: a shared Redis cache keyed on the input data**: the request flow, key design, expiry rules and what happens on a miss.
+> 4. **Alternatives considered**: per-pod in-memory cache, and precomputed nightly briefings, with why we did not pick each.
+> 5. **Trade-offs and risks**: stale data after a portfolio change, Redis as a new dependency.
+> 6. **Security**: what is stored, encryption at rest, who can read the cache (for the security team).
+> 7. **Open questions and approvals**: approve the design by 6 January; security confirms encryption; notifications team approves sharing their Redis cluster.
+>
+> Is this good enough for you? Tell me what to add, drop or move.
+
+When the user said "do not ask" or has no time: show the outline in your reply, say you went ahead with it, and draft. After the draft, offer the other depth in one line. When the user picks a short document for a mixed audience, say once which reader will find it thin. Then do what they chose.
 
 ## 3. Follow the type's structure, and make the key facts explicit
 

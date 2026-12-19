@@ -82,7 +82,7 @@ If you want documents in your own style, say "build my writing style profile". T
 | Step | What the agent does |
 |---|---|
 | 1. Map the readers | For each reader: the job they do with the document, and the side they do not know (business or technical) |
-| 2. Choose the depth | Asks you one question at most, and only when the depth is a real choice |
+| 2. Confirm the outline | Shows you the headings in order, with one line on what goes under each, and asks "Is this good enough for you?". Drafts only after you confirm. |
 | 3. Follow the type's structure | Lists the must-keep facts. Keeps the type's section order. Leads with the point only in updates and emails. Offers an optional summary block. |
 | 4. Give each reader their detail | Adds only the sections that answer a reader's question |
 | 5. Draft for fast reading | Short paragraphs, headings that state the point, every key fact explicit |
