@@ -7,7 +7,7 @@ One document skill for the whole team. It has two parts:
 
 **Watch: why this exists (70 s)**
 
-[![Watch: why this exists (70 s)](assets/docs-loop-poster.png)](assets/docs-loop-explainer.mp4)
+[![Watch: why this exists (70 s)](assets/docs-loop-poster.png)](https://cdn.jsdelivr.net/gh/bhuvangnk-devx/writing-documents@be22986/assets/docs-loop-explainer.mp4)
 
 ## The problem
 
