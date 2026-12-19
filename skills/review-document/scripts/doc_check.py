@@ -30,12 +30,13 @@ FILLER_OPEN = re.compile(
     r"\b(i hope|hope (you|everyone)|i wanted to|we wanted to|as you (may )?(recall|know)|"
     r"this document (describes|outlines|presents)|in today'?s|we are (delighted|pleased|excited)|"
     r"is delighted|thank you for|quick update|just a quick)\b", re.I)
-LABELS = {"introduction", "overview", "background", "summary", "executive summary", "conclusion",
-          "next steps", "progress", "progress this week", "challenges", "challenges and risks",
-          "risks", "about us", "why us", "context", "details", "discussion", "updates", "update",
-          "investment", "our proposed solution", "proposed solution", "approach",
-          "approach and timeline", "understanding your needs", "requirements", "options considered",
-          "proposed design", "results", "findings", "notes", "misc", "other"}
+# Headings that name a topic but state no point. Standard section names from the
+# templates (Summary, Background, Next steps, Risks, Findings, Requirements, ...) are
+# not listed: readers look for them by name.
+LABELS = {"challenges", "challenges and risks", "about us", "why us", "details", "discussion",
+          "updates", "update", "investment", "our proposed solution", "approach and timeline",
+          "understanding your needs", "proposed design", "notes", "misc", "other", "general",
+          "thoughts", "miscellaneous", "information"}
 VAGUE = re.compile(
     r"\b(soon|shortly|asap|in the coming (days|weeks|months)|in due course|going forward|"
     r"significant(ly)?|a number of|various|some (issues|options|concerns|challenges)|"
@@ -56,12 +57,21 @@ def page_one(text):
     return text[: heads[1]] if len(heads) >= 2 else text
 
 
-def to_num(cell):
-    c = re.sub(r"[^\d.\-]", "", cell.replace(",", ""))
-    try:
-        return float(c) if c not in ("", "-", ".") else None
-    except ValueError:
+NUM = r"-?\d+(?:\.\d+)?"
+
+
+def to_range(cell):
+    """'120,000' -> (120000, 120000); '10-12', '120,000 - 140,000', '3 to 5' -> (lo, hi).
+    Returns None for an empty cell or a dash, and False for text that is not a number."""
+    c = re.sub(r"(?<=\d),(?=\d{3})", "", cell)
+    c = re.sub(r"[^\d.\s\-–—to]", "", c).strip().replace("–", "-").replace("—", "-")
+    if c in ("", "-", "."):
         return None
+    m = re.fullmatch(rf"({NUM})\s*(?:-|to)\s*({NUM})", c)
+    if m:
+        return float(m.group(1)), float(m.group(2))
+    m = re.fullmatch(NUM, c.replace(" ", ""))
+    return (float(m.group(0)),) * 2 if m else False
 
 
 def check_tables(lines):
@@ -81,11 +91,17 @@ def check_tables(lines):
                 if row and re.search(r"\btotal\b", row[0], re.I):
                     above = body[:k]
                     for col in range(1, len(row)):
-                        t = to_num(row[col])
-                        vals = [to_num(r[col]) for r in above if col < len(r)]
-                        vals = [v for v in vals if v is not None]
-                        if t is not None and len(vals) >= 2 and abs(sum(vals) - t) > 0.01 * max(1, abs(t)):
-                            issues.append(f"line {start + 1}: table total {row[col]} in column {col + 1}, rows above sum to {sum(vals):g}")
+                        t = to_range(row[col])
+                        vals = [to_range(r[col]) for r in above if col < len(r)]
+                        if not t or False in vals:
+                            continue
+                        vals = [v for v in vals if v]
+                        lo, hi = sum(v[0] for v in vals), sum(v[1] for v in vals)
+                        off = lambda a, b: abs(a - b) > 0.01 * max(1, abs(b))
+                        single_in_range = t[0] == t[1] and lo - 0.01 * abs(lo) <= t[0] <= hi + 0.01 * abs(hi)
+                        if len(vals) >= 2 and not single_in_range and (off(lo, t[0]) or off(hi, t[1])):
+                            got = f"{lo:g}" if lo == hi else f"{lo:g} to {hi:g}"
+                            issues.append(f"line {start + 1}: table total {row[col]} in column {col + 1}, rows above sum to {got}")
         else:
             i += 1
     return issues

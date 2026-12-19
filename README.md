@@ -11,8 +11,8 @@ Everybody writes more documents now, and the documents get longer. Clients do no
 
 These skills make the agent write for that reader:
 
-- **Each type starts from a standard template.** The agent shows you an outline first, built from a heading template for the type. `TEMPLATES.md` has templates for 30 consulting and IT services types, from proposal and SOW to system design, test plan, runbook and handover. We built them from published standards and common industry templates: arc42, ISO/IEC/IEEE 42010 and 29148, IEEE 1016, TOGAF, the C4 model, Google design docs, ISO/IEC/IEEE 29119-3, PMI, PRINCE2, the US GSA SOW template, Shipley proposals and the Google SRE book. Each template names its sources. The templates are starting points: you keep, drop or change sections, and your own template wins. A status update or an email leads with the status or the request. A 2-3 line summary on top is optional: the agent offers it, and you decide.
-- **Key facts survive a summary.** Each number, owner, date and request is explicit, so an AI summary cannot drop or blur it. The agent tests this: a fresh model summarizes the draft, and a script checks which must-keep facts survived.
+- **Each type starts from a standard template.** The agent shows you an outline first, built from a heading template for the type. `TEMPLATES.md` has templates for 30 consulting and IT services types, from proposal and SOW to system design, test plan, runbook and handover. We built them from published standards and common industry templates: arc42, ISO/IEC/IEEE 42010 and 29148, IEEE 1016, TOGAF, the C4 model, Google design docs, ISO/IEC/IEEE 29119-3, PMI, PRINCE2, the US GSA SOW template, Shipley proposals and the Google SRE book. Each template names its sources. Each template marks 3 to 6 core headings; the agent adds the others only when a reader needs them. You keep, drop or change sections, and your own template wins. A status update or an email leads with the status or the request. A 2-3 line summary on top is optional: the agent offers it, and you decide.
+- **Key facts are more likely to survive a summary.** Each number, owner, date and request is explicit and easy to find. The agent tests this: a fresh model summarizes the draft, and a script checks which must-keep facts survived. It does not guarantee it: see `tests/RESULTS.md` for what a summary kept and lost in our tests.
 - **Short and scannable.** Each document type has a length limit. Headings state the point. Paragraphs are short. A script flags walls of text, filler openings and vague words.
 - **Each reader gets their detail.** A manager reads page 1. An engineer gets a labelled technical section after it.
 - **The agent invents nothing.** Facts come from your sources. The agent leaves out a missing amount or date and tells you.
@@ -82,7 +82,7 @@ If you want documents in your own style, say "build my writing style profile". T
 | Step | What the agent does |
 |---|---|
 | 1. Map the readers | For each reader: the job they do with the document, and the side they do not know (business or technical) |
-| 2. Confirm the outline | Starts from a heading template for the type (`TEMPLATES.md`: 30 consulting and IT services types, from proposal to handover). You keep, drop or change sections. Shows you the headings in order, with one line on what goes under each, and asks "Is this good enough for you?". Drafts only after you confirm. |
+| 2. Confirm the outline | Starts from the core headings of the template for the type (`TEMPLATES.md`: 30 consulting and IT services types, from proposal to handover). You keep, drop or change sections. Shows you the headings in order, with one line on what goes under each, and asks "Is this good enough for you?". Drafts only after you confirm. |
 | 3. Follow the type's structure | Lists the must-keep facts. Keeps the type's section order. Leads with the point only in updates and emails. Offers an optional summary block. |
 | 4. Give each reader their detail | Adds only the sections that answer a reader's question |
 | 5. Draft for fast reading | Short paragraphs, headings that state the point, every key fact explicit |
@@ -108,8 +108,9 @@ If you want documents in your own style, say "build my writing style profile". T
 |---|---|
 | `skills/write-document/SKILL.md` | The 10 write steps and the truth rules |
 | `skills/write-document/references/READ-FAST.md` | Openings, the optional summary block, scannable layout, summary survival, story order |
-| `skills/write-document/references/TEMPLATES.md` | Heading templates for 30 delivery document types (pre-sales, requirements, design, test, governance, closure), with sources |
-| `skills/write-document/references/TYPES.md` | Section order, placement of the request, and length limits for each document type |
+| `skills/write-document/references/TEMPLATES.md` | Index of the heading templates for 30 delivery document types, how to use them, and their sources |
+| `skills/write-document/references/templates/` | The templates, one file for each phase: pre-sales, requirements, design, build and test, governance, closure. The agent reads only the file for its type. |
+| `skills/write-document/references/TYPES.md` | Placement of the request, length limits and kinds for each document type |
 | `skills/write-document/references/READERS.md` | Starting points for 7 common readers, with usual mindsets |
 | `skills/write-document/references/PERSONAL-STYLE.md` | Optional: build a style profile from your own documents |
 | `skills/write-document/scripts/style_profile.py` | Measures the style of sample documents |

@@ -19,7 +19,7 @@ Use this file when the request names one of these readers. Each row is a start. 
 
 ## Usual mindset for each reader
 
-This table is a start, not a fact about a person. Use the evidence in the request and the files first (SKILL.md step 1, "Rules for mindset").
+This table is a start, not a fact about a person. Use the evidence in the request and the files first (SKILL.md step 1).
 
 | Reader | Often cares most about | Often says no, or stops reading, when | Often reads like this |
 |---|---|---|---|

@@ -16,3 +16,27 @@ Use this file when the request names one of these readers. Each row is a start. 
 - "A founder and their engineers" is two readers. Use the layered depth: the founder's page first, then the technical section.
 - A CTO or a technical manager reads page 1 like a manager and the detail like an engineer. Do not explain basics to them, and do not hide the numbers from them.
 - An engineer does not know the client's business by default. In a requirements document, explain the business side to them even when the approvers know it well. Keep that explanation in the terms list and in one line beside each rule, so the approvers can skip it.
+
+## Usual mindset for each reader
+
+This table is a start, not a fact about a person. Use the evidence in the request and the files first (SKILL.md step 1).
+
+| Reader | Often cares most about | Often says no, or stops reading, when | Often reads like this |
+|---|---|---|---|
+| Founder, business head | Money, growth, speed | The request or the cost is not on page 1. The text sounds like sales. | Skims, often on a phone. Forwards it. |
+| Manager (not technical) | The date, the scope, what they must report upward | They cannot repeat the point to their own manager in one sentence. | Reads page 1 closely. Skims the rest. |
+| Manager with technical depth | The above, and whether the approach is sound | A claim has no number, or the trade-off is hidden. | Reads page 1, then tests one section in depth. |
+| CTO | Risk, cost at scale, security, what they must own later | A limit is missing, or the other option is not compared fairly. | Skims page 1. Goes straight to the weak point. |
+| Tech lead | Whether the team can build it and operate it | Interfaces, edge cases or test results are vague. | Reads the technical section line by line. |
+| Engineer | Exact facts they can use or check | The text is general, or a number has no method. | Reads closely. Searches it again later. |
+| Engineer who builds from a business document | Building the right thing the first time | A business term is not explained, or a rule has no example. | Reads all of it. Returns to single rules many times. |
+
+## What to change for each mindset
+
+| Mindset | What you change |
+|---|---|
+| Doubts or is against | Evidence and the limit before the request. State their objection and answer it with a fact. No sales words. Use the story order in READ-FAST.md. |
+| Agrees already | Keep it short. Give them what they need to defend it to others. |
+| Fears blame | Show what was tested, who approved what, and what is not covered. |
+| Skims or reads on a phone | Page 1 works alone. Each heading states its point. |
+| Busy and senior | The request and the date easy to find: in the first paragraph of an update or email, in the type's own "Next steps" or "Open questions" section in other types. |

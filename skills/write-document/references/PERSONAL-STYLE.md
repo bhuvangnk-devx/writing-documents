@@ -7,7 +7,7 @@ A profile works on three levels:
 | Level | What it is | Can the profile change it? |
 |---|---|---|
 | Truth rules | SKILL.md step 6 (T1 to T8) | Never |
-| Reader defaults | Lead with the point, page 1 works alone, length limits (TYPES.md), summary survival (READ-FAST.md) | Only through an "Overrides" line that the person confirmed |
+| Reader defaults | Placement of the request and length limits (TYPES.md), page 1 works alone, summary survival (READ-FAST.md) | Only through an "Overrides" line that the person confirmed |
 | Style | Tone, words, headings, tables, openings, endings | Yes: the profile wins over the skill's style defaults |
 
 The skill stays the same for the whole team. Each person keeps their own profile in their home folder, so one person's style does not change another person's documents.
@@ -75,7 +75,7 @@ Read every sample. For each item below, write the rule and **quote a short examp
 
 Copy the template at the end of this file. Fill each section. Keep it under 600 words: the writer must read it before every document.
 
-Put a rule in "Overrides" only when the samples clearly break a reader default **and** the person confirms it in step 6. Example: all 4 samples open with 2 lines of context before the ask. The person says, "Yes, my clients expect that." Then "lead with the point" becomes "the request in the first 200 words, after a 2-line context".
+Put a rule in "Overrides" only when the samples clearly break a reader default **and** the person confirms it in step 6. Example: all 4 sample proposals have a 2-line "In short" block on top. The person says, "Yes, my clients expect that." Then the optional summary block becomes "always add a 2-line summary block to a proposal".
 
 Never put truth rules in the profile. If a sample has an unsupported claim, do not copy that habit.
 

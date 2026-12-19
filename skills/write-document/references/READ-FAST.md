@@ -2,7 +2,7 @@
 
 Use this file at SKILL.md steps 3, 5 and 10. It has three parts:
 
-1. The opening: structure first, lead with the point only in updates and emails, and the optional summary block.
+1. The opening: the type's order first, and the optional summary block.
 2. Scannable layout: what a reader sees in the first 10 seconds.
 3. Summary survival: how to state a fact so an AI summary keeps it.
 
@@ -19,18 +19,7 @@ A document that a person can read in 30 seconds also survives an AI summary. Bot
 
 ### Structure first, then the point
 
-The type's standard structure wins (TYPES.md, "Structure wins"). Only a status update, a client update email, a short email and a cover message lead with the point. Every other type opens with the first section of its standard structure, and puts the request in its own section, usually at the end.
-
-| Placement | The first paragraph |
-|---|---|
-| Lead with the point: status update | On track, at risk or late, why, and the request if there is one |
-| Lead with the point: email, cover message | The request (who must do what, by when) and the main reason, with its number |
-| Follow the type: design doc | "Context and scope": the problem with its number. Concrete, short, no history. |
-| Follow the type: proposal, report | The executive summary: the need or the main finding, with its number |
-| Follow the type: PRD, SOW | The overview or the purpose, in concrete terms |
-| Follow the type: decision memo | The purpose: the decision needed, by whom, by when (its standard) |
-| Follow the type: case study | The client and the challenge, with its number |
-| Follow the type: reference (URD/BRD, guide) | What the document covers, who uses it, and what is still open |
+The type's section order wins. Only a status update, a client update email, a short email and a cover message lead with the point. What the first paragraph says for each type, and where the request goes: TYPES.md, "Placement".
 
 Before the opening, allow only a title and a short header (To, From, Date).
 
