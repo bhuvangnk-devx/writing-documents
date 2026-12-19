@@ -1,48 +1,62 @@
 # writing-documents
 
-One document skill for the whole team. It has two parts:
-
-- **write-document** writes or rewrites a document so each reader gets the point in 30 seconds and finds the detail for their job.
-- **review-document** reads a document cold as each of its readers, predicts what they do next, and reports ranked findings with proof.
+Write docs people actually read. Review a doc before you send it.
 
 **Watch: why this exists (70 s)**
 
 [![Watch: why this exists (70 s)](assets/docs-loop-poster.png)](https://cdn.jsdelivr.net/gh/bhuvangnk-devx/writing-documents@be22986/assets/docs-loop-explainer.mp4)
 
-## The problem
+## Start in 3 steps
 
-Teams write more documents now, and the documents get longer. Clients do not read walls of text. They skim, or they paste the file into an AI and ask "what was this doc about?". The summary keeps the general topic and blurs the details: the number, the owner, the date, the condition, the request.
+### 1. Install
 
-These skills solve that problem from first principles:
-
-- **Confirm the outline first.** The agent measures the source with `doc_check.py`, proposes an outline and word budget, and waits for your yes.
-- **Flexible industry templates.** `TEMPLATES.md` covers 30 delivery types. Your template wins; updates lead with the ask, and design docs put decisions last.
-- **Short, scannable, and complete.** Verbose drafts shrink, dense notes keep every substantive detail, and critical caveats stay right beside their claims.
-- **Zero invented or silently deleted facts.** Every fact comes from your sources. Missing values stay open, and hard limits list any cuts.
-- **Verified on models.** Verbose drafts shrank 9% to 62%, HLD notes dropped from 3,328 to 2,272 words, and Haiku and Codex passed (`tests/RESULTS.md`). No human test yet.
-
-## Install
-
-Pick one method. Each takes about a minute.
-
-**Claude Code (recommended):**
+**Claude Code:**
 
 ```text
 /plugin marketplace add bhuvangnk-devx/writing-documents
 /plugin install writing-documents@writing-documents
 ```
 
-Restart Claude Code. Type `/` and check that `write-document` and `review-document` appear in the list.
+Then restart Claude Code.
 
-**Other agents (Codex, Cursor, Gemini CLI and more)** with the `skills` CLI from [skills.sh](https://skills.sh). We verified Codex (`codex-cli 0.177.4`): it found `write-document`, showed an outline with no em dashes, and wrote a 160-word email (`tests/RESULTS.md`). Cursor was not tested in CLI mode.
+**Cursor, Codex and other agents:**
 
 ```bash
 npx skills add bhuvangnk-devx/writing-documents
 ```
 
-**By hand:** copy `skills/write-document/` and `skills/review-document/` into `~/.claude/skills/`, `.agents/skills/`, or the skills folder of your agent.
+### 2. Check it works
 
-The scripts need Python 3 standard library only.
+In Claude Code, type `/`. You should see `write-document` and `review-document` in the list.
+
+### 3. Use it
+
+Just ask in plain words. You don't need a command. Always say who will read the doc.
+
+**To write a doc:**
+
+```text
+Write a proposal for the founder and the CTO of Northwind. Use the files in ./notes.
+```
+
+**To review a doc:**
+
+```text
+Review this proposal before I send it. The founder decides and is careful with money.
+```
+
+## What happens next
+
+| You asked for | What you get |
+|---|---|
+| A new doc or a rewrite | An outline and a word count first. Say yes, then it writes the doc. |
+| A review | One verdict per reader, up to 7 problems with fixes, and a check of what an AI summary would lose. |
+
+## Why this exists
+
+We write verbose docs with AI. Readers paste them into AI to get a summary. The number, owner or date that mattered gets lost on the way. This skill puts the point first and keeps the key facts where a summary can't lose them.
+
+## Details
 
 ### Make it the default for every document (optional)
 
@@ -54,26 +68,6 @@ Before you write or rewrite any document a person will read (report, proposal, e
 SOW, design doc, system design, status update, client email, guide), load write-document.
 Before you review one, load review-document.
 ```
-
-## Use
-
-Ask for a document. Give the source files and name the readers.
-
-```text
-Write a proposal for the founder and the CTO of Northwind. Use the files in ./notes.
-```
-
-```text
-Rewrite this status update for the client sponsor, who reads it on a phone.
-```
-
-Ask for a review. Name the readers and any concern they have.
-
-```text
-Review this proposal before I send it. The founder decides and is careful with money.
-```
-
-You get a one-line verdict per reader, at most seven ranked findings with concrete fixes, and an AI summary check showing which key facts a cold summary drops or blurs.
 
 ## Personal style (optional)
 
