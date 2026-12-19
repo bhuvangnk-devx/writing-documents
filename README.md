@@ -4,7 +4,7 @@ Write docs people actually read. Review a doc before you send it.
 
 **Watch: why this exists (70 s)**
 
-[![Watch: why this exists (70 s)](assets/docs-loop-poster.png)](https://cdn.jsdelivr.net/gh/bhuvangnk-devx/writing-documents@be22986/assets/docs-loop-explainer.mp4)
+[![Watch: why this exists (70 s)](assets/docs-loop-poster.png)](https://cdn.jsdelivr.net/gh/bhuvangnk-devx/writing-documents@726267f/assets/docs-loop-explainer.mp4)
 
 ## Start in 3 steps
 
